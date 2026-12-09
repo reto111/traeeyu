@@ -99,7 +99,7 @@
 
   function render() {
     const sections = DataLoader.getYearSections(year);
-    const sectionKeys = Object.keys(sections).sort();
+    const sectionKeys = Object.keys(sections);  // 保持 DataLoader 里定义的顺序
     const content = document.getElementById('content');
 
     if (sectionKeys.length === 0) {

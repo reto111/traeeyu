@@ -62,6 +62,9 @@ const DataLoader = (() => {
     return _allQuestions[year] || [];
   }
 
+  // section 显示顺序（按题目先后）
+  const SECTION_ORDER = ['grammar', 'lexicon', 'culture', 'reading', 'listening', 'cloze', 'translation', 'writing'];
+
   function getYearSections(year) {
     const questions = getYearQuestions(year);
     const sections = {};
@@ -69,7 +72,12 @@ const DataLoader = (() => {
       if (!sections[q.section]) sections[q.section] = [];
       sections[q.section].push(q);
     });
-    return sections;
+    // 按 SECTION_ORDER 重排（Object 保持插入顺序）
+    const ordered = {};
+    SECTION_ORDER.forEach(sec => { if (sections[sec]) ordered[sec] = sections[sec]; });
+    // 未知 section 放后面
+    Object.keys(sections).forEach(sec => { if (!ordered[sec]) ordered[sec] = sections[sec]; });
+    return ordered;
   }
 
   function getQuestion(year, section, index) {
