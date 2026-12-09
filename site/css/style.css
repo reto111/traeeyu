@@ -1,0 +1,149 @@
+/* ===== AIeyu 俄语专四题库 公共样式 ===== */
+:root {
+  --c-bg: #faf8f5;
+  --c-surface: #ffffff;
+  --c-text: #1a1a1a;
+  --c-muted: #6b6258;
+  --c-border: #e6e0d6;
+  --c-accent: #b83a2e;
+  --c-accent-soft: #fbe9e7;
+  --c-primary: #2d5f8a;
+  --c-primary-soft: #e4eef5;
+  --c-success: #2e7d32;
+  --c-success-soft: #e8f5e9;
+  --c-warning: #e65100;
+  --c-warning-soft: #fff3e0;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--c-bg);
+  color: var(--c-text);
+  line-height: 1.7;
+  font-size: 15px;
+  min-height: 100vh;
+}
+
+a { color: var(--c-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 顶栏 */
+.topbar {
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border);
+  padding: 12px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topbar-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.brand .logo {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-accent) 100%);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 14px;
+}
+.brand small { color: var(--c-muted); font-weight: 400; font-size: 13px; }
+
+/* 面包屑 */
+.crumbs { font-size: 13px; color: var(--c-muted); }
+.crumbs .sep { margin: 0 6px; color: #ccc; }
+
+/* 主容器 */
+.container { max-width: 920px; margin: 24px auto 64px; padding: 0 24px; }
+
+/* 通用卡片 */
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+/* 徽章 */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.badge.ok { background: var(--c-success-soft); color: var(--c-success); }
+.badge.tbd { background: #f3efe9; color: var(--c-muted); border: 1px dashed #ccc; }
+.badge.verified { background: var(--c-success-soft); color: var(--c-success); }
+.badge.draft { background: var(--c-warning-soft); color: var(--c-warning); }
+.badge.empty { background: #f5f5f5; color: #999; }
+
+/* 按钮 */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--c-border);
+  background: var(--c-surface);
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--c-text);
+  transition: all .15s;
+  text-decoration: none;
+}
+.btn:hover { background: var(--c-primary-soft); border-color: var(--c-primary); color: var(--c-primary); text-decoration: none; }
+.btn.primary { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
+.btn.primary:hover { background: #1f4a6e; color: #fff; }
+.btn.accent { background: var(--c-accent); color: #fff; border-color: var(--c-accent); }
+.btn.accent:hover { background: #8e2d24; color: #fff; }
+.btn.ghost { background: transparent; }
+.btn:disabled { opacity: .5; cursor: default; }
+
+/* 输入/选择 */
+select, input[type="text"], input[type="number"] {
+  padding: 8px 12px;
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  font-size: 14px;
+  background: var(--c-surface);
+  font-family: inherit;
+}
+
+/* 标题 */
+h1 { font-size: 26px; margin-bottom: 20px; font-weight: 700; }
+h2 { font-size: 20px; margin-bottom: 14px; font-weight: 600; }
+h3 { font-size: 16px; margin-bottom: 10px; font-weight: 600; }
+
+/* 加载/错误 */
+.loading, .error {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--c-muted);
+}
+.error { color: var(--c-accent); }
+
+/* 响应式 */
+@media (max-width: 640px) {
+  .container, .topbar-inner { padding: 0 16px; }
+  .container { margin-top: 16px; }
+  .brand small { display: none; }
+}

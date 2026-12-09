@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIeyu · 做题中</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .quiz-header {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .progress-bar {
+    flex: 1;
+    min-width: 200px;
+    height: 8px;
+    background: var(--c-bg);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--c-primary);
+    transition: width .2s;
+  }
+  .progress-text { font-size: 13px; color: var(--c-muted); min-width: 90px; text-align: right; }
+
+  .q-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .q-meta {
+    font-size: 12px;
+    color: var(--c-muted);
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .q-stem {
+    font-family: "Segoe UI", sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    padding: 18px 22px;
+    background: #fdfcf9;
+    border-radius: 6px;
+    border-left: 4px solid var(--c-primary);
+    margin-bottom: 20px;
+  }
+  .q-options { display: flex; flex-direction: column; gap: 10px; }
+  .q-option {
+    padding: 14px 20px;
+    border: 2px solid var(--c-border);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: all .15s;
+    font-size: 16px;
+  }
+  .q-option:hover { border-color: var(--c-primary); background: var(--c-primary-soft); }
+  .q-option .letter {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #f3efe9;
+    color: var(--c-muted);
+    font-weight: 700;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .q-option.selected { border-color: var(--c-primary); background: var(--c-primary-soft); }
+  .q-option.selected .letter { background: var(--c-primary); color: #fff; }
+  .q-option.locked { cursor: default; }
+  .q-option.locked.selected { border-color: var(--c-accent); background: var(--c-accent-soft); }
+  .q-option.locked.selected .letter { background: var(--c-accent); color: #fff; }
+  .q-option.locked.correct { border-color: var(--c-success); background: var(--c-success-soft); }
+  .q-option.locked.correct .letter { background: var(--c-success); color: #fff; }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  /* 报告页 */
+  .report-card { text-align: center; padding: 40px 28px; }
+  .report-score {
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--c-primary);
+    line-height: 1;
+    margin: 10px 0;
+  }
+  .report-score .max { font-size: 28px; color: var(--c-muted); }
+  .report-rate { font-size: 16px; color: var(--c-muted); margin-bottom: 24px; }
+  .report-breakdown { margin-bottom: 20px; }
+  .report-breakdown h3 { text-align: left; }
+  .wrong-list { text-align: left; }
+  .wrong-list .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    background: var(--c-accent-soft);
+    border: 1px solid #f5c4bd;
+  }
+  .wrong-list .item a { color: var(--c-accent); font-weight: 600; }
+
+  .submit-bar {
+    background: var(--c-surface);
+    border: 2px solid var(--c-accent);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .q-card { padding: 18px; }
+    .q-stem { padding: 14px; font-size: 16px; }
+    .q-option { padding: 12px 14px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo">A</div>
+      AIeyu <small>俄语专四题库</small>
+    </div>
+    <div class="crumbs" id="crumbs">做题中…</div>
+  </div>
+</div>
+
+<div class="container" id="quizArea">
+  <div class="loading">加载中…</div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // === 全局状态 ===
+  let meta = null;
+  let questions = [];    // DataLoader.Question 对象数组（按顺序）
+  let answers = [];      // [{id, userAnswer}] — 与 questions 一一对应
+  let currentIdx = 0;
+  let submitted = false;
+
+  const SECTION_LABELS = DataLoader.SECTION_LABELS;
+
+  async function init() {
+    await DataLoader.loadAll();
+    meta = JSON.parse(sessionStorage.getItem('aieyu_quiz_meta') || 'null');
+    if (!meta) {
+      document.getElementById('quizArea').innerHTML =
+        '<div class="error">没有找到测试数据。请回到 <a href="index.html">首页</a> 重新开始。</div>';
+      return;
+    }
+    // 从 meta.ids 恢复题目顺序
+    questions = meta.ids.map(id => DataLoader.getQuestionById(id)).filter(Boolean);
+    // 恢复作答
+    const saved = Store.getAttempt() || [];
+    answers = questions.map(q => {
+      const found = saved.find(a => a.id === q.id);
+      return { id: q.id, userAnswer: found ? found.userAnswer : null };
+    });
+
+    updateCrumbs();
+    if (meta.type === 'report') {
+      renderReport();
+    } else {
+      renderQuestion();
+    }
+  }
+
+  function updateCrumbs() {
+    const cr = document.getElementById('crumbs');
+    if (meta.type === 'year') {
+      cr.innerHTML = `<a href="index.html">首页</a><span class="sep">›</span><a href="year.html?year=${meta.year}">${meta.year} 年</a><span class="sep">›</span>${SECTION_LABELS[meta.section] || meta.section}`;
+    } else if (meta.type === 'random') {
+      cr.innerHTML = `<a href="index.html">首页</a><span class="sep">›</span>🎲 随机组卷测试`;
+    } else {
+      cr.innerHTML = `<a href="index.html">首页</a><span class="sep">›</span>测试报告`;
+    }
+  }
+
+  // === 做题页 ===
+  function renderQuestion() {
+    const area = document.getElementById('quizArea');
+    const q = questions[currentIdx];
+    const ans = answers[currentIdx];
+    const total = questions.length;
+
+    const progress = Math.round(((currentIdx) / total) * 100);
+
+    area.innerHTML = `
+      <div class="quiz-header">
+        <div style="font-weight:600">
+          第 ${currentIdx + 1} / ${total} 题
+          ${q.status === 'unverified' ? '<span class="badge tbd" style="margin-left:6px">待核</span>' : ''}
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
+        <div class="progress-text">${progress}%</div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta">
+          <span>${DataLoader.SECTION_LABELS[q.section] || q.section} · #${q.index}</span>
+          <span>来源：${q.source || '未知'}</span>
+        </div>
+        <div class="q-stem">${q.stem}</div>
+        <div class="q-options">
+          ${q.options.map((opt, i) => `
+            <div class="q-option ${ans.userAnswer === i + 1 ? 'selected' : ''}"
+                 data-idx="${i+1}" onclick="pick(${i+1})">
+              <div class="letter">${optionLetter(i+1)}</div>
+              <div style="font-family:'Segoe UI',sans-serif">${extractOptionText(opt)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn" onclick="prev()" ${currentIdx === 0 ? 'disabled' : ''}>← 上一题</button>
+        ${currentIdx === total - 1
+          ? `<button class="btn accent" onclick="submitAll()">✅ 提交整卷</button>`
+          : `<button class="btn primary" onclick="next()">下一题 →</button>`}
+      </div>
+      ${answers.some(a => a.userAnswer === null) ? '' : `
+        <div class="submit-bar" style="margin-top:20px">
+          <strong>所有题目已作答完毕，可以提交了。</strong>
+          <button class="btn accent" onclick="submitAll()" style="margin-left:12px">✅ 提交整卷</button>
+        </div>
+      `}
+    `;
+    Store.saveAttempt(answers);
+  }
+
+  function pick(optionNum) {
+    answers[currentIdx].userAnswer = optionNum;
+    // 即时高亮
+    document.querySelectorAll('.q-option').forEach(el => {
+      el.classList.toggle('selected', Number(el.dataset.idx) === optionNum);
+    });
+    Store.saveAttempt(answers);
+  }
+
+  function prev() { if (currentIdx > 0) { currentIdx--; renderQuestion(); } }
+  function next() { if (currentIdx < questions.length - 1) { currentIdx++; renderQuestion(); } }
+
+  function submitAll() {
+    if (!confirmDialog('确认提交吗？提交后答案将锁定，无法修改。')) return;
+    // 记录错题
+    questions.forEach((q, i) => {
+      const correct = Number(q.answer);
+      if (answers[i].userAnswer !== null && answers[i].userAnswer !== correct) {
+        Store.markWrong(q.id);
+      }
+    });
+    // 存历史
+    const correctCount = questions.reduce((s, q, i) =>
+      s + (answers[i].userAnswer !== null && Number(q.answer) === answers[i].userAnswer ? 1 : 0), 0);
+    Store.addHistory({
+      total: questions.length,
+      correct: correctCount,
+      meta: { type: meta.type, year: meta.year, section: meta.section }
+    });
+    // 切换到报告视图
+    meta.type = 'report';
+    sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify(meta));
+    submitted = true;
+    renderReport();
+  }
+
+  // === 报告页 ===
+  function renderReport() {
+    const area = document.getElementById('quizArea');
+    const total = questions.length;
+    let correctCount = 0;
+    const wrongItems = [];
+    questions.forEach((q, i) => {
+      const correct = Number(q.answer);
+      if (answers[i].userAnswer !== null && answers[i].userAnswer === correct) correctCount++;
+      else wrongItems.push({ q, userAnswer: answers[i].userAnswer, correctAnswer: correct });
+    });
+
+    // 分题型统计
+    const bySection = {};
+    questions.forEach((q, i) => {
+      if (!bySection[q.section]) bySection[q.section] = { total: 0, correct: 0 };
+      bySection[q.section].total++;
+      if (answers[i].userAnswer !== null && Number(q.answer) === answers[i].userAnswer) {
+        bySection[q.section].correct++;
+      }
+    });
+
+    const pct = total > 0 ? Math.round(correctCount * 100 / total) : 0;
+
+    area.innerHTML = `
+      <div class="report-card">
+        <div style="font-size:14px;color:var(--c-muted);margin-bottom:10px">测试已提交</div>
+        <div class="report-score">${correctCount} <span class="max">/ ${total}</span></div>
+        <div class="report-rate">正确率 ${pct}%</div>
+
+        <div style="display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap">
+          <button class="btn primary" onclick="reviewQuestions()">📖 逐题回顾</button>
+          <button class="btn" onclick="restart()">🔄 再练一遍这套</button>
+          <a class="btn" href="index.html">← 返回首页</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📊 分题型得分</h3>
+        ${Object.keys(bySection).map(s => `
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--c-border)">
+            <span>${SECTION_LABELS[s] || s}</span>
+            <span style="font-weight:600;color:${bySection[s].correct === bySection[s].total ? 'var(--c-success)' : 'var(--c-accent)'}">
+              ${bySection[s].correct} / ${bySection[s].total}
+            </span>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="card wrong-list">
+        <h3 style="color:var(--c-accent)">❌ 错题（${wrongItems.length} 题）</h3>
+        ${wrongItems.length === 0 ? '<p style="color:var(--c-success)">太棒了！本次没有错题 🎉</p>' : wrongItems.map(w => {
+          const userLetter = w.userAnswer !== null ? optionLetter(w.userAnswer) : '未答';
+          const correctLetter = optionLetter(w.correctAnswer);
+          return `
+            <div class="item">
+              <div>
+                <strong>${w.q.id}</strong>
+                <span style="color:var(--c-muted);font-size:12px;margin-left:6px">
+                  你选了 ${userLetter}，正确答案是 ${correctLetter}
+                </span>
+              </div>
+              <a href="analysis.html?q=${w.q.id}">看解析 →</a>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function reviewQuestions() {
+    // 切换类型回到做题，恢复当前 idx，渲染带"已锁定"样式的做题
+    meta.type = 'year' === meta.type ? 'year' : 'random';  // 保持原来的测试类型
+    // 但我们需要让 quiz.html 知道已提交过——直接修改 ids 也没用，换个方式：
+    // 用一个新 flag
+    sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify({ ...meta, reviewMode: true }));
+    currentIdx = 0;
+    renderReview();
+  }
+
+  function renderReview() {
+    // 复用做题 UI，但所有选项锁定 + 显示正确/错误
+    const area = document.getElementById('quizArea');
+    const q = questions[currentIdx];
+    const ans = answers[currentIdx];
+    const total = questions.length;
+
+    area.innerHTML = `
+      <div class="quiz-header">
+        <div style="font-weight:600">
+          📖 逐题回顾 · 第 ${currentIdx + 1} / ${total} 题
+          ${q.status === 'unverified' ? '<span class="badge tbd" style="margin-left:6px">待核</span>' : ''}
+        </div>
+        <div style="margin-left:auto">
+          <a href="analysis.html?q=${q.id}" class="btn">🔍 查看完整解析</a>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-meta">
+          <span>${SECTION_LABELS[q.section] || q.section} · #${q.index}</span>
+          <span>你选了 ${ans.userAnswer !== null ? optionLetter(ans.userAnswer) : '未答'} · 正确答案 ${optionLetter(Number(q.answer))}</span>
+        </div>
+        <div class="q-stem">${q.stem}</div>
+        <div class="q-options">
+          ${q.options.map((opt, i) => {
+            const num = i + 1;
+            const correct = num === Number(q.answer);
+            const user = ans.userAnswer === num;
+            let cls = ['q-option', 'locked'];
+            if (correct) cls.push('correct');
+            else if (user) cls.push('selected');
+            return `
+              <div class="${cls.join(' ')}" data-idx="${num}">
+                <div class="letter">${optionLetter(num)}</div>
+                <div style="font-family:'Segoe UI',sans-serif;flex:1">${extractOptionText(opt)}</div>
+                ${correct ? '<span style="color:var(--c-success);font-weight:600">✓ 正确</span>' : ''}
+                ${!correct && user ? '<span style="color:var(--c-accent);font-weight:600">✗ 你的选择</span>' : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn" onclick="currentIdx--;renderReview()" ${currentIdx === 0 ? 'disabled' : ''}>← 上一题</button>
+        <button class="btn primary" onclick="currentIdx++;renderReview()" ${currentIdx === total-1 ? 'disabled' : ''}>下一题 →</button>
+      </div>
+    `;
+  }
+
+  function restart() {
+    answers = questions.map(() => ({ id: null, userAnswer: null }));
+    // 恢复原始 meta
+    const origType = (meta.type === 'year' || meta.type === 'random') ? meta.type : 'random';
+    sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify({
+      ...meta, type: origType, reviewMode: false
+    }));
+    Store.clearAttempt();
+    currentIdx = 0;
+    submitted = false;
+    renderQuestion();
+  }
+
+  init();
+</script>
+</body>
+</html>

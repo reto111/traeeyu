@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIeyu · 年份详情</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .section-block {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .section-block h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--c-primary);
+    margin-bottom: 14px;
+  }
+  .section-block h3 .count {
+    font-size: 13px;
+    color: var(--c-muted);
+    font-weight: 400;
+  }
+  .qn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+    gap: 8px;
+  }
+  .qn-btn {
+    position: relative;
+    padding: 10px 0;
+    border-radius: 6px;
+    border: 1px solid var(--c-border);
+    background: var(--c-bg);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--c-text);
+    transition: all .15s;
+  }
+  .qn-btn:hover { background: var(--c-primary-soft); border-color: var(--c-primary); color: var(--c-primary); }
+  .qn-btn.tbd { border-style: dashed; border-color: #ccc; color: var(--c-muted); background: #fff; }
+  .qn-btn.tbd:hover { border-color: var(--c-warning); color: var(--c-warning); }
+  .qn-btn.done { background: var(--c-success-soft); border-color: var(--c-success); color: var(--c-success); }
+  .qn-btn.wrong { background: var(--c-accent-soft); border-color: var(--c-accent); color: var(--c-accent); }
+
+  .section-actions {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .empty-year {
+    text-align: center; padding: 60px 20px; color: var(--c-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo">A</div>
+      AIeyu <small>俄语专四题库</small>
+    </div>
+    <div class="crumbs">
+      <a href="index.html">首页</a>
+      <span class="sep">›</span>
+      <span id="crumbYear">…</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <h1 id="pageTitle">加载中…</h1>
+  <div id="content"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script>
+  const SECTION_LABELS = DataLoader.SECTION_LABELS;
+  const q = getQuery();
+  const year = parseInt(q.year, 10);
+
+  async function init() {
+    await DataLoader.loadAll();
+    document.getElementById('crumbYear').textContent = `${year} 年真题`;
+    document.getElementById('pageTitle').textContent = `${year} 年真题`;
+    render();
+  }
+
+  function render() {
+    const sections = DataLoader.getYearSections(year);
+    const sectionKeys = Object.keys(sections).sort();
+    const content = document.getElementById('content');
+
+    if (sectionKeys.length === 0) {
+      content.innerHTML = `<div class="empty-year">
+        <h3>${year} 年真题</h3>
+        <p>这个年份还没有导入真题数据。</p>
+      </div>`;
+      return;
+    }
+
+    content.innerHTML = sectionKeys.map(sec => {
+      const questions = sections[sec];
+      // 每区一个"开始此题型"按钮
+      const startBtns = `
+        <div class="section-actions">
+          <button class="btn primary" onclick="startSection('${sec}')">🚀 开始练习此题型</button>
+          <button class="btn" onclick="startSectionRange('${sec}')">🎯 自定义题号范围</button>
+        </div>
+      `;
+      const grid = questions.map(q => {
+        const classes = ['qn-btn'];
+        if (q.status === 'unverified') classes.push('tbd');
+        // 标记是否做过（简化：不记具体对错状态，等做题页回来再更新）
+        return `
+          <button class="${classes.join(' ')}" onclick="openQuestion('${q.section}', ${q.index})" title="题号 ${q.index}${q.status === 'unverified' ? ' · 待核' : ''}">
+            ${q.index}
+            ${q.status === 'unverified' ? '<span style="font-size:9px;position:absolute;top:2px;right:3px">⚠</span>' : ''}
+          </button>
+        `;
+      }).join('');
+      return `
+        <div class="section-block">
+          <h3>${SECTION_LABELS[sec] || sec} <span class="count">${questions.length} 题</span></h3>
+          ${startBtns}
+          <div class="qn-grid">${grid}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function startSection(section) {
+    const questions = DataLoader.getYearQuestions(year)
+      .filter(q => q.section === section && q.status !== 'unverified');
+    if (questions.length === 0) { alert('该题型没有可练习的题目'); return; }
+    Store.saveAttempt(questions.map(q => ({ id: q.id, userAnswer: null })));
+    sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify({
+      type: 'year', year, section,
+      ids: questions.map(q => q.id)
+    }));
+    window.location.href = `quiz.html?year=${year}&section=${section}`;
+  }
+
+  function startSectionRange(section) {
+    const questions = DataLoader.getYearQuestions(year)
+      .filter(q => q.section === section && q.status !== 'unverified');
+    if (questions.length === 0) { alert('该题型没有可练习的题目'); return; }
+    // 简单实现：让用户输入开始题和结束题
+    const from = prompt(`从第几题开始？（1 ~ ${questions.length}）`, '1');
+    if (from === null) return;
+    const to = prompt(`到第几题结束？（${from} ~ ${questions.length}）`, questions.length);
+    if (to === null) return;
+    const fromN = parseInt(from, 10), toN = parseInt(to, 10);
+    if (isNaN(fromN) || isNaN(toN) || fromN < 1 || toN > questions.length || fromN > toN) {
+      alert('范围不合法'); return;
+    }
+    const picked = questions.filter(q => q.index >= fromN && q.index <= toN);
+    Store.saveAttempt(picked.map(q => ({ id: q.id, userAnswer: null })));
+    sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify({
+      type: 'year', year, section, from: fromN, to: toN,
+      ids: picked.map(q => q.id)
+    }));
+    window.location.href = `quiz.html?year=${year}&section=${section}`;
+  }
+
+  function openQuestion(section, index) {
+    // 单题直达解析页（如果做过），否则提示
+    const question = DataLoader.getQuestion(year, section, index);
+    if (!question) return;
+    // 构造一个只含这一题的 attempt 并跳转解析页
+    const attempts = Store.getAttempt() || [];
+    const myAnswer = attempts.find(a => a.id === question.id);
+    if (myAnswer && myAnswer.userAnswer !== null) {
+      // 已经做过，直接进解析页
+      window.location.href = `analysis.html?q=${question.id}`;
+    } else {
+      // 没做过——让用户先进入完整套卷做题流程
+      alert('请先从本页点击"开始练习此题型"，完成整套题目后再进入解析页。');
+    }
+  }
+
+  init();
+</script>
+</body>
+</html>

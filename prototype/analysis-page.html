@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIeyu 解析页 · 交互草图</title>
+<style>
+  :root {
+    --c-bg: #faf8f5;
+    --c-surface: #ffffff;
+    --c-text: #1a1a1a;
+    --c-muted: #6b6258;
+    --c-border: #e6e0d6;
+    --c-accent: #b83a2e;
+    --c-accent-soft: #fbe9e7;
+    --c-primary: #2d5f8a;
+    --c-primary-soft: #e4eef5;
+    --c-success: #2e7d32;
+    --c-success-soft: #e8f5e9;
+    --c-warning: #e65100;
+    --c-warning-soft: #fff3e0;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--c-bg);
+    color: var(--c-text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  .topbar {
+    background: var(--c-surface);
+    border-bottom: 1px solid var(--c-border);
+    padding: 14px 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .topbar-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .brand .logo {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-accent) 100%);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 14px;
+  }
+  .brand small { color: var(--c-muted); font-weight: 400; font-size: 13px; margin-left: 4px; }
+  .crumbs { font-size: 13px; color: var(--c-muted); }
+  .crumbs .sep { margin: 0 6px; color: #ccc; }
+  .crumbs a { color: var(--c-primary); text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .nav-btns { display: flex; gap: 8px; }
+  .nav-btns button {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--c-text);
+  }
+  .nav-btns button:hover { background: var(--c-primary-soft); border-color: var(--c-primary); }
+
+  .container { max-width: 880px; margin: 24px auto 64px; padding: 0 32px; }
+
+  /* 用户答案对比条 */
+  .answer-bar {
+    background: var(--c-accent-soft);
+    border: 1px solid #f5c4bd;
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .answer-bar.correct {
+    background: var(--c-success-soft);
+    border-color: #a5d6a7;
+  }
+  .answer-bar .icon {
+    font-size: 24px;
+    width: 36px; height: 36px;
+    background: var(--c-accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .answer-bar.correct .icon { background: var(--c-success); }
+  .answer-bar .text { font-size: 14px; flex: 1; }
+  .answer-bar .text strong { font-size: 16px; }
+
+  /* 状态切换器 */
+  .state-switcher {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+  .state-switcher .label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--c-muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .state-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .state-btns button {
+    flex: 1;
+    min-width: 140px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    border: 2px solid var(--c-border);
+    background: var(--c-surface);
+    cursor: pointer;
+    font-size: 13px;
+    text-align: left;
+    transition: all .15s;
+  }
+  .state-btns button .badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; display: inline-block; margin-bottom: 4px; }
+  .state-btns button .title { font-weight: 600; font-size: 14px; }
+  .state-btns button .desc { font-size: 12px; color: var(--c-muted); }
+
+  .state-btns button.active-empty { border-color: #ccc; background: #f5f5f5; }
+  .state-btns button.active-draft { border-color: var(--c-warning); background: var(--c-warning-soft); }
+  .state-btns button.active-verified { border-color: var(--c-success); background: var(--c-success-soft); }
+  .state-btns button:disabled { opacity: .5; cursor: default; }
+
+  /* 题目卡片 */
+  .question-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .q-meta .qid { font-family: "Consolas", monospace; font-size: 12px; color: var(--c-muted); background: #f3efe9; padding: 2px 8px; border-radius: 4px; }
+  .q-meta .badge { padding: 2px 10px; border-radius: 10px; font-size: 12px; font-weight: 500; }
+  .badge.verified { background: var(--c-success-soft); color: var(--c-success); }
+  .badge.draft { background: var(--c-warning-soft); color: var(--c-warning); }
+  .badge.empty { background: #f5f5f5; color: #999; }
+  .badge.tbd { background: #f3efe9; color: var(--c-muted); border: 1px dashed #ccc; }
+
+  .q-stem {
+    font-family: "Segoe UI", sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--c-text);
+    margin-bottom: 18px;
+    padding: 18px 22px;
+    background: #fdfcf9;
+    border-radius: 6px;
+    border-left: 4px solid var(--c-primary);
+    font-style: normal;
+  }
+
+  .q-options { display: flex; flex-direction: column; gap: 8px; }
+  .q-option {
+    padding: 12px 18px;
+    border: 1px solid var(--c-border);
+    border-radius: 6px;
+    font-size: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: all .15s;
+    position: relative;
+  }
+  .q-option .letter {
+    flex-shrink: 0;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #f3efe9;
+    color: var(--c-muted);
+    font-weight: 700;
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px;
+  }
+  .q-option .opt-text { flex: 1; font-family: "Segoe UI", sans-serif; }
+
+  .q-option.correct {
+    border-color: var(--c-success);
+    background: var(--c-success-soft);
+    border-width: 2px;
+  }
+  .q-option.correct .letter {
+    background: var(--c-success);
+    color: #fff;
+  }
+  .q-option.correct::after {
+    content: "✓ 正确答案";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--c-success);
+    font-weight: 600;
+  }
+
+  .q-option.user-picked {
+    border-color: var(--c-accent);
+    background: var(--c-accent-soft);
+    border-width: 2px;
+  }
+  .q-option.user-picked .letter {
+    background: var(--c-accent);
+    color: #fff;
+  }
+  .q-option.user-picked::before {
+    content: "✗ 你的选择";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: var(--c-accent);
+    font-weight: 600;
+  }
+  .q-option.user-picked.correct::before { display: none; }
+
+  /* 解析区域 */
+  .analysis-card {
+    background: var(--c-surface);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .analysis-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--c-primary);
+    color: var(--c-text);
+  }
+  .analysis-card h3 .state-badge {
+    font-size: 12px;
+    padding: 3px 12px;
+    border-radius: 12px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  .analysis-section {
+    margin-bottom: 22px;
+    padding-bottom: 22px;
+    border-bottom: 1px dashed var(--c-border);
+  }
+  .analysis-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .section-title .num {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--c-primary);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title.correct .num { background: var(--c-success); }
+  .section-title.wrong .num { background: var(--c-accent); }
+
+  .section-body { padding-left: 36px; }
+  .section-body p { margin-bottom: 8px; }
+
+  /* 干扰项列表 */
+  .distractor-list { display: flex; flex-direction: column; gap: 12px; }
+  .distractor-item {
+    background: #fdfcf9;
+    border: 1px solid var(--c-border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--c-accent);
+  }
+  .distractor-item .head {
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 14px;
+    color: var(--c-accent);
+  }
+  .distractor-item.recommended .head { color: var(--c-text); }
+  .distractor-item.recommended {
+    border-left-color: var(--c-success);
+    background: var(--c-success-soft);
+  }
+
+  /* 草稿提示 */
+  .draft-warning {
+    background: var(--c-warning-soft);
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+  }
+  .draft-warning .icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .draft-warning .content { font-size: 13px; color: #bf360c; }
+  .draft-warning .content strong { display: block; margin-bottom: 2px; color: var(--c-warning); }
+
+  /* 空解析 */
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--c-muted);
+  }
+  .empty-state .big-icon { font-size: 48px; margin-bottom: 14px; opacity: .4; }
+  .empty-state p { margin-bottom: 6px; }
+
+  /* 考点标签 */
+  .tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag-item {
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+    padding: 3px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* 底部操作 */
+  .bottom-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .btn {
+    padding: 12px 24px;
+    border-radius: 6px;
+    border: 1px solid var(--c-border);
+    background: var(--c-surface);
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all .15s;
+  }
+  .btn.primary {
+    background: var(--c-primary);
+    color: #fff;
+    border-color: var(--c-primary);
+  }
+  .btn.primary:hover { background: #1f4a6e; }
+  .btn.success {
+    background: var(--c-success);
+    color: #fff;
+    border-color: var(--c-success);
+  }
+  .btn:hover:not(.primary):not(.success) { background: var(--c-primary-soft); border-color: var(--c-primary); color: var(--c-primary); }
+
+  /* 来源信息 */
+  .source-info {
+    font-size: 12px;
+    color: var(--c-muted);
+    padding: 12px 0;
+    border-top: 1px solid var(--c-border);
+    margin-top: 8px;
+  }
+  .source-info strong { color: var(--c-text); }
+
+  /* 演示说明 */
+  .demo-hint {
+    background: linear-gradient(135deg, var(--c-primary-soft), var(--c-accent-soft));
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: var(--c-muted);
+    text-align: center;
+  }
+  .demo-hint strong { color: var(--c-text); }
+
+  /* 上一题/下一题 */
+  .page-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-top: 1px solid var(--c-border);
+    margin-top: 20px;
+  }
+  .page-nav a {
+    color: var(--c-primary);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 6px;
+  }
+  .page-nav a:hover { background: var(--c-primary-soft); }
+  .page-nav a.disabled { color: #ccc; cursor: default; pointer-events: none; }
+
+  @media (max-width: 720px) {
+    .container { padding: 16px; }
+    .topbar-inner { padding: 0 16px; flex-wrap: wrap; }
+    .question-card, .analysis-card { padding: 18px; }
+    .state-btns { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div style="display:flex;align-items:center;gap:20px">
+      <div class="brand">
+        <div class="logo">A</div>
+        AIeyu <small>俄语专四题库</small>
+      </div>
+      <div class="crumbs">
+        <a href="#">题库首页</a>
+        <span class="sep">›</span>
+        <a href="#">2023 年真题</a>
+        <span class="sep">›</span>
+        <a href="#">词汇语法</a>
+        <span class="sep">›</span>
+        第 1 题
+      </div>
+    </div>
+    <div class="nav-btns">
+      <button onclick="switchUserAnswer()">🔄 切换"你选了 A / B"</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- 演示提示 -->
+  <div class="demo-hint">
+    <strong>💡 交互说明：</strong>点击下方"解析状态切换器"，可预览同一道题在三种解析状态下的展示差异。点击右上角按钮可切换用户当时的作答。
+  </div>
+
+  <!-- 用户答案对比条 -->
+  <div id="answerBar" class="answer-bar">
+    <div class="icon">✗</div>
+    <div class="text">
+      你当时选了 <strong style="color:var(--c-accent)">B (что)</strong>，正确答案是 <strong style="color:var(--c-success)">A (чтобы)</strong>
+    </div>
+    <a href="#analysis" class="btn" style="padding:8px 16px">看解析 ↓</a>
+  </div>
+
+  <!-- 状态切换器（仅演示用） -->
+  <div class="state-switcher">
+    <div class="label">解析状态切换器（演示）</div>
+    <div class="state-btns">
+      <button id="btn-empty" onclick="setState('empty')">
+        <span class="badge" style="background:#f5f5f5;color:#999">无解析</span>
+        <div class="title">暂无解析</div>
+        <div class="desc">只显示题目和答案</div>
+      </button>
+      <button id="btn-draft" onclick="setState('draft')">
+        <span class="badge" style="background:var(--c-warning-soft);color:var(--c-warning)">模型草稿</span>
+        <div class="title">草稿待校核</div>
+        <div class="desc">AI 生成，可能有错</div>
+      </button>
+      <button id="btn-verified" onclick="setState('verified')" class="active-verified">
+        <span class="badge" style="background:var(--c-success-soft);color:var(--c-success)">已校核</span>
+        <div class="title">编辑确认</div>
+        <div class="desc">完整可信的解析</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- 题目卡片 -->
+  <div class="question-card">
+    <div class="q-meta">
+      <span class="qid">2023-vocab-01</span>
+      <span style="font-size:12px;color:var(--c-muted)">2023 年 · 词汇语法 · 第 1 题</span>
+      <span style="font-size:12px;color:var(--c-muted);margin-left:auto">来源：2023 年真题纸质版第 12 页</span>
+    </div>
+
+    <div class="q-stem">
+      Он давно мечтал ___ поступить в Московский университет.
+    </div>
+
+    <div class="q-options">
+      <div class="q-option correct" id="opt-1">
+        <div class="letter">А</div>
+        <div class="opt-text">чтобы</div>
+      </div>
+      <div class="q-option user-picked" id="opt-2">
+        <div class="letter">Б</div>
+        <div class="opt-text">что</div>
+      </div>
+      <div class="q-option" id="opt-3">
+        <div class="letter">В</div>
+        <div class="opt-text">как</div>
+      </div>
+      <div class="q-option" id="opt-4">
+        <div class="letter">Г</div>
+        <div class="opt-text">где</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 解析区域 -->
+  <div class="analysis-card" id="analysis">
+    <h3>
+      题目解析
+      <span id="analysisBadge" class="state-badge verified">已校核</span>
+    </h3>
+
+    <!-- 草稿专属提示 -->
+    <div id="draftWarning" class="draft-warning" style="display:none">
+      <div class="icon">⚠️</div>
+      <div class="content">
+        <strong>本解析为 AI 生成的草稿，未经人工校核。</strong>
+        其中可能存在语法判断错误或不严谨的地方，请以语法书和老师讲解为准。你可以通过反馈按钮报告可疑之处。
+      </div>
+    </div>
+
+    <!-- 已校核/草稿共用内容 -->
+    <div id="analysisContent">
+
+      <!-- 1. 原句与翻译 -->
+      <div class="analysis-section">
+        <div class="section-title">
+          <div class="num">1</div>
+          <div>原句与翻译</div>
+        </div>
+        <div class="section-body">
+          <p style="font-family:'Segoe UI',sans-serif;font-style:italic;color:var(--c-primary);font-size:16px;margin-bottom:8px">
+            Он давно мечтал, чтобы поступить в Московский университет.
+          </p>
+          <p><strong>中文翻译：</strong>他很久以前就梦想着能进入莫斯科大学。</p>
+          <p style="color:var(--c-muted);font-size:13px;margin-top:8px">
+            注：题干省略了重复主语 <em>он</em>，完整从句应为 <em>чтобы он поступил</em>，但由于与主句主语相同，俄语习惯省略并使用不定式。
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. 正确选项为什么对 -->
+      <div class="analysis-section">
+        <div class="section-title correct">
+          <div class="num">2</div>
+          <div>为什么选 А (чтобы) · 正确选项理由</div>
+        </div>
+        <div class="section-body">
+          <p>动词 <strong style="color:var(--c-success)">мечтать</strong>（梦想、渴望）是一个表示<strong>愿望</strong>的动词，当它后面需要接"希望做某事"时，使用固定结构：</p>
+          <p style="background:#fdfcf9;border-left:3px solid var(--c-success);padding:10px 14px;margin:8px 0;border-radius:4px">
+            <code style="background:transparent;color:var(--c-text)">мечтать о том, чтобы + <u>不定式</u></code>
+          </p>
+          <p>这里连接词 <strong>чтобы</strong> 的作用是引导表示<strong>目的/愿望</strong>的从句。由于主句主语 <em>Он</em> 与从句主语 <em>он</em> 相同，俄语允许省略重复主语，从句直接使用不定式 <em>поступить</em>。</p>
+          <p>其他表愿望的动词（<em>хотеть, желать, стремиться</em> 等）也有类似搭配，<strong>чтобы + 不定式</strong> 是专四必考的目的状语从句结构。</p>
+        </div>
+      </div>
+
+      <!-- 3. 干扰项为什么错 -->
+      <div class="analysis-section">
+        <div class="section-title wrong">
+          <div class="num">3</div>
+          <div>其他选项为什么不成立</div>
+        </div>
+        <div class="section-body">
+          <div class="distractor-list">
+
+            <div class="distractor-item recommended">
+              <div class="head">❌ 选项 Б · <span style="font-family:'Segoe UI',sans-serif">что</span>（你选了这个）</div>
+              <p><strong>错因类型：语法结构不匹配</strong></p>
+              <p><em>что</em> 引导的是<strong>陈述事实</strong>的从句，要求后面跟<strong>完整句子</strong>（有主语和变位动词）。如果选 <em>что</em>，句子必须改成：</p>
+              <p style="background:#fdfcf9;padding:8px 12px;border-radius:4px;font-family:'Segoe UI',sans-serif;font-style:italic;color:var(--c-muted);margin:4px 0">
+                Он давно мечтал о том, что <u>он поступает</u> в Московский университет.
+              </p>
+              <p>但题干末尾是不定式 <em>поступить</em>（没有主语、没有变位），这就排除了 <em>что</em> 的可能性。<strong>不定式短语只能跟在 <em>чтобы</em> 后面。</strong></p>
+            </div>
+
+            <div class="distractor-item">
+              <div class="head">❌ 选项 В · <span style="font-family:'Segoe UI',sans-serif">как</span></div>
+              <p><strong>错因类型：语义不通</strong></p>
+              <p><em>как</em> 表示"如何、怎样"，用于引入<strong>方式状语</strong>（如 <em>Он не знал, как туда добраться.</em>）。代入本题后，句子变成"梦想<strong>怎样</strong>进入莫斯科大学"——这不是俄语表达愿望的习惯方式，语义逻辑也不通。</p>
+            </div>
+
+            <div class="distractor-item">
+              <div class="head">❌ 选项 Г · <span style="font-family:'Segoe UI',sans-serif">где</span></div>
+              <p><strong>错因类型：逻辑矛盾</strong></p>
+              <p><em>где</em> 表示地点。"梦想<strong>在某个地方</strong>进入大学"在逻辑上说不通——进入大学本身就涉及地点，不需要再用地点连接词 <em>где</em> 来限定。</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 考点归纳 -->
+      <div class="analysis-section">
+        <div class="section-title">
+          <div class="num">4</div>
+          <div>这道题考什么？</div>
+        </div>
+        <div class="section-body">
+          <p>本题的核心考点是<strong>表愿望动词 + 连接词的搭配</strong>。解题关键两步：</p>
+          <ol style="padding-left:20px;margin-top:8px">
+            <li>识别出 <em>мечтать</em> 属于"表愿望动词"（<em>хотеть, желать, мечтать, стремиться</em> 同类）</li>
+            <li>看到题干末尾是<strong>不定式</strong> → 锁定连接词为 <em>чтобы</em>（<em>что</em> 要跟完整句子，<em>как/где</em> 语义不对）</li>
+          </ol>
+          <div class="tags-row">
+            <span class="tag-item">目的状语从句</span>
+            <span class="tag-item">连接词 чтобы / что 区分</span>
+            <span class="tag-item">表愿望动词固定搭配</span>
+            <span class="tag-item">不定式与完整从句的结构差异</span>
+          </div>
+          <p style="margin-top:14px;color:var(--c-muted);font-size:13px">
+            <strong>同类考点参考：</strong><a href="#" style="color:var(--c-primary)">2022-vocab-05（动词 желать 的同类搭配题）</a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 空解析内容 -->
+    <div id="emptyContent" style="display:none">
+      <div class="empty-state">
+        <div class="big-icon">📝</div>
+        <p><strong>这道题还没有解析</strong></p>
+        <p style="font-size:13px">当前只能看到正确答案。解析内容正在逐题补充中，敬请期待。</p>
+        <p style="font-size:13px;color:var(--c-accent);margin-top:8px">你可以先记录这道题，稍后回来查看。</p>
+      </div>
+    </div>
+
+    <!-- 来源信息 -->
+    <div class="source-info" id="sourceInfo">
+      <div><strong>答案来源：</strong>2023 年真题纸质版第 12 页 · 已确认</div>
+      <div id="verificationInfo"><strong>解析校核：</strong>2026-12-10 · 由 AIEYU 编辑校核确认</div>
+    </div>
+  </div>
+
+  <!-- 底部操作 -->
+  <div class="bottom-actions">
+    <button class="btn" onclick="alert('已标记，将从错题本移除')">✓ 标记已掌握</button>
+    <div style="display:flex;gap:8px">
+      <button class="btn" onclick="alert('反馈已提交，谢谢！')">⚠️ 报告解析有误</button>
+      <button class="btn primary" onclick="alert('已加入错题本')">📚 加入错题本</button>
+    </div>
+  </div>
+
+  <!-- 上一题 / 下一题 -->
+  <div class="page-nav">
+    <a href="#">← 上一题：2023-vocab-02</a>
+    <a href="#">下一题：2023-vocab-03 →</a>
+  </div>
+
+  <!-- 底部占位 -->
+  <div style="text-align:center;color:var(--c-muted);font-size:12px;margin-top:40px">
+    AIeyu 俄语专四题库与解析助手 · 解析页交互草图 v0.1 · 仅作产品讨论用途
+  </div>
+
+</div>
+
+<script>
+  // 状态切换
+  function setState(state) {
+    // 更新按钮高亮
+    document.querySelectorAll('.state-btns button').forEach(b => {
+      b.classList.remove('active-empty', 'active-draft', 'active-verified');
+    });
+    document.getElementById('btn-' + state).classList.add('active-' + state);
+
+    // 更新徽章
+    const badge = document.getElementById('analysisBadge');
+    badge.className = 'state-badge ' + state;
+    if (state === 'verified') {
+      badge.textContent = '已校核';
+    } else if (state === 'draft') {
+      badge.textContent = '模型草稿';
+    } else {
+      badge.textContent = '无解析';
+    }
+
+    // 草稿警告
+    document.getElementById('draftWarning').style.display = (state === 'draft') ? 'flex' : 'none';
+
+    // 内容切换
+    document.getElementById('analysisContent').style.display = (state === 'empty') ? 'none' : 'block';
+    document.getElementById('emptyContent').style.display = (state === 'empty') ? 'block' : 'none';
+
+    // 来源信息中的校核记录
+    document.getElementById('verificationInfo').style.display = (state === 'verified') ? 'block' : 'none';
+  }
+
+  // 用户答案切换（演示用）
+  let userChoice = 'B';
+  function switchUserAnswer() {
+    userChoice = (userChoice === 'B') ? 'A' : (userChoice === 'A') ? 'C' : 'B';
+    const bar = document.getElementById('answerBar');
+    bar.classList.remove('correct');
+    if (userChoice === 'A') {
+      // 答对了
+      bar.classList.add('correct');
+      bar.querySelector('.icon').textContent = '✓';
+      bar.querySelector('.text').innerHTML = '你答对了！<strong style="color:var(--c-success)">A (чтобы)</strong> 就是正确答案';
+      // 去掉用户选的标记，给正确选项加
+      document.querySelectorAll('.q-option').forEach(el => el.classList.remove('user-picked'));
+      document.getElementById('opt-1').classList.add('user-picked', 'correct');
+    } else if (userChoice === 'B') {
+      bar.classList.remove('correct');
+      bar.querySelector('.icon').textContent = '✗';
+      bar.querySelector('.text').innerHTML = '你当时选了 <strong style="color:var(--c-accent)">B (что)</strong>，正确答案是 <strong style="color:var(--c-success)">A (чтобы)</strong>';
+      document.querySelectorAll('.q-option').forEach(el => el.classList.remove('user-picked', 'correct'));
+      document.getElementById('opt-2').classList.add('user-picked');
+      document.getElementById('opt-1').classList.add('correct');
+    } else {
+      bar.classList.remove('correct');
+      bar.querySelector('.icon').textContent = '✗';
+      bar.querySelector('.text').innerHTML = '你当时选了 <strong style="color:var(--c-accent)">C (как)</strong>，正确答案是 <strong style="color:var(--c-success)">A (чтобы)</strong>';
+      document.querySelectorAll('.q-option').forEach(el => el.classList.remove('user-picked', 'correct'));
+      document.getElementById('opt-3').classList.add('user-picked');
+      document.getElementById('opt-1').classList.add('correct');
+    }
+  }
+
+  // 初始加载
+  setState('verified');
+</script>
+
+</body>
+</html>

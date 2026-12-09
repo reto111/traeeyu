@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIeyu · 题目解析</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* 用户答案对比条 */
+  .answer-bar {
+    background: var(--c-accent-soft);
+    border: 1px solid #f5c4bd;
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .answer-bar.correct { background: var(--c-success-soft); border-color: #a5d6a7; }
+  .answer-bar .icon {
+    width: 36px; height: 36px; background: var(--c-accent); color: #fff;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 20px;
+  }
+  .answer-bar.correct .icon { background: var(--c-success); }
+  .answer-bar .text { font-size: 14px; flex: 1; }
+  .answer-bar .text strong { font-size: 16px; }
+
+  /* 题目卡片 */
+  .question-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .q-meta {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center;
+  }
+  .qid { font-family: "Consolas", monospace; font-size: 12px; color: var(--c-muted);
+         background: #f3efe9; padding: 2px 8px; border-radius: 4px; }
+  .q-stem {
+    font-family: "Segoe UI", sans-serif; font-size: 18px; line-height: 1.6;
+    padding: 18px 22px; background: #fdfcf9; border-radius: 6px;
+    border-left: 4px solid var(--c-primary); margin-bottom: 18px;
+  }
+  .q-options { display: flex; flex-direction: column; gap: 8px; }
+  .q-option {
+    padding: 12px 18px; border: 1px solid var(--c-border); border-radius: 6px;
+    display: flex; align-items: flex-start; gap: 12px; transition: all .15s;
+    position: relative; font-size: 15px;
+  }
+  .q-option .letter {
+    flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+    background: #f3efe9; color: var(--c-muted); font-weight: 700; font-size: 12px;
+    display: flex; align-items: center; justify-content: center; margin-top: 1px;
+  }
+  .q-option .opt-text { flex: 1; font-family: "Segoe UI", sans-serif; }
+  .q-option.correct { border-color: var(--c-success); background: var(--c-success-soft); border-width: 2px; }
+  .q-option.correct .letter { background: var(--c-success); color: #fff; }
+  .q-option.user-picked { border-color: var(--c-accent); background: var(--c-accent-soft); border-width: 2px; }
+  .q-option.user-picked .letter { background: var(--c-accent); color: #fff; }
+
+  /* 解析区域 */
+  .analysis-card {
+    background: var(--c-surface); border-radius: 10px; padding: 24px 28px;
+    margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .analysis-card h2 {
+    display: flex; align-items: center; gap: 10px;
+    padding-bottom: 12px; border-bottom: 2px solid var(--c-primary);
+  }
+  .analysis-card h2 .badge { font-size: 12px; padding: 3px 12px; border-radius: 12px; }
+
+  .analysis-section {
+    margin-bottom: 22px; padding-bottom: 22px;
+    border-bottom: 1px dashed var(--c-border);
+  }
+  .analysis-section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  .section-title {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px; font-weight: 600;
+  }
+  .section-title .num {
+    width: 26px; height: 26px; border-radius: 50%; background: var(--c-primary);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; flex-shrink: 0;
+  }
+  .section-title.correct .num { background: var(--c-success); }
+  .section-title.wrong .num { background: var(--c-accent); }
+
+  .section-body { padding-left: 36px; }
+  .section-body p { margin-bottom: 8px; }
+
+  .distractor-list { display: flex; flex-direction: column; gap: 12px; }
+  .distractor-item {
+    background: #fdfcf9; border: 1px solid var(--c-border); border-radius: 6px;
+    padding: 12px 16px; border-left: 3px solid var(--c-accent);
+  }
+  .distractor-item.correct-one { border-left-color: var(--c-success); background: var(--c-success-soft); }
+  .distractor-item .head { font-weight: 600; margin-bottom: 4px; font-size: 14px; }
+  .distractor-item.correct-one .head { color: var(--c-success); }
+  .distractor-item:not(.correct-one) .head { color: var(--c-accent); }
+
+  .tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag-item {
+    background: var(--c-primary-soft); color: var(--c-primary);
+    padding: 3px 12px; border-radius: 12px; font-size: 12px; font-weight: 500;
+  }
+
+  /* 草稿/空解析提示 */
+  .state-notice {
+    border-radius: 8px; padding: 14px 18px; margin-bottom: 16px;
+    display: flex; gap: 12px;
+  }
+  .state-notice.draft { background: var(--c-warning-soft); border: 1px solid #ffcc80; }
+  .state-notice.empty { background: #f5f5f5; border: 1px solid #ddd; color: var(--c-muted); text-align: center; justify-content: center; }
+  .state-notice .icon { font-size: 20px; flex-shrink: 0; }
+  .state-notice .content { font-size: 13px; }
+  .state-notice .content strong { display: block; margin-bottom: 2px; }
+
+  /* 底部操作 */
+  .bottom-bar {
+    display: flex; justify-content: space-between; gap: 10px; margin-top: 20px;
+    padding-top: 20px; border-top: 1px solid var(--c-border); flex-wrap: wrap;
+  }
+
+  .source-info {
+    font-size: 12px; color: var(--c-muted); margin-top: 16px;
+    padding-top: 14px; border-top: 1px solid var(--c-border);
+  }
+
+  /* 错题本模式 */
+  .wrong-list-page .wrong-item {
+    padding: 14px 20px; background: var(--c-surface);
+    border: 1px solid var(--c-border); border-radius: 8px;
+    margin-bottom: 10px; display: flex; justify-content: space-between;
+    align-items: center; box-shadow: var(--shadow);
+  }
+  .wrong-item .meta { color: var(--c-muted); font-size: 12px; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo">A</div>
+      AIeyu <small>俄语专四题库</small>
+    </div>
+    <div class="crumbs" id="crumbs">解析页</div>
+  </div>
+</div>
+
+<div class="container" id="main">
+  <div class="loading">加载中…</div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script>
+  const q = getQuery();
+  const SECTION_LABELS = DataLoader.SECTION_LABELS;
+
+  async function init() {
+    await DataLoader.loadAll();
+
+    if (q.wrong === '1') {
+      renderWrongList();
+    } else if (q.q) {
+      renderSingle(q.q);
+    } else {
+      document.getElementById('main').innerHTML =
+        '<div class="error">参数错误。<a href="index.html">返回首页</a></div>';
+    }
+  }
+
+  // === 错题本 ===
+  function renderWrongList() {
+    const ids = Store.getWrongList();
+    const main = document.getElementById('main');
+    document.title = 'AIeyu · 错题本';
+
+    if (ids.length === 0) {
+      main.innerHTML = `
+        <h1>📖 我的错题本</h1>
+        <div class="card" style="text-align:center;padding:40px">
+          <p style="color:var(--c-muted);font-size:16px">太棒了！错题本是空的 🎉</p>
+          <p style="color:var(--c-muted);font-size:13px;margin-top:8px">快去首页找套卷开始练习吧。</p>
+          <a href="index.html" class="btn primary" style="margin-top:14px">← 回到首页</a>
+        </div>
+      `;
+      return;
+    }
+
+    main.innerHTML = `
+      <h1>📖 我的错题本 <span style="font-size:16px;color:var(--c-muted);font-weight:400">共 ${ids.length} 题</span></h1>
+      <div class="wrong-list-page">
+        ${ids.map(id => {
+          const qObj = DataLoader.getQuestionById(id);
+          if (!qObj) return '';
+          const count = Store.isWrong(id) ? Store.getWrongList().length : 0;
+          return `
+            <div class="wrong-item">
+              <div>
+                <strong><a href="analysis.html?q=${id}">${id}</a></strong>
+                <div class="meta">
+                  ${qObj.year} · ${SECTION_LABELS[qObj.section] || qObj.section} · 第 ${qObj.index} 题
+                  · 正确答案 ${optionLetter(Number(qObj.answer))}
+                  ${Store.isWrong(id) ? ` · 错过 ${Store.getWrongList().length > 0 ? count : 1} 次` : ''}
+                </div>
+              </div>
+              <div>
+                <button class="btn ghost" style="padding:6px 12px;font-size:12px" onclick="Store.markMastered('${id}');location.reload()">✓ 已掌握</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  // === 单题解析 ===
+  function renderSingle(id) {
+    const qObj = DataLoader.getQuestionById(id);
+    const main = document.getElementById('main');
+    if (!qObj) {
+      main.innerHTML = `<div class="error">未找到题目 ${id}。<a href="index.html">返回首页</a></div>`;
+      return;
+    }
+    const analysis = DataLoader.getAnalysis(id);
+    const analysisState = analysis ? analysis.state : 'empty';
+
+    // 面包屑
+    document.getElementById('crumbs').innerHTML = `
+      <a href="index.html">首页</a><span class="sep">›</span>
+      <a href="year.html?year=${qObj.year}">${qObj.year} 年</a><span class="sep">›</span>
+      ${SECTION_LABELS[qObj.section] || qObj.section}<span class="sep">›</span>
+      第 ${qObj.index} 题解析
+    `;
+    document.title = `AIeyu · ${id} 解析`;
+
+    // 查用户是否做过这道题
+    const attempts = Store.getAttempt() || [];
+    const userRecord = attempts.find(a => a.id === id);
+    const userAnswer = userRecord ? userRecord.userAnswer : null;
+    const correctAnswer = Number(qObj.answer);
+
+    // 顶部对比条（只有做过的显示）
+    let answerBar = '';
+    if (userAnswer !== null) {
+      const isCorrect = userAnswer === correctAnswer;
+      answerBar = `
+        <div class="answer-bar ${isCorrect ? 'correct' : ''}">
+          <div class="icon">${isCorrect ? '✓' : '✗'}</div>
+          <div class="text">
+            ${isCorrect
+              ? `<strong style="color:var(--c-success)">答对了！你选的 ${optionLetter(userAnswer)} 就是正确答案。</strong>`
+              : `你当时选了 <strong style="color:var(--c-accent)">${optionLetter(userAnswer)}</strong>，正确答案是 <strong style="color:var(--c-success)">${optionLetter(correctAnswer)}</strong>`
+            }
+          </div>
+          <a href="#analysisStart" class="btn" style="padding:8px 14px">看解析 ↓</a>
+        </div>
+      `;
+    }
+
+    // 题目卡片：选项高亮
+    const optionsHTML = qObj.options.map((opt, i) => {
+      const num = i + 1;
+      let cls = ['q-option'];
+      if (num === correctAnswer) cls.push('correct');
+      if (num === userAnswer && num !== correctAnswer) cls.push('user-picked');
+      return `
+        <div class="${cls.join(' ')}">
+          <div class="letter">${optionLetter(num)}</div>
+          <div class="opt-text">${extractOptionText(opt)}</div>
+          ${num === correctAnswer ? '<span style="color:var(--c-success);font-size:13px;font-weight:600">✓ 正确答案</span>' : ''}
+          ${num === userAnswer && num !== correctAnswer ? '<span style="color:var(--c-accent);font-size:13px;font-weight:600">✗ 你选的</span>' : ''}
+        </div>
+      `;
+    }).join('');
+
+    // 解析内容
+    let analysisHTML = '';
+
+    if (analysisState === 'empty' || !analysis) {
+      analysisHTML = `
+        <div class="state-notice empty">
+          <div class="content">
+            <strong>这道题还没有解析内容</strong>
+            题库已经收录题目和正确答案，但解析正在逐题补充中。你可以稍后回来查看。
+          </div>
+        </div>
+      `;
+    } else {
+      // 草稿提示
+      if (analysisState === 'draft') {
+        analysisHTML += `
+          <div class="state-notice draft">
+            <div class="icon">⚠️</div>
+            <div class="content">
+              <strong>本解析为 AI 生成的草稿，未经人工校核。</strong>
+              其中可能存在语法判断错误或不严谨之处，请以语法书和老师讲解为准。
+            </div>
+          </div>
+        `;
+      }
+
+      // 干扰项解析：正确项 + 其他项分别渲染
+      const distractorsHTML = analysis.distractorReasons && analysis.distractorReasons.length > 0
+        ? analysis.distractorReasons.map(d => {
+            const isCorrect = Number(d.optionIndex) === correctAnswer;
+            return `
+              <div class="distractor-item ${isCorrect ? 'correct-one' : ''}">
+                <div class="head">
+                  ${isCorrect ? '✓ 正确选项' : '❌ 干扰项'}
+                  · 选项 ${optionLetter(Number(d.optionIndex))}
+                  · <em style="font-family:'Segoe UI',sans-serif;font-weight:400;color:var(--c-muted)">${extractOptionText(qObj.options[Number(d.optionIndex) - 1])}</em>
+                </div>
+                <p>${d.reason}</p>
+              </div>
+            `;
+          }).join('')
+        : '';
+
+      // 考点标签
+      const tagsHTML = analysis.grammarPoints && analysis.grammarPoints.length > 0
+        ? `<div class="tags-row">${analysis.grammarPoints.map(t => `<span class="tag-item">${t}</span>`).join('')}</div>`
+        : '';
+
+      analysisHTML += `
+        ${analysis.originalMeaning ? `
+          <div class="analysis-section">
+            <div class="section-title"><div class="num">1</div><div>原句与翻译</div></div>
+            <div class="section-body">
+              <p style="font-family:'Segoe UI',sans-serif;font-style:italic;color:var(--c-primary);font-size:16px">${qObj.stem}</p>
+              <p><strong>中文翻译：</strong>${analysis.originalMeaning}</p>
+            </div>
+          </div>
+        ` : ''}
+
+        ${analysis.correctReason ? `
+          <div class="analysis-section">
+            <div class="section-title correct"><div class="num">2</div><div>为什么选 ${optionLetter(correctAnswer)} · 正确选项理由</div></div>
+            <div class="section-body">
+              <p>${analysis.correctReason}</p>
+            </div>
+          </div>
+        ` : ''}
+
+        ${distractorsHTML ? `
+          <div class="analysis-section">
+            <div class="section-title wrong"><div class="num">3</div><div>其他选项为什么不成立</div></div>
+            <div class="section-body">
+              <div class="distractor-list">${distractorsHTML}</div>
+            </div>
+          </div>
+        ` : ''}
+
+        ${tagsHTML ? `
+          <div class="analysis-section">
+            <div class="section-title"><div class="num">4</div><div>涉及的考点</div></div>
+            <div class="section-body">
+              ${tagsHTML}
+            </div>
+          </div>
+        ` : ''}
+
+        ${analysis.notes ? `
+          <div class="source-info">
+            <strong>校核备注：</strong>${analysis.notes}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    // 最终拼装
+    main.innerHTML = `
+      ${answerBar}
+
+      <div class="question-card">
+        <div class="q-meta">
+          <span class="qid">${qObj.id}</span>
+          <span>${qObj.year} 年 · ${SECTION_LABELS[qObj.section] || qObj.section} · 第 ${qObj.index} 题</span>
+          ${qObj.status === 'unverified' ? '<span class="badge tbd">待核</span>' : '<span class="badge ok">已确认</span>'}
+        </div>
+        <div class="q-stem">${qObj.stem}</div>
+        <div class="q-options">${optionsHTML}</div>
+        <div class="source-info">
+          <div><strong>题目来源：</strong>${qObj.source || '未知'}</div>
+          <div><strong>正确答案：</strong>${optionLetter(correctAnswer)}</div>
+        </div>
+      </div>
+
+      <div class="analysis-card" id="analysisStart">
+        <h2>
+          题目解析
+          <span class="badge ${analysisState === 'verified' ? 'verified' : analysisState === 'draft' ? 'draft' : 'empty'}">
+            ${analysisState === 'verified' ? '已校核' : analysisState === 'draft' ? '模型草稿' : '无解析'}
+          </span>
+        </h2>
+        ${analysisHTML}
+      </div>
+
+      <div class="bottom-bar">
+        <div>
+          <button class="btn" onclick="Store.markMastered('${id}');alert('已标记为掌握，将从错题本移除')">✓ 标记已掌握</button>
+          <button class="btn" onclick="Store.markWrong('${id}');alert('已加入错题本')" style="margin-left:6px">📚 加入错题本</button>
+        </div>
+        <a class="btn primary" href="year.html?year=${qObj.year}">← 返回套卷</a>
+      </div>
+    `;
+  }
+
+  init();
+</script>
+</body>
+</html>

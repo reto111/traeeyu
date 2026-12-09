@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIeyu 俄语专四题库 · 首页</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .hero {
+    background: linear-gradient(135deg, var(--c-primary-soft) 0%, var(--c-accent-soft) 100%);
+    border-radius: 12px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    border-left: 6px solid var(--c-accent);
+  }
+  .hero h1 { margin-bottom: 10px; }
+  .hero p { color: var(--c-muted); margin-bottom: 18px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .year-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .year-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: all .15s;
+    display: block;
+    color: var(--c-text);
+  }
+  .year-card:hover {
+    border-color: var(--c-primary);
+    box-shadow: 0 2px 10px rgba(45,95,138,0.15);
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+  .year-card .year-num {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--c-primary);
+    margin-bottom: 6px;
+  }
+  .year-card .status { font-size: 12px; color: var(--c-muted); margin-bottom: 12px; }
+  .year-card .sections { display: flex; flex-wrap: wrap; gap: 4px; }
+  .year-card .sections span {
+    font-size: 11px;
+    background: var(--c-primary-soft);
+    color: var(--c-primary);
+    padding: 2px 8px;
+    border-radius: 8px;
+  }
+
+  .random-panel {
+    background: var(--c-surface);
+    border: 2px dashed var(--c-primary);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+  }
+  .random-panel h2 { color: var(--c-primary); }
+  .random-panel label { display: block; font-size: 13px; color: var(--c-muted); margin-bottom: 6px; margin-top: 12px; }
+  .random-panel .controls { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end; }
+  .random-panel .checks { display: flex; gap: 10px; flex-wrap: wrap; }
+  .random-panel .checks label {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--c-bg); padding: 6px 12px; border-radius: 20px;
+    font-size: 13px; cursor: pointer; border: 1px solid var(--c-border);
+  }
+  .random-panel .checks label input { margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo">A</div>
+      AIeyu <small>俄语专四题库与解析助手</small>
+    </div>
+    <div class="crumbs">首页</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <h1>俄语专四，这样练才高效</h1>
+    <p>真题库按年份、题型系统练习。每道题答错都能看懂——<strong>正确选项为什么对，你选的那个为什么错</strong>。</p>
+    <div class="actions">
+      <a href="#years" class="btn primary">按年份开始练习 →</a>
+      <a href="#random" class="btn">🎲 随机组卷测试</a>
+    </div>
+  </div>
+
+  <!-- 随机组卷 -->
+  <div class="random-panel" id="random">
+    <h2>🎲 随机组卷测试</h2>
+    <p style="font-size:13px;color:var(--c-muted);margin-bottom:8px">从题库中随机抽取题目生成一套模拟卷，做完会有完整报告。</p>
+    <div class="controls">
+      <div style="flex:1;min-width:260px">
+        <label>选择年份</label>
+        <div class="checks" id="yearChecks">
+          <em style="color:var(--c-muted);font-size:12px">加载中…</em>
+        </div>
+      </div>
+    </div>
+    <div>
+      <label>选择题型</label>
+      <div class="checks">
+        <label><input type="checkbox" value="grammar" checked> 语法</label>
+        <label><input type="checkbox" value="lexicon" checked> 词汇</label>
+        <label><input type="checkbox" value="culture" checked> 国情</label>
+        <label><input type="checkbox" value="reading" checked> 阅读</label>
+      </div>
+    </div>
+    <div style="display:flex;gap:16px;align-items:center;margin-top:16px">
+      <div>
+        <label>题目数量</label>
+        <select id="randCount">
+          <option value="10">10 题</option>
+          <option value="20" selected>20 题</option>
+          <option value="30">30 题</option>
+          <option value="50">50 题</option>
+        </select>
+      </div>
+      <button class="btn primary" onclick="startRandom()">🚀 开始测试</button>
+    </div>
+  </div>
+
+  <!-- 年份列表 -->
+  <h2 id="years">📚 真题年份</h2>
+  <div id="yearGrid" class="year-grid"><div class="loading">加载中…</div></div>
+
+  <!-- 错题本入口 -->
+  <div id="wrongEntry" style="margin-top:28px;display:none">
+    <a href="analysis.html?wrong=1" class="btn">📖 我的错题本</a>
+  </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/app.js"></script>
+<script>
+  const SECTION_LABELS = DataLoader.SECTION_LABELS;
+
+  async function init() {
+    await DataLoader.loadAll();
+    renderYearGrid();
+    renderYearChecks();
+
+    // 错题本入口
+    const wrongIds = Store.getWrongList();
+    if (wrongIds.length > 0) {
+      document.getElementById('wrongEntry').style.display = 'block';
+    }
+  }
+
+  function renderYearGrid() {
+    const years = DataLoader.getYears();
+    const grid = document.getElementById('yearGrid');
+    if (years.length === 0) {
+      grid.innerHTML = '<div class="loading">还没有导入任何年份的真题。请把 JSON 文件放到 <code>/data/questions/</code> 目录下。</div>';
+      return;
+    }
+    grid.innerHTML = years.map(y => {
+      const sections = DataLoader.getYearSections(y);
+      const total = Object.values(sections).reduce((a, b) => a + b.length, 0);
+      const tbd = Object.values(sections).flat().filter(q => q.status === 'unverified').length;
+      const sectionBadges = Object.keys(sections).map(s =>
+        `<span>${SECTION_LABELS[s] || s} · ${sections[s].length}题</span>`
+      ).join('');
+      return `
+        <a href="year.html?year=${y}" class="year-card">
+          <div class="year-num">${y}</div>
+          <div class="status">${total} 题已收录${tbd ? ` · ${tbd} 题待核` : ''}</div>
+          <div class="sections">${sectionBadges}</div>
+        </a>
+      `;
+    }).join('');
+  }
+
+  function renderYearChecks() {
+    const years = DataLoader.getYears();
+    const box = document.getElementById('yearChecks');
+    if (years.length === 0) { box.innerHTML = '<em>无数据</em>'; return; }
+    box.innerHTML = years.map(y =>
+      `<label><input type="checkbox" value="${y}" checked> ${y}</label>`
+    ).join('');
+  }
+
+  function startRandom() {
+    const yearCheckboxes = document.querySelectorAll('#yearChecks input:checked');
+    const years = Array.from(yearCheckboxes).map(c => Number(c.value));
+    const sectionCheckboxes = document.querySelectorAll('#random [type="checkbox"][value]');
+    const sections = Array.from(sectionCheckboxes).filter(c => c.checked).map(c => c.value);
+    const count = parseInt(document.getElementById('randCount').value, 10);
+
+    if (years.length === 0) { alert('请至少选择一个年份'); return; }
+    if (sections.length === 0) { alert('请至少选择一个题型'); return; }
+
+    const picked = DataLoader.pickRandomQuestions({ years, sections, count });
+    if (picked.length === 0) { alert('所选条件下没有可抽取的题目（可能全是待核题）'); return; }
+
+    // 把抽到的题存到 Store，跳转做题页
+    Store.saveAttempt(picked.map(q => ({ id: q.id, userAnswer: null })));
+    sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify({
+      type: 'random',
+      years, sections, count,
+      ids: picked.map(q => q.id)
+    }));
+    window.location.href = 'quiz.html?type=random';
+  }
+
+  init();
+</script>
+</body>
+</html>
