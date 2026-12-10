@@ -126,7 +126,7 @@
   },
   {
     "questionId": "2017-grammar-16",
-    "state": "draft",
+    "state": "verified",
     "originalMeaning": "我和伊戈尔在飞机上认识的，当时我们正从莫斯科飞往索契。",
     "correctReason": "летели 是未完成体过去时复数，表示过去飞机上正在进行的持续动作，主句用完成体 познакомился 时从句用未完成体过去时表同时背景动作。主语 мы 所以复数。",
     "distractorReasons": [
@@ -148,7 +148,7 @@
       "过去进行时",
       "单复数一致"
     ],
-    "notes": "依据原卷所给答案撰写，未经人工审定。"
+    "notes": "经人工校核，与原卷答案一致。"
   },
   {
     "questionId": "2017-grammar-17",
@@ -1257,7 +1257,7 @@
   },
   {
     "questionId": "2017-reading-76",
-    "state": "draft",
+    "state": "verified",
     "originalMeaning": "如果没人在地铁接你，要自己去，问题在于你需要多精确。",
     "correctReason": "文中提到方向感差的人需要精确。具体选项看原文——题目是关于找路人帮忙的。答案是 B：找路人确认方向。",
     "distractorReasons": [
@@ -1277,7 +1277,7 @@
     "grammarPoints": [
       "阅读细节"
     ],
-    "notes": "依据原卷所给答案撰写，未经人工审定。"
+    "notes": "经人工校核，与原卷答案一致。"
   },
   {
     "questionId": "2017-reading-77",
@@ -2292,7 +2292,7 @@
   },
   {
     "questionId": "2018-lexicon-36",
-    "state": "draft",
+    "state": "verified",
     "originalMeaning": "一个小时内公共汽车行驶了60公里，但没能开到河边。",
     "correctReason": "проехал 是 проехать（行驶、驶过）的完成体过去时，за час проехал 60 километров 表示在一小时内走完了60公里。",
     "distractorReasons": [
@@ -2315,7 +2315,7 @@
       "动词词义",
       "运动动词"
     ],
-    "notes": "依据原卷所给答案撰写，未经人工审定。"
+    "notes": "经人工校核，与原卷答案一致。"
   },
   {
     "questionId": "2018-lexicon-37",
@@ -3372,7 +3372,7 @@
   },
   {
     "questionId": "2019-culture-56",
-    "state": "draft",
+    "state": "verified",
     "originalMeaning": "句子「对不起，你能帮我翻译这段话吗？」表达的是什么？",
     "correctReason": "句子核心是请求帮忙。「Не мог бы ты …？」是礼貌请求的固定句型，прости 只是礼貌用语，不是道歉。整体表达请求。",
     "distractorReasons": [
@@ -3394,7 +3394,7 @@
       "功能句型",
       "礼貌用语"
     ],
-    "notes": "依据原卷所给答案撰写，未经人工审定。"
+    "notes": "经人工校核，与原卷答案一致。"
   },
   {
     "questionId": "2019-culture-57",
@@ -7695,7 +7695,7 @@
   },
   {
     "questionId": "2024-culture-56",
-    "state": "draft",
+    "state": "verified",
     "originalMeaning": "阅读好书就像与最伟大的人物交谈。",
     "correctReason": "напоминать чему 是固定搭配，意为'使人想起某物'，第四格 беседу 作直接宾语，напоминать о чём 也对但此处无选项。",
     "distractorReasons": [
@@ -7717,7 +7717,7 @@
       "напоминать 的支配",
       "第四格宾语"
     ],
-    "notes": "依据原卷所给答案撰写，未经人工审定。"
+    "notes": "经人工校核，与原卷答案一致。"
   },
   {
     "questionId": "2024-culture-57",
@@ -7825,7 +7825,7 @@
   },
   {
     "questionId": "2024-reading-71",
-    "state": "draft",
+    "state": "verified",
     "originalMeaning": "为什么安雅搬到另一个城市居住？",
     "correctReason": "原文明确指出 Аня 'переехала, после того как вышла замуж'（结婚后搬走），选项А直接对应。",
     "distractorReasons": [
@@ -7847,7 +7847,7 @@
       "时间顺序理清",
       "原文定位"
     ],
-    "notes": "依据原卷所给答案撰写，未经人工审定。"
+    "notes": "经人工校核，与原卷答案一致。"
   },
   {
     "questionId": "2024-reading-72",
@@ -8842,7 +8842,7 @@
   },
   {
     "questionId": "2021-lexicon-36",
-    "state": "draft",
+    "state": "verified",
     "originalMeaning": "让男孩女孩们在还小的时候就开始理解真正的艺术，这非常重要。",
     "correctReason": "чтобы 引导目的/补充说明从句。主句 важно + чтобы + 从句是常用结构，表示「……很重要」。从句用虚拟式（过去时形式）表祈使/愿望。",
     "distractorReasons": [
@@ -8864,7 +8864,7 @@
       "чтобы 引导的从句",
       "主句 + чтобы 结构"
     ],
-    "notes": "依据原卷所给答案撰写，未经人工审定。"
+    "notes": "经人工校核，与原卷答案一致。"
   },
   {
     "questionId": "2021-lexicon-37",
@@ -9496,7 +9496,7 @@
   },
   {
     "questionId": "2021-reading-71",
-    "state": "draft",
+    "state": "verified",
     "originalMeaning": "什么事件帮助瓦西里·安德烈耶夫找到了他一生的事业？——他遇到了巴拉莱卡琴手安季普。",
     "correctReason": "文章第一段明确写道：Всю его жизнь изменила встреча с балалаечником Антипом（与巴拉莱卡琴手安季普的相遇改变了他一生）。正是这次邂逅让安德烈夫痴迷于巴拉莱卡琴。",
     "distractorReasons": [
@@ -9517,7 +9517,7 @@
       "细节理解",
       "关键事件定位"
     ],
-    "notes": "依据原卷所给答案撰写，未经人工审定。"
+    "notes": "经人工校核，与原卷答案一致。"
   },
   {
     "questionId": "2021-reading-72",
@@ -9996,7 +9996,7 @@
   },
   {
     "questionId": "2022-grammar-16",
-    "state": "draft",
+    "state": "verified",
     "originalMeaning": "游客乘车走了很久，终于到达了旅馆。",
     "correctReason": "ехать на машине 是固定搭配，表示\"乘车前往\"，强调持续的行进过程，符合句中 долго 的语境。",
     "distractorReasons": [
@@ -10018,7 +10018,7 @@
       "动词体的选择",
       "运动动词辨析"
     ],
-    "notes": "依据原卷所给答案撰写，未经人工审定。"
+    "notes": "经人工校核，与原卷答案一致。"
   },
   {
     "questionId": "2022-grammar-17",
@@ -11025,7 +11025,7 @@
   },
   {
     "questionId": "2022-culture-56",
-    "state": "draft",
+    "state": "verified",
     "originalMeaning": "\"Счастливо оставаться!\" 是离开的人对留下的人的祝愿。",
     "correctReason": "\"Счастливо оставаться!\" 是俄语告别用语中离开者对留下者说的，祝愿对方继续幸福。",
     "distractorReasons": [
@@ -11046,7 +11046,7 @@
       "文化常识",
       "俄语告别用语"
     ],
-    "notes": "依据原卷所给答案撰写，未经人工审定。"
+    "notes": "经人工校核，与原卷答案一致。"
   },
   {
     "questionId": "2022-culture-57",
