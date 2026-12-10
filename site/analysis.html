@@ -172,12 +172,103 @@
 
     if (q.wrong === '1') {
       renderWrongList();
+    } else if (q.history === '1') {
+      renderHistory();
     } else if (q.q) {
       renderSingle(q.q);
     } else {
       document.getElementById('main').innerHTML =
         '<div class="error">参数错误。<a href="index.html">返回首页</a></div>';
     }
+  }
+
+  // === 历史测试记录 ===
+  function renderHistory() {
+    const list = Store.getHistory();
+    const main = document.getElementById('main');
+    document.title = 'AIeyu · 历史测试';
+
+    if (list.length === 0) {
+      main.innerHTML = `
+        <h1>📜 历史测试 <span style="font-size:16px;color:var(--c-muted);font-weight:400">还没有记录</span></h1>
+        <div class="card" style="text-align:center;padding:40px">
+          <p style="color:var(--c-muted);font-size:16px">完成一套测试后会自动保存到这里 🎯</p>
+          <p style="color:var(--c-muted);font-size:13px;margin-top:8px">记录你的练习轨迹和正确率变化</p>
+          <a href="index.html" class="btn primary" style="margin-top:14px">← 回到首页开始练习</a>
+        </div>
+      `;
+      return;
+    }
+
+    // 统计：最近 7 天、平均正确率、趋势
+    const now = Date.now();
+    const weekAgo = now - 7 * 86400000;
+    const weekList = list.filter(h => h.time >= weekAgo);
+    const allCorrect = list.reduce((s, h) => s + h.correct, 0);
+    const allTotal = list.reduce((s, h) => s + h.total, 0);
+    const avgRate = allTotal > 0 ? Math.round(allCorrect / allTotal * 100) : 0;
+
+    // 格式化时间
+    function fmtTime(ts) {
+      const d = new Date(ts);
+      const nowD = new Date();
+      const diffDay = Math.floor((nowD - d) / 86400000);
+      if (diffDay === 0) return `今天 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      if (diffDay === 1) return `昨天 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      if (diffDay < 7) return `${diffDay} 天前`;
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    // 描述生成
+    function describe(h) {
+      const m = h.meta || {};
+      if (m.type === 'random') return `🎲 随机组卷（${m.years || '多年'}${m.sections ? '·' + (Array.isArray(m.sections) ? m.sections.map(s=>SECTION_LABELS[s]||s).join('/') : SECTION_LABELS[m.sections]||m.sections) : ''}）`;
+      if (m.type === 'year' && m.section) return `${m.year || ''}年 · ${SECTION_LABELS[m.section] || m.section}专项`;
+      if (m.type === 'year') return `${m.year || ''}年 · 全卷`;
+      if (m.type === 'section') return `${SECTION_LABELS[m.section] || m.section || ''}练习`;
+      return `题目练习`;
+    }
+
+    main.innerHTML = `
+      <h1>📜 历史测试 <span style="font-size:16px;color:var(--c-muted);font-weight:400">共 ${list.length} 次</span></h1>
+
+      <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+        <div class="card" style="flex:1;min-width:160px;padding:14px 18px;margin-bottom:0">
+          <div style="font-size:12px;color:var(--c-muted);margin-bottom:4px">累计正确率</div>
+          <div style="font-size:24px;font-weight:700;color:${avgRate >= 80 ? 'var(--c-success)' : avgRate >= 60 ? 'var(--c-primary)' : 'var(--c-accent)'}">${avgRate}%</div>
+          <div style="font-size:12px;color:var(--c-muted)">${allCorrect}/${allTotal} 题</div>
+        </div>
+        <div class="card" style="flex:1;min-width:160px;padding:14px 18px;margin-bottom:0">
+          <div style="font-size:12px;color:var(--c-muted);margin-bottom:4px">最近 7 天</div>
+          <div style="font-size:24px;font-weight:700;color:var(--c-primary)">${weekList.length} 次</div>
+          <div style="font-size:12px;color:var(--c-muted)">练习记录</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${list.map(h => {
+          const rate = h.total > 0 ? Math.round(h.correct / h.total * 100) : 0;
+          const rateColor = rate >= 80 ? 'var(--c-success)' : rate >= 60 ? 'var(--c-primary)' : 'var(--c-accent)';
+          return `
+            <div class="card" style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:0">
+              <div style="flex:1;min-width:180px">
+                <div style="font-weight:600;font-size:15px;margin-bottom:2px">${describe(h)}</div>
+                <div style="font-size:12px;color:var(--c-muted)">${fmtTime(h.time)}</div>
+              </div>
+              <div style="text-align:right;flex-shrink:0">
+                <div style="font-size:22px;font-weight:700;color:${rateColor}">${rate}%</div>
+                <div style="font-size:12px;color:var(--c-muted)">${h.correct}/${h.total} 题</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div style="margin-top:24px;text-align:center">
+        <button class="btn ghost" onclick="if(confirm('确定清空全部历史记录吗？')){Store._set?Store._set('aieyu_history',[]):localStorage.removeItem('aieyu_history');location.reload()}">🗑 清空历史</button>
+        <a href="index.html" class="btn" style="margin-left:8px">← 返回首页</a>
+      </div>
+    `;
   }
 
   // === 错题本 ===
@@ -299,19 +390,6 @@
         </div>
       `;
     } else {
-      // 草稿提示
-      if (analysisState === 'draft') {
-        analysisHTML += `
-          <div class="state-notice draft">
-            <div class="icon">⚠️</div>
-            <div class="content">
-              <strong>本解析为 AI 生成的草稿，未经人工校核。</strong>
-              其中可能存在语法判断错误或不严谨之处，请以语法书和老师讲解为准。
-            </div>
-          </div>
-        `;
-      }
-
       // 干扰项解析：正确项 + 其他项分别渲染
       const distractorsHTML = analysis.distractorReasons && analysis.distractorReasons.length > 0
         ? analysis.distractorReasons.map(d => {
@@ -372,9 +450,15 @@
           </div>
         ` : ''}
 
-        ${analysis.notes ? `
+        ${analysisState === 'draft' || analysis.notes ? `
           <div class="source-info">
-            <strong>校核备注：</strong>${analysis.notes}
+            ${analysisState === 'draft' ? `
+              <div style="display:flex;gap:6px;margin-bottom:6px">
+                <strong style="color:var(--c-warning)">⚠️ 草稿提示：</strong>
+                <span>本解析由 AI 生成，未经人工校核。可能存在语法判断错误或不严谨之处，请以语法书和老师讲解为准。</span>
+              </div>
+            ` : ''}
+            ${analysis.notes ? `<div><strong>校核备注：</strong>${analysis.notes}</div>` : ''}
           </div>
         ` : ''}
       `;
