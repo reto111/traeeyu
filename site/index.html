@@ -71,6 +71,23 @@
     border-radius: 20px; font-size: 14px; cursor: pointer; border: 1px solid var(--c-border);
   }
   .random-panel .checks label input { margin: 0; }
+
+  /* 未完成套卷横幅 */
+  .resume-banner {
+    background: linear-gradient(135deg, var(--c-warning-soft) 0%, #fff 100%);
+    border: 1px solid var(--c-warning);
+    border-radius: 10px;
+    padding: 16px 22px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .resume-banner .icon { font-size: 28px; }
+  .resume-banner .info { flex: 1; }
+  .resume-banner .info strong { color: var(--c-warning); display: block; }
+  .resume-banner .info span { font-size: 13px; color: var(--c-muted); }
+  .resume-banner .btn { flex-shrink: 0; }
 </style>
 </head>
 <body>
@@ -86,6 +103,9 @@
 </div>
 
 <div class="container">
+
+  <!-- 未完成套卷横幅（JS 动态填充） -->
+  <div id="resumeContainer"></div>
 
   <div class="hero">
     <h1>俄语专四，这样练才高效</h1>
@@ -154,11 +174,64 @@
     renderYearGrid();
     renderYearChecks();
 
-    // 错题本入口
-    const wrongIds = Store.getWrongList();
-    if (wrongIds.length > 0) {
-      document.getElementById('wrongEntry').style.display = 'block';
+    // 未完成套卷横幅
+    renderResumeBanner();
+
+    // 错题本入口（改指向 wrong.html + 显示数量）
+    const wrongMap = Store.getWrongMap();
+    const wrongCount = Object.keys(wrongMap).length;
+    const wrongBtn = document.getElementById('wrongEntry');
+    if (wrongCount > 0) {
+      wrongBtn.style.display = 'inline-block';
+      wrongBtn.textContent = `📖 我的错题本（${wrongCount} 题）`;
+      wrongBtn.href = 'wrong.html';
     }
+  }
+
+  function renderResumeBanner() {
+    const progress = Store.getProgress();
+    const answers = Store.getAttempt();
+    if (!progress || !progress.meta || progress.currentIdx === undefined) return;
+    const meta = progress.meta;
+    const total = meta.ids ? meta.ids.length : 0;
+    const idx = progress.currentIdx;
+    const answeredCount = answers ? answers.filter(a => a.userAnswer !== null).length : 0;
+
+    // 已到最后一题且有提交记录 = 视为完成，不显示
+    if (idx >= total - 1 && answeredCount >= total) return;
+
+    // 构建 URL 参数
+    let url;
+    if (meta.type === 'random') {
+      const ys = (meta.years || []).join(',');
+      const secs = (meta.sections || []).join(',');
+      url = `quiz.html?type=random&years=${ys}&sections=${secs}&count=${meta.count || total}`;
+    } else {
+      url = `quiz.html?year=${meta.year || ''}&section=${meta.section || ''}`;
+    }
+
+    const metaLabel = meta.type === 'random'
+      ? `随机组卷（${(meta.years || []).join(',')} · ${(meta.sections || []).map(s => ({grammar:'语法',lexicon:'词汇',culture:'国情',reading:'阅读'}[s])).join('/')}）`
+      : `${meta.year || ''} 年 ${({grammar:'语法',lexicon:'词汇',culture:'国情',reading:'阅读'})[meta.section] || meta.section}`;
+
+    const container = document.getElementById('resumeContainer');
+    container.innerHTML = `
+      <div class="resume-banner">
+        <div class="icon">⏯️</div>
+        <div class="info">
+          <strong>你有一套未完成的练习</strong>
+          <span>${metaLabel} · 做到第 ${idx + 1} / ${total} 题 · 已答 ${answeredCount} 题</span>
+        </div>
+        <a href="${url}" class="btn primary">继续练习 →</a>
+        <button class="btn" onclick="dismissResume()">忽略</button>
+      </div>
+    `;
+  }
+
+  function dismissResume() {
+    Store.clearProgress();
+    Store.clearAttempt();
+    document.getElementById('resumeContainer').innerHTML = '';
   }
 
   function renderYearGrid() {
