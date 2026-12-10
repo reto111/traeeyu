@@ -186,11 +186,51 @@
     });
 
     updateCrumbs();
+
     if (meta.type === 'report') {
       renderReport();
-    } else {
-      renderQuestion();
+      return;
     }
+
+    // === 进度恢复：检测是否有未完成的同套卷 ===
+    const progress = Store.getProgress();
+    const matchingProgress = progress && progress.meta &&
+      JSON.stringify(progress.meta.ids) === JSON.stringify(meta.ids) &&
+      progress.currentIdx < questions.length - 1;  // 还没到最后一题，视为未完成
+
+    if (matchingProgress) {
+      // 检测是否有已作答的题（用 answers 判断即可）
+      const answeredCount = answers.filter(a => a.userAnswer !== null).length;
+      if (answeredCount > 0 || progress.currentIdx > 0) {
+        const idxToResume = Math.min(progress.currentIdx + 1, questions.length - 1);
+        const confirmed = confirm(
+          `检测到你上次做到第 ${progress.currentIdx + 1} 题（共 ${questions.length} 题，已答 ${answeredCount} 题）。\n\n` +
+          `点 [确定] 继续从第 ${idxToResume + 1} 题开始\n` +
+          `点 [取消] 从头重新开始（答案也会清空）`
+        );
+        if (confirmed) {
+          currentIdx = idxToResume;
+          _shownPassages = new Set();  // passage 重新跟踪
+        } else {
+          // 重新开始：清答案，从第 1 题
+          answers = questions.map(q => ({ id: q.id, userAnswer: null }));
+          currentIdx = 0;
+          Store.clearProgress();
+          Store.clearAttempt();
+        }
+      } else {
+        currentIdx = 0;  // 没作答过，正常从第 1 题开始
+      }
+    } else {
+      currentIdx = 0;
+      // 不是同套卷，清旧进度
+      if (progress && progress.meta && JSON.stringify(progress.meta.ids) !== JSON.stringify(meta.ids)) {
+        Store.clearProgress();
+        Store.clearAttempt();
+      }
+    }
+
+    renderQuestion();
   }
 
   function updateCrumbs() {
@@ -270,6 +310,7 @@
       `}
     `;
     Store.saveAttempt(answers);
+    Store.saveProgress(currentIdx, meta);
   }
 
   function pick(optionNum) {
@@ -305,6 +346,8 @@
     meta.type = 'report';
     sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify(meta));
     submitted = true;
+    // 清掉未完成标记
+    Store.clearProgress();
     renderReport();
   }
 
