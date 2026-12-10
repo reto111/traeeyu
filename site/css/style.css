@@ -24,7 +24,7 @@ body {
   background: var(--c-bg);
   color: var(--c-text);
   line-height: 1.7;
-  font-size: 15px;
+  font-size: 16px;  /* 避免 iOS Safari 聚焦放大 */
   min-height: 100vh;
 }
 
@@ -100,6 +100,7 @@ a:hover { text-decoration: underline; }
 .btn {
   display: inline-block;
   padding: 10px 20px;
+  min-height: 44px;  /* 触控目标标准 */
   border-radius: 6px;
   border: 1px solid var(--c-border);
   background: var(--c-surface);
@@ -109,6 +110,7 @@ a:hover { text-decoration: underline; }
   color: var(--c-text);
   transition: all .15s;
   text-decoration: none;
+  line-height: 1.2;
 }
 .btn:hover { background: var(--c-primary-soft); border-color: var(--c-primary); color: var(--c-primary); text-decoration: none; }
 .btn.primary { background: var(--c-primary); color: #fff; border-color: var(--c-primary); }
@@ -120,12 +122,19 @@ a:hover { text-decoration: underline; }
 
 /* 输入/选择 */
 select, input[type="text"], input[type="number"] {
-  padding: 8px 12px;
+  padding: 10px 14px;
+  min-height: 44px;  /* 触控目标标准 */
   border: 1px solid var(--c-border);
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 16px;   /* iOS Safari 聚焦不缩放 */
   background: var(--c-surface);
   font-family: inherit;
+}
+/* checkbox 触控目标放大 */
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  transform: scale(1.1);
 }
 
 /* 标题 */
@@ -146,4 +155,14 @@ h3 { font-size: 16px; margin-bottom: 10px; font-weight: 600; }
   .container, .topbar-inner { padding: 0 16px; }
   .container { margin-top: 16px; }
   .brand small { display: none; }
+  .container .card { padding: 16px 18px; }
+}
+
+/* 手机窄屏优化 */
+@media (max-width: 420px) {
+  h1 { font-size: 22px; }
+  h2 { font-size: 18px; }
+  .q-stem { font-size: 16px !important; padding: 14px 16px !important; }
+  .q-option { padding: 10px 14px !important; font-size: 14px !important; }
+  .analysis-card, .question-card { padding: 18px 16px !important; }
 }
