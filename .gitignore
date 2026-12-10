@@ -42,6 +42,10 @@ _extracted_reading/
 # ===== 废弃目录 =====
 src/
 
+# ===== OCR / PDF 提取中间产物 =====
+_ocr_out/
+_tmp/
+
 # ===== 日志与临时文件 =====
 *.log
 *.tmp
