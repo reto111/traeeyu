@@ -137,6 +137,15 @@
         <label><input type="checkbox" value="reading" checked> 阅读</label>
       </div>
     </div>
+    <div>
+      <label>按考点筛选（可选，留空=不限制）</label>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <select id="randGrammarPoint" style="min-width:220px;padding:8px 12px;border:1px solid var(--c-border);border-radius:6px;background:#fff">
+          <option value="">— 不按考点筛选 —</option>
+        </select>
+        <em id="randPointCount" style="font-size:12px;color:var(--c-muted)"></em>
+      </div>
+    </div>
     <div style="display:flex;gap:16px;align-items:center;margin-top:16px">
       <div>
         <label>题目数量</label>
@@ -173,6 +182,7 @@
     await DataLoader.loadAll();
     renderYearGrid();
     renderYearChecks();
+    renderGrammarPointSelect();
 
     // 未完成套卷横幅
     renderResumeBanner();
@@ -186,6 +196,35 @@
       wrongBtn.textContent = `📖 我的错题本（${wrongCount} 题）`;
       wrongBtn.href = 'wrong.html';
     }
+  }
+
+  function renderGrammarPointSelect() {
+    const sel = document.getElementById('randGrammarPoint');
+    const points = DataLoader.getAllGrammarPoints({ minCount: 2 });
+    // 高频放前面，最多显示 60 个
+    points.slice(0, 60).forEach(({ tag, count }) => {
+      const opt = document.createElement('option');
+      opt.value = tag;
+      opt.textContent = `${tag}（${count}题）`;
+      sel.appendChild(opt);
+    });
+    // 选了考点后动态显示可抽题数
+    sel.addEventListener('change', updatePointCount);
+  }
+
+  function updatePointCount() {
+    const sel = document.getElementById('randGrammarPoint');
+    const countEl = document.getElementById('randPointCount');
+    const tag = sel.value;
+    if (!tag) { countEl.textContent = ''; return; }
+
+    const yearCheckboxes = document.querySelectorAll('#yearChecks input:checked');
+    const years = Array.from(yearCheckboxes).map(c => Number(c.value));
+    const sectionCheckboxes = document.querySelectorAll('#random [type="checkbox"][value]');
+    const sections = Array.from(sectionCheckboxes).filter(c => c.checked).map(c => c.value);
+
+    const picked = DataLoader.pickRandomQuestions({ years, sections, count: 1000, grammarPoints: [tag] });
+    countEl.textContent = `共 ${picked.length} 题可用`;
   }
 
   function renderResumeBanner() {
@@ -273,18 +312,23 @@
     const sectionCheckboxes = document.querySelectorAll('#random [type="checkbox"][value]');
     const sections = Array.from(sectionCheckboxes).filter(c => c.checked).map(c => c.value);
     const count = parseInt(document.getElementById('randCount').value, 10);
+    const pointSel = document.getElementById('randGrammarPoint');
+    const grammarPoint = pointSel.value || null;
 
     if (years.length === 0) { alert('请至少选择一个年份'); return; }
     if (sections.length === 0) { alert('请至少选择一个题型'); return; }
 
-    const picked = DataLoader.pickRandomQuestions({ years, sections, count });
-    if (picked.length === 0) { alert('所选条件下没有可抽取的题目（可能全是待核题）'); return; }
+    const picked = DataLoader.pickRandomQuestions({ years, sections, count, grammarPoints: grammarPoint ? [grammarPoint] : null });
+    if (picked.length === 0) {
+      const extra = grammarPoint ? `（"${grammarPoint}"在所选条件下没有题目）` : '';
+      alert('所选条件下没有可抽取的题目' + extra + '（可能全是待核题）'); return;
+    }
 
     // 把抽到的题存到 Store，跳转做题页
     Store.saveAttempt(picked.map(q => ({ id: q.id, userAnswer: null })));
     sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify({
       type: 'random',
-      years, sections, count,
+      years, sections, count, grammarPoint,
       ids: picked.map(q => q.id)
     }));
     window.location.href = 'quiz.html?type=random';

@@ -114,12 +114,13 @@ const DataLoader = (() => {
   }
 
   // 随机抽题：从所有 status=ok 的题里按条件抽
-  function pickRandomQuestions({ years, sections, count }) {
+  function pickRandomQuestions({ years, sections, count, grammarPoints }) {
     const pool = [];
     years.forEach(y => {
       const yearQs = getYearQuestions(y).filter(q =>
         (!sections || sections.includes(q.section)) &&
-        q.status !== 'unverified'
+        q.status !== 'unverified' &&
+        (!grammarPoints || grammarPoints.length === 0 || _hasGrammarPoint(q.id, grammarPoints))
       );
       pool.push(...yearQs);
     });
@@ -131,9 +132,43 @@ const DataLoader = (() => {
     return pool.slice(0, Math.min(count, pool.length));
   }
 
+  function _hasGrammarPoint(questionId, targetPoints) {
+    const ana = _allAnalyses[questionId];
+    if (!ana || !ana.grammarPoints) return false;
+    return targetPoints.some(tp => ana.grammarPoints.includes(tp));
+  }
+
+  // 获取所有考点标签（按频次排序）
+  function getAllGrammarPoints({ minCount = 1, section = null } = {}) {
+    const counter = {};
+    Object.values(_allAnalyses || {}).forEach(ana => {
+      if (!ana.grammarPoints) return;
+      if (section) {
+        // 过滤 section：从 questionId 推断
+        const parts = ana.questionId.split('-');
+        if (parts[1] !== section) return;
+      }
+      ana.grammarPoints.forEach(t => {
+        const k = t.trim();
+        counter[k] = (counter[k] || 0) + 1;
+      });
+    });
+    return Object.entries(counter)
+      .filter(([, c]) => c >= minCount)
+      .map(([tag, count]) => ({ tag, count }))
+      .sort((a, b) => b.count - a.count);
+  }
+
+  // 按考点过滤某 section 的题目
+  function filterQuestionsByGrammarPoints(questions, targetPoints) {
+    if (!targetPoints || targetPoints.length === 0) return questions;
+    return questions.filter(q => _hasGrammarPoint(q.id, targetPoints));
+  }
+
   return {
     loadAll, getYears, getYearQuestions, getYearSections,
     getQuestion, getQuestionById, getAnalysis, getPassage, pickRandomQuestions,
+    getAllGrammarPoints, filterQuestionsByGrammarPoints,
     SECTION_LABELS
   };
 })();
