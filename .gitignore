@@ -36,6 +36,12 @@ Desktop.ini
 *.swo
 *~
 
+# ===== PDF 提取的中间产物（阅读原文等）=====
+_extracted_reading/
+
+# ===== 废弃目录 =====
+src/
+
 # ===== 日志与临时文件 =====
 *.log
 *.tmp
