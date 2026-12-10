@@ -204,7 +204,8 @@
         ${ids.map(id => {
           const qObj = DataLoader.getQuestionById(id);
           if (!qObj) return '';
-          const count = Store.isWrong(id) ? Store.getWrongList().length : 0;
+          const wrongMap = Store.getWrongMap();
+          const count = wrongMap[id] || 0;
           return `
             <div class="wrong-item">
               <div>
@@ -212,7 +213,7 @@
                 <div class="meta">
                   ${qObj.year} · ${SECTION_LABELS[qObj.section] || qObj.section} · 第 ${qObj.index} 题
                   · 正确答案 ${optionLetter(Number(qObj.answer))}
-                  ${Store.isWrong(id) ? ` · 错过 ${Store.getWrongList().length > 0 ? count : 1} 次` : ''}
+                  ${count > 0 ? ` · 错过 ${count} 次` : ''}
                 </div>
               </div>
               <div>

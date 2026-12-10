@@ -58,11 +58,14 @@ const Store = (() => {
     const m = _get(K_WRONG, {});
     return Object.keys(m);
   }
+  function getWrongMap() {
+    return _get(K_WRONG, {});
+  }
 
   return {
     saveAttempt, getAttempt, clearAttempt,
     saveProgress, getProgress, clearProgress,
     addHistory, getHistory,
-    markWrong, markMastered, isWrong, getWrongList
+    markWrong, markMastered, isWrong, getWrongList, getWrongMap
   };
 })();

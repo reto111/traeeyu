@@ -8,15 +8,12 @@ const DataLoader = (() => {
   let _allAnalyses = null;   // { "2023-vocab-01": {...}, ... }
   let _allPassages = null;   // { "2023-reading-text-1": {...}, ... }
 
+  // 俄语专四题型（数据里实际出现的 section）
   const SECTION_LABELS = {
     grammar: '语法',
     lexicon: '词汇',
     culture: '国情',
-    reading: '阅读',
-    listening: '听力',
-    cloze: '完形',
-    translation: '翻译',
-    writing: '写作'
+    reading: '阅读'
   };
 
   // 需要导入的年份列表（后续可以自动扫描）
@@ -75,8 +72,8 @@ const DataLoader = (() => {
     return _allQuestions[year] || [];
   }
 
-  // section 显示顺序（按题目先后）
-  const SECTION_ORDER = ['grammar', 'lexicon', 'culture', 'reading', 'listening', 'cloze', 'translation', 'writing'];
+  // section 显示顺序（按专四真题实际先后）
+  const SECTION_ORDER = ['grammar', 'lexicon', 'culture', 'reading'];
 
   function getYearSections(year) {
     const questions = getYearQuestions(year);
