@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2023-lexicon-49",
+    "state":  "verified",
+    "originalMeaning":  "四月初的城里到处散发着春天的气息，阳光灿烂。",
+    "correctReason":  "пахнуть чем 是固定搭配，意为散发……气味，要求第五格。весной 引申为春天的气息。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "весны 是第二格。пахнуть 不能接第二格。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "весне 是第三格，不与 пахнуть 搭配。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "весну 是第四格。пахнуть 不是及物动词。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "感官动词搭配",
+                          "第五格用法",
+                          "пахнуть чем"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-79",
+    "state":  "verified",
+    "originalMeaning":  "作者对方向感差的人的态度是什么？",
+    "correctReason":  "理解、同情的态度。文中说这是很正常的事，不用难为情。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "A. 批评——不是批评。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "B. 嘲笑——不是嘲笑。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "文章没有说方向感差的人应该打扮整洁，这完全超出文章范围。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "作者态度"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

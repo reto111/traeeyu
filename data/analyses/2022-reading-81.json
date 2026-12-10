@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-81",
+    "state":  "verified",
+    "originalMeaning":  "格奥尔基·格雷奇科的母亲每晚担心什么？",
+    "correctReason":  "原文：\"каждыю ночь беспокоилась, не случилось ли что-нибудь на заводе...\" 担心工厂的事情。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "退休后的生活是已退休后的事。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "儿子的安全未提及。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "家务不是她担心的内容。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "人物心理"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

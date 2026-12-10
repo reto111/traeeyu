@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2022-lexicon-40",
+    "state":  "verified",
+    "originalMeaning":  "我们把行李寄存在姑姑家，她的家距离火车站步行五分钟。",
+    "correctReason":  "чей 是物主关系代词，与 дом（阳性单数）保持性数格一致。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "чьей 是阴性第二格，与 дом（阳性）性不一致。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "какой 是疑问代词，不能表示所属关系。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "которой 是阴性格形式，性数格都与 дом 不符。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "定语从句",
+                          "物主关系代词",
+                          "чей 的用法"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-culture-59",
+    "state":  "verified",
+    "originalMeaning":  "2023 年圣彼得堡庆祝建成多少周年？",
+    "correctReason":  "圣彼得堡由彼得大帝 1703 年建立。2023 - 1703 = 320，即建城 320 周年。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "300 周年是 2003 年，容易混淆。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "310 周年是 2013 年。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "350 周年是 2053 年。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "历史常识",
+                          "简单计算"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

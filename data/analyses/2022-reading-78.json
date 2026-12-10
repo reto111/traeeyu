@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-78",
+    "state":  "verified",
+    "originalMeaning":  "库尔恰托夫在哪一年开始主持原子弹研制？",
+    "correctReason":  "原文：\"в 1942 году ... правительство поручило И. Курчатову возглавить разработку...\"",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "1939年是发现原子核能量的年份。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "1949年是苏联原子弹试验成功年。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "1954年是第一座核电站建成年。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "时间信息定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

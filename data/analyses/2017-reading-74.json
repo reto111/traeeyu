@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-74",
+    "state":  "verified",
+    "originalMeaning":  "比赛初队友为什么骂萨尼亚？",
+    "correctReason":  "萨尼亚腿断了不能守门，队里失去了好守门员，大家不满。骂他不是因为腿断本身，而是因为球队失去守门员。B 选项是他没守住球（热尼亚漏球了，大家怪萨尼亚选了热尼亚）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "A. 腿断了——腿断是伤病，队友不该骂这个。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "D. 他把装备给了热尼亚——这是后来的事。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "热尼亚漏球了，队友骂的是萨尼亚选了热尼亚守门，不是萨尼亚腿断了。此选项混淆了被骂的原因。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "理解推断"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-culture-57",
+    "state":  "verified",
+    "originalMeaning":  "俄罗斯领土欧亚两部分的分界山脉是哪一个？",
+    "correctReason":  "乌拉尔山脉（Уральские горы）是欧亚两洲的地理分界线，也是俄罗斯境内欧洲与亚洲部分的天然分界。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "阿尔泰山脉位于西伯利亚与蒙古交界，在亚洲境内。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "喜马拉雅山脉是中印交界，远离俄罗斯。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "高加索山脉是俄罗斯南部的山，不是欧亚两洲的主要分界。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "地理知识",
+                          "欧亚分界"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

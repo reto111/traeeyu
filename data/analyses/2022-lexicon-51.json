@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-lexicon-51",
+    "state":  "verified",
+    "originalMeaning":  "师傅应该把自己的技艺和经验传授给徒弟们。",
+    "correctReason":  "передавать 意为\"传授、传递（知识、技能）\"。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "сдавать 意为\"上交、交付\"（如交卷），不能表示传授技艺。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "выдавать 意为\"发给、颁发\"，不能表示传授。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "отдавать 意为\"归还、交出\"，不能表示传授。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "动词搭配",
+                          "近义词辨析"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-80",
+    "state":  "verified",
+    "originalMeaning":  "为什么第104号元素叫库尔恰托夫ium？",
+    "correctReason":  "该元素是为纪念库尔恰托夫的科学贡献而以他的名字命名的。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "元素不是库尔恰托夫发现的，是以他命名的。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "选项C原文表述断裂不完整。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "选项D原文表述断裂不完整。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "元素命名"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2022-grammar-24",
+    "state":  "verified",
+    "originalMeaning":  "我们迟到了音乐会，但在公园里散步却玩得很开心。",
+    "correctReason":  "зато 是对比连词，表示\"虽然……但是……，反而……\"，引出与前句相反的、补偿性的好结果。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "то 是指示代词，不能单独作连词用在两个分句之间。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "что 不能单独作对比连词，常用于补语从句或定语从句。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "как 是比较连词或时间连词，不能表示对比转折关系。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "并列复合句",
+                          "对比连词",
+                          "зато 的用法"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-54",
+    "state":  "verified",
+    "originalMeaning":  "列夫·托尔斯泰在《战争与和平》中精彩地描述了历史事件。",
+    "correctReason":  "описывает 意为描述、描写。托尔斯泰在小说中描绘历史事件用 описывать。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "выписывает 意为摘录、抄写。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "подписывает 意为签名、签署。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "переписывает 意为抄写、改写。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "动词辨析",
+                          "писать 前缀辨析"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

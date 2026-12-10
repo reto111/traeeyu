@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-43",
+    "state":  "verified",
+    "originalMeaning":  "这个主题对我来说很贴近，我很乐意读完整篇文章。",
+    "correctReason":  "близка 是形容词短尾阴性，主语 тема（阴性单数）。быть + 短尾形容词。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "близкая 是长尾形容词，不能作表语。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "близкое 中性，性数不一致。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "близко 副词，主语是名词需形容词。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "形容词短尾",
+                          "名词与形容词的性数一致"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

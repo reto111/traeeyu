@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-72",
+    "state":  "verified",
+    "originalMeaning":  "列夫想去哪里度假？",
+    "correctReason":  "原文列夫明确说想去一个没人认识他的地方。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "不寻常的风景文中未提及，核心需求是不被认识。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "遇到电影明星与需求完全不符。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "遇到商业伙伴是他讨厌的场景。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "核心需求定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

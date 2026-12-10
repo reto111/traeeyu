@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-39",
+    "state":  "verified",
+    "originalMeaning":  "别迟到剧场！我们只剩半小时了，出租车也叫不到。",
+    "correctReason":  "Не опоздать бы 是无人称假设语气结构，表示应该别……。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "опоздаем 将来时，不构成该结构。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "опаздывать 未完成体不定式，表一次性动作需完成体。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "опаздываем 现在时，不构成。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "假设语气",
+                          "不定式结构"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

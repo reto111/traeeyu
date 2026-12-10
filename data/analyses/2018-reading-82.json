@@ -1,0 +1,27 @@
+﻿{
+    "questionId":  "2018-reading-82",
+    "state":  "verified",
+    "originalMeaning":  "谁帮列维坦继续在美术学校学习？",
+    "correctReason":  "列维坦因出身问题被学校开除后，是他的老师和同学（преподаватели и друзья）为他奔走，让他得以继续学业。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "文中没有提到亲戚的帮助。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "巡回展览画派是他后来加入的艺术团体，不是早期帮助他继续学业的人。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "画展组织者是无关选项。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "艺术家生平",
+                          "人物关系",
+                          "细节定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-77",
+    "state":  "verified",
+    "originalMeaning":  "这篇文章主要讲什么？",
+    "correctReason":  "讲方向感差的人如何在陌生城市找路——找路人、看地标。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "A. 地铁使用技巧——太窄。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "B. 俄罗斯交通系统——太宽。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "文章不是讲城市旅游指南，是讲方向感差的人找路。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "文章主旨"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-reading-77",
+    "state":  "verified",
+    "originalMeaning":  "安德烈·奇尔科夫为第一次马拉松训练了多久？",
+    "correctReason":  "原文明确写道在那三个月里他顽强训练。注意干扰项 100 天是起跑倒计时，不是训练时长。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "原文说距离起跑还有 100 天，不是 100 小时。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "训练只有三个月，不是一年。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "12-15 场/年是跑第一场之后的节奏。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "数字细节",
+                          "时间词辨析"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

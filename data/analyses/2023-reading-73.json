@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-reading-73",
+    "state":  "verified",
+    "originalMeaning":  "哥哥牺牲后，莉娜做出了什么决定？",
+    "correctReason":  "原文明确写道 Лена решила заменить убитого брата——决定取代阵亡的哥哥。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "上 MГУ 是战后复员的决定。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "学希腊语是战后上大学才需要的。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "进飞行学校是战争爆发后做的，不是哥哥牺牲后。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "时间顺序",
+                          "关键句定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

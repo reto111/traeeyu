@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2024-lexicon-47",
+    "state":  "verified",
+    "originalMeaning":  "太阳照进窗户，房间里就亮了起来。",
+    "correctReason":  "и 是并列连词，表示两个动作的顺承关系：太阳照进来（动作1），房间变亮（动作2）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "а 表对比或转折（\u0027而\u0027），此处不是对比关系。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "но 表转折，与语境\u0027太阳进来→变亮\u0027的顺承逻辑不符。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "зато 表补偿性转折（\u0027不过也好\u0027），不是简单顺承。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "并列连词",
+                          "复合并列句",
+                          "顺承/转折/对比区分"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

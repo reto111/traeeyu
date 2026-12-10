@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2019-reading-78",
+    "state":  "verified",
+    "originalMeaning":  "阿尔图尔·格雷从小梦想着什么？",
+    "correctReason":  "原文第四段：Артур с детства мечтал стать капитаном корабля（从小就梦想成为船长）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "找心爱的姑娘不是他的童年梦想，是遇到阿索莉后才发生的。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "继承家业是父母期望的，不是他的梦想。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "造红帆船是后来的具体行动，童年梦想只是当船长。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "细节查找",
+                          "梦想定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

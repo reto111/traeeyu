@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-88",
+    "state":  "verified",
+    "originalMeaning":  "俄式桑拿中为什么需要树枝？",
+    "correctReason":  "原文提到 веник 有治疗功效，用作按摩手段，促进血液循环。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "清扫地面不是树枝的用途。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "讨好 банник 是提到的做法，但不是树枝本身的用途。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "香气可能是附加效果，不是主要用途。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "原因推断"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

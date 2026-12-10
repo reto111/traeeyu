@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-89",
+    "state":  "verified",
+    "originalMeaning":  "瓦维洛夫的收藏品为什么宝贵？（重了？）",
+    "correctReason":  "B：它是当时最大的野生植物种质收集，独一无二。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "A. 有很多新品种——不对。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "D. 封锁时救了很多人——是具体贡献。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "种质库的价值是独特的种质资源，不是\u0027最大的\u0027这种数量描述。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "收藏品价值"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

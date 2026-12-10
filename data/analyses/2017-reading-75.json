@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-reading-75",
+    "state":  "verified",
+    "originalMeaning":  "赛后队友们什么感受？",
+    "correctReason":  "队友们包围了萨尼亚，拥抱他，为他的勇敢感到骄傲。原文是 гордость за своего мужественного Саньку。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "A. 对萨尼亚失望——相反，是感到骄傲。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "B. 对萨尼亚惊讶——核心情感是骄傲，不是惊讶。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "C. 生萨尼亚的气——赛后是拥抱。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "情感定位",
+                          "核心事件"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

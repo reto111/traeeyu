@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2019-reading-74",
+    "state":  "verified",
+    "originalMeaning":  "费佳第一次笑是什么时候？",
+    "correctReason":  "原文情节：保育员（Анна Васильевна）把费佳带到自己家做客时，费佳第一次露出微笑。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "第一次见到她时他没有笑，很忧郁。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "文章中没有\u0027邀请他去做客\u0027这个表述（原文是带到家里）。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "保育员去医院探望时他也没笑。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "时间顺序",
+                          "细节定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

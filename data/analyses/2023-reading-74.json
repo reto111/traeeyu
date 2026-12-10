@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-reading-74",
+    "state":  "verified",
+    "originalMeaning":  "为什么安德烈·伊万诺维奇叫莉娜胆小鬼？",
+    "correctReason":  "莉娜考试时一次次让别人先考，最后教授自己出来叫她。教授看到的表象是她怕考试，戏称她 трусиха。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "原文说她来了，只是让别人先考。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "莉娜在前线一样紧张是她内心感受，教授看到的不是这个。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "原文没说选不出题目。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "理解推断",
+                          "表象 vs 真相"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

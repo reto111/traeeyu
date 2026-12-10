@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2022-reading-77",
+    "state":  "verified",
+    "originalMeaning":  "库尔恰托夫在哪里做出了首批核物理发现？",
+    "correctReason":  "原文\"Здесь\" 指代 Ленинградский физико-технический институт（列宁格勒物理技术研究所）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "克里米亚大学是读本科的地方。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "原子能研究所是后来的机构。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "列宁格勒理工学院是转学后的学府。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "指代关系",
+                          "机构名称"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

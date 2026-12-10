@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-culture-57",
+    "state":  "verified",
+    "originalMeaning":  "《穷人》是陀思妥耶夫斯基的处女作。",
+    "correctReason":  "\"Бедные люди\" 是费奥多尔·陀思妥耶夫斯基于1846年发表的第一部长篇小说。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "Гоголя（果戈理）代表作是《死魂灵》《钦差大臣》。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "Тургенева（屠格涅夫）代表作是《父与子》《猎人笔记》。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "Толстого（托尔斯泰）处女作是《童年》。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "俄国文学常识",
+                          "作家作品对应"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

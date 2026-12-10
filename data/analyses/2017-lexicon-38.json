@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-38",
+    "state":  "verified",
+    "originalMeaning":  "把钥匙忘在办公室了，米哈伊尔没能进门。",
+    "correctReason":  "Забыв 是 забыть 的完成体副动词，表先发生的原因动作：忘钥匙（因）→ 进不去（果）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "Забывал 未完成体过去时，作为谓语需主语，此处句首状语需副动词。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "Забывая 未完成体副动词，表同时或多次，忘钥匙是一次性完成。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "Забудет 将来时，状语需非谓语。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "副动词",
+                          "完成体副动词表先后"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

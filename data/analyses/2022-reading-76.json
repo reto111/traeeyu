@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-76",
+    "state":  "verified",
+    "originalMeaning":  "库尔恰托夫的童年和青年时期在哪里度过？",
+    "correctReason":  "原文：\"Детство и юность ... прошли в Крыму, в Симферополе.\" 在辛菲罗波尔。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "莫斯科不是他成长的地方。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "奥布宁斯克是后来与原子能有关的城市。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "列宁格勒是后来求学工作的地方。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "时间与地点对应"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

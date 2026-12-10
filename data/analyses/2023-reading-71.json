@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2023-reading-71",
+    "state":  "verified",
+    "originalMeaning":  "安德烈·伊万诺维奇何时开始讲授古希腊罗马文学？",
+    "correctReason":  "原文说 1946 年是他第 25 次开始教学年（二战后首个学年）。倒推 25 年是 1921 年，即二十世纪二十年代初。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "1941 年是战争爆发年。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "1946 年是他讲第 25 年，不是开始教书的年份。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "文中没有提及他 25 岁时的信息。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "数字推断",
+                          "时间倒推",
+                          "阅读定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

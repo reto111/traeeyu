@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2017-lexicon-52",
+    "state":  "verified",
+    "originalMeaning":  "飞机票很贵，不是每个人都买得起。",
+    "correctReason":  "по карману кому：表对某人来说负担得起，要求第三格。каждому 是第三格。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "каждый 第一格，不对。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "каждого 第二格，不对。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "каждым 第五格，不对。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定搭配",
+                          "第三格用法",
+                          "по карману + 第三格"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

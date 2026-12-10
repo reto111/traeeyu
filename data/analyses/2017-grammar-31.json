@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-grammar-31",
+    "state":  "verified",
+    "originalMeaning":  "帕沙太善良了，不会不帮助那个可怜的邻居。",
+    "correctReason":  "слишком ..., чтобы 是固定搭配：太……以至于不能……。用 чтобы 接否定不定式，双重否定表肯定（他会帮）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "что 不与 слишком 搭配。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "так что 不与 слишком 搭配。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "если 是条件连词，此处是程度搭配。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定搭配",
+                          "слишком...чтобы 结构"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

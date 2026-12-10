@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-87",
+    "state":  "verified",
+    "originalMeaning":  "瓦维洛夫为什么去世界各地旅行？",
+    "correctReason":  "为了收集农作物品种，研究它们的起源。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "A. 参加会议——不对。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "B. 做外交官——不对。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "没提去国外是度假。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "旅行目的"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

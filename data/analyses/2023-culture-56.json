@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-culture-56",
+    "state":  "verified",
+    "originalMeaning":  "中俄贸易额首次突破 1000 亿美元大关是在哪一年？",
+    "correctReason":  "2018 年，中俄双边贸易额首次突破 1000 亿美元。题目中的 впервые（首次）是关键词。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "2019 年贸易额继续增长，但突破 1000 亿是 2018 年，题目问首次。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "2020 年受疫情影响贸易额有所下降，且不是首次突破。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "2021 年贸易额回升，是突破之后的年份。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "国情知识",
+                          "中俄经贸史"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

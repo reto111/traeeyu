@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-culture-58",
+    "state":  "verified",
+    "originalMeaning":  "《上尉的女儿》是谁的作品？",
+    "correctReason":  "亚历山大·普希金（Александр Пушкин）是《Капитанская дочка》的作者，1836 年发表。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "屠格涅夫的代表作是《猎人笔记》《父与子》等。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "契诃夫是短篇小说家，代表作《变色龙》《套中人》等。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "陀思妥耶夫斯基代表作《罪与罚》《卡拉马佐夫兄弟》等。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "俄罗斯文学",
+                          "普希金"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

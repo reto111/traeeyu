@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-reading-87",
+    "state":  "verified",
+    "originalMeaning":  "《Куранты》（手写新闻信）里能读到什么？",
+    "correctReason":  "原文明确说 в них сообщались только политические новости——只报道政治新闻。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "文学材料出现在后来的刊物里，不是 Куранты。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "Куранты 只报道政治，没有社会新闻。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "历史地理文章在学术副刊里。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "报纸内容定位",
+                          "区分不同刊物"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

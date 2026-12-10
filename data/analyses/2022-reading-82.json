@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-82",
+    "state":  "verified",
+    "originalMeaning":  "埃莉维拉·诺维科娃认为妇女最重要的是什么？",
+    "correctReason":  "原文：\"У женщины должен быть выбор...\" 她认为最重要的是自由选择权。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "物质独立她没有提到。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "家庭幸福不是她强调的重点。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "工作权不是核心，而是选择是否工作的权利。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "观点态度"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

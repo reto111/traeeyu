@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-lexicon-50",
+    "state":  "verified",
+    "originalMeaning":  "这个项目的基础不仅是城市发展规划，还有对环境的关注。",
+    "correctReason":  "в основе + 第二格 是固定搭配，表示\"……的基础是……\"。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "за основу 表示\"作为基础（把某物当作基础）\"，不是\"……的基础是\"。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "на основе 常与动词搭配，不能单独作主语。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "в основу 表示\"放入基础中\"，是动态方向。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定搭配",
+                          "名词短语作主语"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

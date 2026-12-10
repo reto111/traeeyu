@@ -1,0 +1,27 @@
+﻿{
+    "questionId":  "2018-lexicon-39",
+    "state":  "verified",
+    "originalMeaning":  "我们一共四个人：房主、他的邻居莉莉娅和我。",
+    "correctReason":  "нас 是 мы 的第二格，集合数词 четверо 后面的代词用第二格。此处省略了数词，直接用 нас（第二格）表数量意义。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "нам 是第三格，集合数词不接第三格。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "мы 是第一格，表数量意义应用第二格。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "нами 是第五格，集合数词不接第五格。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "代词变格",
+                          "集合数词",
+                          "第二格表数量",
+                          "名词性数配合"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2019-reading-77",
+    "state":  "verified",
+    "originalMeaning":  "谁告诉阿索莉关于红帆船的事？",
+    "correctReason":  "原文说 Ассоль встретила незнакомого старика，老头告诉她关于红帆船的预言。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "文章中没有提到祖母。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "王子是预言里的人，当时还不存在。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "题目问医生开的处方是什么，陌生老头不是处方的内容。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "细节查找",
+                          "人物定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

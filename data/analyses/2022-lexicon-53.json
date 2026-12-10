@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-lexicon-53",
+    "state":  "verified",
+    "originalMeaning":  "为了准备研究生入学考试，萨沙整日埋头苦读。",
+    "correctReason":  "занимается 是反身动词，不及物用法表示\"学习、用功\"，可搭配 целыми днями。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "учит 是及物动词，需要接宾语，单独使用语义不完整。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "проходит 表示\"通过（考试）\"或\"走过\"，不能表示持续学习。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "изучает 是及物动词，需要接宾语。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "及物/不及物动词",
+                          "反身动词"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-73",
+    "state":  "verified",
+    "originalMeaning":  "队里什么时候知道热尼亚要当守门员？",
+    "correctReason":  "根据原文：在比赛前那一刻，萨尼亚才把热尼亚带到队里，大家才知道。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "B. 萨尼亚和热尼亚第一次训练后——不对。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "C. 萨尼亚康复一个月后——不对，萨尼亚没康复，腿断了。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "D. 萨尼亚腿断两周后——不对。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "时间定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

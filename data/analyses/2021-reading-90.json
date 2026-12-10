@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2021-reading-90",
+    "state":  "verified",
+    "originalMeaning":  "啦啦队在现代世界有什么发展？——它成为了独立的国际性运动项目。",
+    "correctReason":  "现代啦啦队已经从简单的观众助威发展成为一项有国际赛事、独立规则体系的正式运动项目。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "啦啦队尚未进入奥运会正式比赛项目。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "快速在全世界发展不是最准确的描述，应强调它作为独立运动项目的地位。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "进入啦啦队变得越来越容易不是文章涉及的发展方向。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "推理判断",
+                          "发展趋势"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

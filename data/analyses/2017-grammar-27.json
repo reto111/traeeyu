@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-grammar-27",
+    "state":  "verified",
+    "originalMeaning":  "我很乐意去博物馆，尤其是和你这样好的导游一起。",
+    "correctReason":  "как ты 是第一格同位语短语，作为 экскурсовод 的同位语，需用第一格。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "с тобой 第五格带前置词，前文已有 с экскурсоводом，同位语不再重复。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "к тебе 第三格带前置词，不表同位。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "тебя 第二格，不表同位。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "同位语",
+                          "第一格表同位关系"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

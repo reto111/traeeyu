@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-grammar-29",
+    "state":  "verified",
+    "originalMeaning":  "这事我不能说，请问学生们自己吧。",
+    "correctReason":  "у самих учеников：спросить у кого 搭配第二格。самих 是反身限定代词复数第二格，强调他们自己。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "сами 第一格复数，不能接 у。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "самые 形容词最高级，语义不对。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "самых 形容词最高级第二格，不对。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "反身限定代词",
+                          "сам 的变格"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

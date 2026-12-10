@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-reading-84",
+    "state":  "verified",
+    "originalMeaning":  "参观展览后毛奇下令做什么？",
+    "correctReason":  "原文明确说 строго запрещается посещение выставки русского художника——严禁所有官兵参观韦列夏金的展览。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "文中没有提到逮捕。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "文中没有提到销毁画作。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "这是韦列夏金读的题词内容，不是毛奇下的命令。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "命令内容",
+                          "区分不同人物的行为"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

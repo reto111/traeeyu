@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-culture-57",
+    "state":  "verified",
+    "originalMeaning":  "2017 年要纪念十月革命多少周年？",
+    "correctReason":  "十月革命 1917 年发生，2017 - 1917 = 100，所以是 100 周年。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "90 周年是 2007 年。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "95 周年是 2012 年。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "105 周年是 2022 年。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "历史常识",
+                          "简单计算"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

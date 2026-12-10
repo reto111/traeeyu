@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-74",
+    "state":  "verified",
+    "originalMeaning":  "列夫在哪里度过了愉快的假期？",
+    "correctReason":  "原文报道列夫在雅尔塔（Ялта）度过了愉快的假期。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "意大利是猜测，不是实际目的地。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "希腊同样是猜测。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "圣彼得堡文中未提及。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "事实细节"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

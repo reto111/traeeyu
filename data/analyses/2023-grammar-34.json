@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2023-grammar-34",
+    "state":  "verified",
+    "originalMeaning":  "新年是一个欢乐、奇妙、大家都喜爱的节日。",
+    "correctReason":  "всеми 是 все 的第五格复数。любимый 表示被喜爱的，谁喜爱它需要第五格施动者：всеми любимый = 被所有人喜爱的。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "все 是第一格复数，不能表示施动者。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "всех 是第二格，不能表示施动者，施动者需第五格。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "всем 是第三格，不表示施动者。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "第五格施动者",
+                          "被动结构",
+                          "限定代词 все 的变格"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

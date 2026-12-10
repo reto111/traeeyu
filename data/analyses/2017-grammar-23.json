@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-grammar-23",
+    "state":  "verified",
+    "originalMeaning":  "每个公民依法都有选举权和被选举权。",
+    "correctReason":  "по закону 是固定搭配，意为依法、根据法律。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "на закон 前置词+第四格，不表依据。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "в законе 前置词+第六格，意为在法律里。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "с законом 前置词+第五格，意为和法律一起。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "前置词搭配",
+                          "по + 第三格表依据"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

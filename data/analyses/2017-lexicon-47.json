@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-47",
+    "state":  "verified",
+    "originalMeaning":  "我们必须确保所有学生的教育能满足家长和国家的要求。",
+    "correctReason":  "отвечать требованиям：требованиям 是第三格复数。满足要求用第三格。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "требования 第四格，不接在 отвечать 后。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "требований 第二格，不对。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "требованиями 第五格，不对。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定搭配",
+                          "отвечать + 第三格表满足"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

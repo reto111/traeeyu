@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-83",
+    "state":  "verified",
+    "originalMeaning":  "封锁期间瓦维洛夫的收藏品起了什么作用？",
+    "correctReason":  "二战列宁格勒封锁时，他的种子库帮助培育抗饥荒的作物。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "B. 搬到了西伯利亚——没提。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "D. 被摧毁了——没提。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "选项 C \u0027运动员\u0027——原文封锁期间帮助的是居民（饥饿的市民），不是运动员。属于帮助对象的混淆。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "历史事件"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

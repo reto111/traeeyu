@@ -1,0 +1,27 @@
+﻿{
+    "questionId":  "2018-reading-72",
+    "state":  "verified",
+    "originalMeaning":  "科利亚爱上了谁？",
+    "correctReason":  "文中多处提到 Коля 为 Света（Светка）准备礼物（星星），Света 是和他同组（из своей группы）的女生。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "文中没有说蒂姆菲耶夫是科利亚的朋友。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "文中没有提到 Света 是同组女生——实际上是同组的，正确答案是В。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "Света 不是其他学院的。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "人物关系",
+                          "细节定位",
+                          "叙事分析"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

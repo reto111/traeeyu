@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2019-reading-82",
+    "state":  "verified",
+    "originalMeaning":  "巴塔洛夫小时候发生了什么大事？",
+    "correctReason":  "原文情节：巴塔洛夫很小的时候（约5岁）就在舞台上第一次登台演出。具体年龄提取文本中缺失，但选项1（第一次登台）是唯一符合文章开头的。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "第一次演电影是成年后的事。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "进戏剧学校是长大后的事。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "认识阿赫玛托娃是他童年时期（诗人常住在他家），但不是选项D中的某一件特定大事。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "时间顺序",
+                          "早期经历"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

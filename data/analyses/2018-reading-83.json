@@ -1,0 +1,27 @@
+﻿{
+    "questionId":  "2018-reading-83",
+    "state":  "verified",
+    "originalMeaning":  "特列季亚科夫什么时候花100卢布买了列维坦的一幅画？",
+    "correctReason":  "特列季亚科夫是著名的艺术资助人和收藏家，他是在列维坦还在美术学校学习期间（还没毕业）就开始收藏他的作品。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "列维坦去欧洲旅行是更晚的事，那时候他已经毕业了。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "毕业后才买就不是早期的资助了。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "加入巡回画派也是毕业后的事。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "时间线索",
+                          "人物生平",
+                          "艺术史"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2022-lexicon-41",
+    "state":  "verified",
+    "originalMeaning":  "这份工作很受安娜喜欢：她可以充分地帮助人们，这正是她从小就梦想的。",
+    "correctReason":  "о чём 是带前置词 о 的关系代词，与动词 мечтать 搭配（мечтать о чём）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "что 不能带前置词，而 мечтать 要求前置词 о。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "кто 指代人，但梦想的是事件不是人。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "кому 是第三格，且 мечтать 不接第三格。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "定语从句",
+                          "动词搭配",
+                          "关系代词带前置词"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

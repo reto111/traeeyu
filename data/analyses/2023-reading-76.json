@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-reading-76",
+    "state":  "verified",
+    "originalMeaning":  "安德烈·奇尔科夫为什么决定参加莫斯科马拉松？",
+    "correctReason":  "英国同事说想在莫斯科跑马拉松但不懂俄语，奇尔科夫主动说我陪你，我帮你——他是为了给同事作伴。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "看莫斯科是后来的附带好处，不是决定参赛的原因。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "原文完全没有提到与总工程师竞争。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "认识奥运冠军是后来的经历。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "动机定位",
+                          "排除干扰"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-lexicon-47",
+    "state":  "verified",
+    "originalMeaning":  "毕业后，卓娅想报名参加护士培训班。",
+    "correctReason":  "записаться на курсы 是固定搭配，表示\"报名参加培训班\"。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "подписать 意为\"签署、订阅\"，不能用于报名课程。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "выписать 意为\"开出、摘录\"，不能用于报名。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "переписаться 意为\"互相写信\"，语义完全不符。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "动词固定搭配",
+                          "反身动词"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

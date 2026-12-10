@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2022-reading-71",
+    "state":  "verified",
+    "originalMeaning":  "列夫向他的朋友们提出了什么请求？",
+    "correctReason":  "原文列夫说：\"Найдите мне ... такое место, чтобы меня никто не знал.\" 他请朋友们帮他找一个适合休息的地方。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "找秘书是\"我\"的建议，不是列夫的请求。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "一起去海边文中没有提到。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "推荐旅行社也是\"我\"的建议。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "信息定位",
+                          "细节查找"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

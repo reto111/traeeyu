@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-81",
+    "state":  "verified",
+    "originalMeaning":  "尼古拉·瓦维洛夫是做什么的？",
+    "correctReason":  "遗传学家、植物学家，研究农作物的起源，收集世界各地的农作物品种。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "A. 物理学家——不对。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "C. 文学家——不对。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "选项 B \u002733岁\u0027——问的是瓦维洛夫的职业身份（遗传学家），不是年龄。选项故意混淆年龄和职业两个不同的问题维度。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "人物身份"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

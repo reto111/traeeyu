@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-culture-60",
+    "state":  "verified",
+    "originalMeaning":  "十二月党人起义发生于1825年12月14日。",
+    "correctReason":  "十二月党人起义发生于1825年12月14日（俄历），因发生在12月得名。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "1812年是俄法战争时期。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "1818年无重大革命事件。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "1822年十二月党人组织成立，但起义在1825年。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "俄国历史常识",
+                          "十二月党人起义"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

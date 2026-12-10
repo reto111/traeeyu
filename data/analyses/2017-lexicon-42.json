@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-42",
+    "state":  "verified",
+    "originalMeaning":  "过路人转向我，我认出了我的老师。",
+    "correctReason":  "повернулся ко мне лицом：лицом 是第五格，表方式（面朝我）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "лица 第二格，不表方式。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "к лицу 带前置词到……跟前。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "с лицом 是带前置词的第五格形式，此处需要第五格 лицем 表方式（面朝我）。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "第五格用法",
+                          "方式状语"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

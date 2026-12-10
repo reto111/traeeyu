@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2022-grammar-22",
+    "state":  "verified",
+    "originalMeaning":  "这个病人每隔四小时服一次药。",
+    "correctReason":  "каждые 是形容词 каждый 的中性复数形式，需要与后面的名词 часы 保持性数格一致。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "каждый 是阳性单数，但后面的 часы 是复数，性数不一致。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "каждое 是中性单数，应该用复数形式。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "каждого 是第二格形式，此处需要与名词一致的格。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "形容词性数格一致",
+                          "каждый 的变化",
+                          "名词格搭配"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

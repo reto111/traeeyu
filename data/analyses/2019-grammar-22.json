@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2019-grammar-22",
+    "state":  "verified",
+    "originalMeaning":  "母亲睡得很晚，但第二天早上比所有人都醒得早。",
+    "correctReason":  "固定搭配：на + 序数词 + утро/день 表示\u0027第……天早上/白天\u0027。на следующее утро = 第二天早上。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "за утро 表示\u0027在一早上内完成\u0027，不表示\u0027第二天早上\u0027。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "в утро 加形容词时通常用 в (в то утро)，但 next day 的固定搭配是 на。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "через + 时间段表示\u0027过……之后\u0027，但 next morning 是固定用 на。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "前置词搭配",
+                          "时间表达",
+                          "固定搭配"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

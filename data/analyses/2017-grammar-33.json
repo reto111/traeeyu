@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2017-grammar-33",
+    "state":  "verified",
+    "originalMeaning":  "今晚会议八点差一刻开始。",
+    "correctReason":  "без четверти восемь 是俄语固定时间表达，意为八点差一刻（7:45）。без + 分数词表差值。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "в четверть восемь 不是俄语标准表达。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "в четверти восемь 不是标准表达。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "четверть восемь 无前置词，不构成正确表达。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定表达",
+                          "时间表达",
+                          "без + 分数词"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

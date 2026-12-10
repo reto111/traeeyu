@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-reading-85",
+    "state":  "verified",
+    "originalMeaning":  "文中提到韦列夏金的那幅画描绘的是什么？",
+    "correctReason":  "原文详细描述：на ней была изображена большая и страшная пирамида из человеческих черепов——用人颅骨堆成的巨大可怕金字塔。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "中亚沙漠是画的背景，不是核心内容。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "妇女儿童被掳走，但画里没画他们的尸体。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "画里没有铁木儿战士，画的是他们杀戮后的产物。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "画面描述",
+                          "核心 vs 细节"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

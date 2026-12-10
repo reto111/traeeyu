@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-82",
+    "state":  "verified",
+    "originalMeaning":  "瓦维洛夫的收藏品有什么特殊之处？",
+    "correctReason":  "他收集了世界上最全的野生植物种子/农作物品种，是独特的种质库。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "B. 是最大的野生植物收集——原文说最大。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "D. 帮助人们在封锁中不挨饿——这是结果。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "帮助科学家培育新品种是种质库的功能，但原文说它是最大的野生植物收集，这是最核心的价值。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "收藏品价值"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

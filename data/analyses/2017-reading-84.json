@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-84",
+    "state":  "verified",
+    "originalMeaning":  "瓦维洛夫的收藏品保存在哪？",
+    "correctReason":  "保存在圣彼得堡（当时列宁格勒）的研究所里。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "A. 莫斯科——不对。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "B. 柏林——不对。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "D. 巴黎——不对。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "地点定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,27 @@
+﻿{
+    "questionId":  "2018-lexicon-47",
+    "state":  "verified",
+    "originalMeaning":  "我们不知道，这位作家的新小说里讲的是什么。",
+    "correctReason":  "говориться о чём 是固定搭配，从句中用疑问-关系代词 о чём 指代小说内容。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "с чем 是前置词 с + 第五格，不构成搭配。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "чем 是第五格，不带前置词不能作间接宾语。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "чему 是第三格，говориться 不接第三格。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "动词搭配 говорить о чём",
+                          "疑问代词",
+                          "间接引语",
+                          "名词搭配"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

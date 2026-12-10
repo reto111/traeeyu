@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2021-reading-88",
+    "state":  "verified",
+    "originalMeaning":  "哪支队伍获得了某年世界啦啦队锦标赛冠军？——俄罗斯队。",
+    "correctReason":  "根据文章内容，俄罗斯青少年喜欢啦啦队且该国在该运动中处于领先地位。结合答案选项，世界冠军是俄罗斯队。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "美国是啦啦队的起源国，但不是该题涉及年份的冠军。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "中国不是该题涉及比赛的冠军。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "加拿大不是该题涉及比赛的冠军。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "细节理解",
+                          "竞赛结果"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

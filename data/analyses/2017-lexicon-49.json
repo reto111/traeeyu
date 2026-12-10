@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2017-lexicon-49",
+    "state":  "verified",
+    "originalMeaning":  "金婚值得特别关注：50 年在一起可不是闹着玩的。",
+    "correctReason":  "достойна особого внимания：достойна чего 是形容词搭配，要求第二格。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "особому вниманию 第三格，不接。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "особым вниманием 第五格，不接。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "особое внимание 第一格，不接。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "形容词搭配",
+                          "第二格用法",
+                          "достойный + 第二格"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

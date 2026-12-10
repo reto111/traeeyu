@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-lexicon-51",
+    "state":  "verified",
+    "originalMeaning":  "经理委托我去组织与外国专家的会晤。",
+    "correctReason":  "поручить кому что сделать 是固定搭配：委托某人做某事。接受委托的人用第三格（мне）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "меня 是第四格。人（接受委托者）必须用第三格。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "со мной 是 с + 第五格。поручить 不接 с + 第五格表委托对象。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "на меня 是 на + 第四格，不构成委托搭配。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "第三格用法",
+                          "поручить 的固定结构"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

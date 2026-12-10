@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2023-lexicon-55",
+    "state":  "verified",
+    "originalMeaning":  "你得重写这份声明——日期填错了。",
+    "correctReason":  "переписать 的前缀 пере- 表示重新。日期填错，需要重新写一份。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "выписать 的前缀 вы- 表示写出、摘录，不表示重新。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "описать 的前缀 о- 表示描述、描写，不是重写。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "записать 的前缀 за- 表示记录下来，不是重写。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "动词前缀",
+                          "前缀语义辨析",
+                          "пере- 表重新"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

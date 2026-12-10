@@ -1,0 +1,27 @@
+﻿{
+    "questionId":  "2018-culture-59",
+    "state":  "verified",
+    "originalMeaning":  "俄罗斯联邦总统的任期是多少年？",
+    "correctReason":  "根据俄罗斯2008年通过的宪法修正案，总统任期从4年延长至6年。2012年普京当选时首次使用了6年任期。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "三年不是俄罗斯任何时期的总统任期。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "四年是修宪前的任期，2018年考试时已经是6年。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "五年不是俄罗斯总统任期。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "俄罗斯宪法",
+                          "政治制度",
+                          "总统任期",
+                          "俄联邦法律"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-grammar-35",
+    "state":  "verified",
+    "originalMeaning":  "小心别吵醒阿列莎，他刚睡着。",
+    "correctReason":  "не разбуди 是 разбудить（完成体，一次动作）的否定命令式。吵醒是一次性动作，提醒别做。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "не буди 未完成体否定命令式，体不对——吵醒是一次动作。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "не разбудите 复数尊称命令式，语境是熟人（ты 形式）。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "не будите 未完成体复数命令式，体和数都不对。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "命令式",
+                          "完成体 vs 未完成体命令式"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

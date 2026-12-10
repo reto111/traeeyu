@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-grammar-26",
+    "state":  "verified",
+    "originalMeaning":  "安娜一个月没给家里打电话了，这让父母非常担心。",
+    "correctReason":  "что 是关系代词中性，指代前面整句话描述的事实（安娜没打电话这件事），在从句中作主语。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "чтобы 引导目的/结果从句，此处需要关系代词。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "которое 通常指代单个名词，不指代整个句子。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "так что 引导结果从句（所以），逻辑方向反了。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "关系代词",
+                          "指代整个句子的 что"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

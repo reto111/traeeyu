@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-lexicon-46",
+    "state":  "verified",
+    "originalMeaning":  "女老师给孩子们布置了一篇题为《我如何度过暑假》的家庭作文。",
+    "correctReason":  "задать на дом 是固定搭配，表示\"布置家庭作业\"。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "на дому 表示\"在家中\"（位置），与布置作业的方向语义不同。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "домой 表示\"回家\"（方向），但不构成 задать домой 搭配。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "дома 表示\"在家\"（位置），与布置作业不搭配。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定搭配",
+                          "方向副词辨析"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

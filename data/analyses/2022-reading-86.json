@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-86",
+    "state":  "verified",
+    "originalMeaning":  "俄语中\"С лёгким паром!\"是对什么人说的？",
+    "correctReason":  "原文：\"Как русские приветствуют выходящего из ванной человека? «С лёгким паром!»\" 对从澡堂出来的人说。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "想去洗澡的人还没进澡堂。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "刚进入浴室的人不适合。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "正在淋浴的人同样不合适。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "文化传统"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

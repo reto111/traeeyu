@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2021-reading-79",
+    "state":  "verified",
+    "originalMeaning":  "作者熟悉的工程师是如何帮助作者的？——他编了一个程序，电脑给出了需要的结果。",
+    "correctReason":  "文章中工程师朋友用电脑程序帮助作者分析问题，最终电脑给出了让故事更完美的建议——让主角说出「我爱你」三个字。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "工程师没有帮作者校稿改错，而是用电脑程序分析故事。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "文章没有说工程师让作者用他的电脑。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "工程师不是直接读完故事给建议，而是先编了程序。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "细节理解",
+                          "情节细节"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

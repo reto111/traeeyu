@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2021-culture-60",
+    "state":  "verified",
+    "originalMeaning":  "俄罗斯联邦国旗从上到下的颜色顺序是：白、蓝、红。",
+    "correctReason":  "俄罗斯联邦国旗是白蓝红三色横条旗，自上而下依次为白色、蓝色、红色。白色象征纯洁，蓝色象征忠诚，红色象征勇敢。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "蓝、白、红顺序错误，蓝色应在中间。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "蓝、红、白顺序完全错误。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "红、白、蓝是荷兰或卢森堡国旗的颜色顺序，不是俄罗斯的。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "俄罗斯国旗",
+                          "国家象征",
+                          "颜色顺序"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

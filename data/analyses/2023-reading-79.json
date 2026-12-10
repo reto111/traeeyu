@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-reading-79",
+    "state":  "verified",
+    "originalMeaning":  "奇尔科夫 62 岁时发生了什么事？",
+    "correctReason":  "原文说 В 62 года Андрей пробежал марафон в Антарктиде——62 岁时他在南极跑了马拉松。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "文中没有提到失去双腿。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "文中提到其他跑者做过手术，不是他自己。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "文中没有提到他破纪录。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "时间定位",
+                          "关键事件"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

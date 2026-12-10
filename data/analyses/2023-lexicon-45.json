@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2023-lexicon-45",
+    "state":  "verified",
+    "originalMeaning":  "在初春那些温暖的早晨，阳光照耀着，在森林里散步令人愉快。",
+    "correctReason":  "когда 引导时间从句，说明春天的哪些日子让人愉快——那些太阳温暖照耀的日子。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "где 引导地点从句。前文已有 в лесу（地点），从句需要时间。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "откуда 引导来源方向，不构成时间从句。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "что 引导陈述性从句，无法充当地点状语。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "时间从句",
+                          "连接词区分",
+                          "когда/где/что"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

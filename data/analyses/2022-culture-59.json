@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-culture-59",
+    "state":  "verified",
+    "originalMeaning":  "《伊凡·苏萨宁》是格林卡的第一部歌剧。",
+    "correctReason":  "\"Иван Сусанин\"（1836年）是米哈伊尔·格林卡的首部歌剧，开创俄罗斯古典歌剧先河。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "Мусоргского（穆索尔斯基）代表作是《鲍里斯·戈杜诺夫》。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "Чайковского（柴可夫斯基）首部歌剧晚于格林卡。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "Шостаковича（肖斯塔科维奇）是20世纪作曲家。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "俄罗斯音乐常识",
+                          "歌剧发展史"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

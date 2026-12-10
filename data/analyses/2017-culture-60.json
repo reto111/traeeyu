@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-culture-60",
+    "state":  "verified",
+    "originalMeaning":  "谁是\u0027苏联原子弹之父\u0027？",
+    "correctReason":  "伊戈尔·库尔恰托夫（Игорь Курчатов）是苏联核物理奠基人，领导了苏联原子弹研制。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "门捷列夫是化学元素周期表发现者。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "齐奥尔科夫斯基是火箭航天理论奠基人。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "巴甫洛夫是生理学家，条件反射理论。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "科学史",
+                          "俄罗斯科学家"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

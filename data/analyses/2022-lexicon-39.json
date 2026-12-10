@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2022-lexicon-39",
+    "state":  "verified",
+    "originalMeaning":  "我相信我们能克服人生道路上遇到的一切困难。",
+    "correctReason":  "которые 指代前面的 трудности（复数第一格），在定语从句中作 встретят 的主语。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "которых 是第二格，而从句动词需要第一格主语。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "которыми 是第五格，从句不需要工具格。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "с которыми 中 с 多余，встретить 是及物动词。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "定语从句",
+                          "关系代词的格",
+                          "及物动词搭配"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

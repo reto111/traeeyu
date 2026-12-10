@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2022-grammar-35",
+    "state":  "verified",
+    "originalMeaning":  "叶莲娜有一套九十平方米的三居室公寓。",
+    "correctReason":  "площадью 是名词 площадь 的第五格形式，表示\"面积为\"，用作定语说明公寓面积。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "площадь 是第一格名词，不能直接作定语说明面积。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "с площади 表示\"带有面积\"，语义不通。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "на площади 表示\"在广场上\"，与\"公寓面积\"完全无关。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "第五格的用法",
+                          "名词作定语",
+                          "面积的表达"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

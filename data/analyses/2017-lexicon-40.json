@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-40",
+    "state":  "verified",
+    "originalMeaning":  "教授说安德烈会成为一个出色的音乐家。",
+    "correctReason":  "из Андрея получится 是固定搭配，表示从某人身上会培养出。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "с Андрея 不构成该搭配。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "у Андрея 意为在安德烈那里。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "от Андрея 不构成。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定搭配",
+                          "из + 第二格表来源/结果"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

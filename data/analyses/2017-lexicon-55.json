@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-55",
+    "state":  "verified",
+    "originalMeaning":  "这时基里尔插嘴说话了，他就互联网问题发表了自己的看法。",
+    "correctReason":  "вступить в разговор 是固定搭配，意为插话、加入谈话。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "наступил 意为踩上、来临。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "поступил 意为进入、 поступать。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "выступил 意为发言、表演（搭配 с чем 或 на чем）。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定搭配",
+                          "вступить в разговор 插嘴"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

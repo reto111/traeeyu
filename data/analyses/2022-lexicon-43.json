@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-lexicon-43",
+    "state":  "verified",
+    "originalMeaning":  "我的大女儿从五岁起开始上音乐学校。",
+    "correctReason":  "с + 年龄第二格 是固定搭配，表示\"从……岁起\"。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "из 不能表示\"从……岁起\"。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "от + 年龄可表示年龄范围，但单独不表示起始。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "у 不能搭配年龄表示起始。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "前置词搭配",
+                          "年龄的表达"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

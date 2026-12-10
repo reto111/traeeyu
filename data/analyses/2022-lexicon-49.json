@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2022-lexicon-49",
+    "state":  "verified",
+    "originalMeaning":  "不要害怕犯错误，毕竟错误中学习。",
+    "correctReason":  "бояться + 名词第二格 是固定搭配，表示\"害怕……\"。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "ошибки 是第一格或第四格，бояться 不能接第一格。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "ошибкам 是第三格，бояться 不接第三格。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "ошибками 是第五格，бояться 也不接第五格。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "动词搭配",
+                          "名词格",
+                          "бояться + 第二格"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

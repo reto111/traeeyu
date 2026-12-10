@@ -39,16 +39,16 @@ const DataLoader = (() => {
     });
     await Promise.all(yearPromises);
 
-    // 尝试加载合并解析文件
-    try {
-      const resp = await fetch(`../data/analyses/analyses.json`);
-      if (resp.ok) {
-        const data = await resp.json();
-        if (Array.isArray(data)) {
-          data.forEach(a => _allAnalyses[a.questionId] = a);
-        }
-      }
-    } catch (e) { /* 没有 analyses.json 很正常 */ }
+    // 加载解析（按题独立文件，每题一个 JSON）
+    const allQIds = [];
+    Object.values(_allQuestions).forEach(arr => arr.forEach(q => allQIds.push(q.id)));
+    const aPromises = allQIds.map(id =>
+      fetch(`../data/analyses/${id}.json`)
+        .then(r => r.ok ? r.json() : null)
+        .then(a => { if (a) _allAnalyses[a.questionId] = a; })
+        .catch(() => { /* 这道题没有解析，正常 */ })
+    );
+    await Promise.all(aPromises);
 
     // 加载 passages（独立 JSON）
     try {

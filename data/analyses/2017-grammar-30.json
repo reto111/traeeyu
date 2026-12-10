@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-grammar-30",
+    "state":  "verified",
+    "originalMeaning":  "这些孩子工作起来毫无干扰：没有音乐声，也没有孩子们的叫喊声。",
+    "correctReason":  "ни ... ни ... 是固定搭配，表示既没有……也没有……，双重否定。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "или ... или 表选择。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "то ли ... то ли 表不确定。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "то ... то 表交替。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "否定连词",
+                          "ни...ни 固定搭配"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2019-reading-75",
+    "state":  "verified",
+    "originalMeaning":  "费佳是因为什么好起来的？",
+    "correctReason":  "最终费佳被保育员收养，有了新\u0027妈妈\u0027，得到了家庭的温暖和爱，这才是他恢复的根本原因。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "孩子们和他交朋友不是主要原因，他之前一直不跟人说话。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "医生开了\u0027药方\u0027但不是药物，文章强调的是情感治疗。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "保育员没有\u0027教他笑\u0027，而是用爱感化他。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "文章主旨",
+                          "因果推断"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

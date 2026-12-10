@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2022-grammar-17",
+    "state":  "verified",
+    "originalMeaning":  "我非常遗憾我们白白浪费了很多时间。",
+    "correctReason":  "жаль 是无人称谓语，要求说话人用第三格（Мне жаль），表示\"某人感到遗憾\"。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "Я 是第一格主格，жаль 不能搭配主格主语，这是无人称句。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "Меня 是第四格，жаль 要求第三格补语。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "Мной 是第五格，жаль 不接第五格。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "无人称句",
+                          "名词格的选择",
+                          "第三格用法"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

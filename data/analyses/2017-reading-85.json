@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-85",
+    "state":  "verified",
+    "originalMeaning":  "瓦维洛夫的收藏品为什么宝贵？",
+    "correctReason":  "B：这是最大的野生植物收集。它是独一无二的种质库，帮助科学家培育新品种。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "A. 有很多新品种——是种质库帮助培育新品种，不是自己有很多新品种。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "D. 帮助人们不挨饿——是封锁时期的具体贡献。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "这不是原文核心论点。核心是种质库是独一无二的。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "文章主旨"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

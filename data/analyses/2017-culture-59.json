@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-culture-59",
+    "state":  "verified",
+    "originalMeaning":  "在俄罗斯联邦，六月十二日是什么节日？",
+    "correctReason":  "6月12日是俄罗斯独立日（День России），1990年这一天俄罗斯通过主权宣言。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "宪法日是 12 月 12 日。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "知识日是 9 月 1 日。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "劳动节是 5 月 1 日。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "地理常识",
+                          "俄罗斯节日"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

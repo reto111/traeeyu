@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-90",
+    "state":  "verified",
+    "originalMeaning":  "桑拿中建议喝什么？",
+    "correctReason":  "原文提到应喝不含酒精的清凉饮料，如茶、克瓦斯。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "伏特加是酒精饮料，不能喝。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "咖啡和香槟都不适合。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "啤酒也是酒精饮料。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "文化常识"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

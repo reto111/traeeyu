@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-reading-90",
+    "state":  "verified",
+    "originalMeaning":  "18 世纪 70 年代哪类杂志获得了蓬勃发展？",
+    "correctReason":  "原文说 Начало 70-ых годов отмечено расцветом сатирических журналов——1770 年代初讽刺杂志兴盛。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "科学普及杂志 1728 年就有了。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "教育类杂志文中未提及。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "文学杂志 1750 年代就出现了，70 年代的关键词是讽刺。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "时间定位",
+                          "文章段落"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

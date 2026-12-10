@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2017-lexicon-53",
+    "state":  "verified",
+    "originalMeaning":  "旅行时我尽量住在便宜的旅馆里。",
+    "correctReason":  "останавливаться в гостинице 是固定搭配，意为在旅馆住下。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "проживать 虽然也是住，但表长期居住。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "отставать 意为落后。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "оставлять 是及物动词，意为留下。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "动词辨析",
+                          "固定搭配",
+                          "останавливаться 住宿"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

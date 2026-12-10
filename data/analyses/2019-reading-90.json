@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2019-reading-90",
+    "state":  "verified",
+    "originalMeaning":  "普希金纪念碑是用谁的钱建的？",
+    "correctReason":  "原文情节：纪念碑是通过全俄民众捐款筹集资金建造的（народные деньги）。1860年代开始募捐，1880年落成。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "国家出资——实际上是民间募捐为主。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "叶卡捷琳娜二世的钱——她早已去世（1796年），纪念碑1880年才建成。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "普希金家族的钱——文章没有提到家族出资。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "细节查找",
+                          "历史背景"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

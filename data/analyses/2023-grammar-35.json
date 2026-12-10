@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2023-grammar-35",
+    "state":  "verified",
+    "originalMeaning":  "——尤拉，别关灯：我要看书。",
+    "correctReason":  "не выключай 是未完成体否定命令式。说话人要持续看书，要求灯保持亮着，用未完成体否定命令。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "не включай 意为别开灯，语义完全反了。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "не включи 是完成体否定命令式，语义反（需要灯亮）且体不对。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "не выключи 是完成体否定命令式，体不对。否定持续状态用未完成体。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "命令式",
+                          "完成体 vs 未完成体命令式",
+                          "否定命令"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

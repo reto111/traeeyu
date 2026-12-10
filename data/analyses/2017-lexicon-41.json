@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-41",
+    "state":  "verified",
+    "originalMeaning":  "学习外语不能有间断。",
+    "correctReason":  "не должно быть перерывов：быть 在否定词后接第二格复数。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "перерывы 第一格复数，不能接否定后。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "перерывом 第五格，不构成。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "перерывами 第五格复数，不构成。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "名词第二格",
+                          "否定词后名词的格"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

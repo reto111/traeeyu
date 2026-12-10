@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-88",
+    "state":  "verified",
+    "originalMeaning":  "瓦维洛夫写了一本关于什么的大书？",
+    "correctReason":  "关于植物种质的地理分布的书，五卷本。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "A. 农业机械——不对。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "C. 遗传学理论——不对。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "没提他用5个月写大书这种细节。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "著作定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

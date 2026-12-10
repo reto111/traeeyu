@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-37",
+    "state":  "verified",
+    "originalMeaning":  "我哪也不让你去，等暴风雨结束。",
+    "correctReason":  "пока не 是固定搭配，表示直到……为止。主句表阻止，从句用 пока не 表等待某事发生。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "пока 单独用表当……时候，不表直到。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "поскольку 表原因，逻辑反了。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "что 引导内容从句，不表时间。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定搭配",
+                          "пока не 的用法"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

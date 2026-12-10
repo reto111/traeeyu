@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-lexicon-54",
+    "state":  "verified",
+    "originalMeaning":  "这双新鞋完全不适合登山。",
+    "correctReason":  "подходить для чего 是固定搭配，表示\"适合于……\"。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "входить 意为\"进入\"，不能搭配 for 表示适合。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "заходить 意为\"顺便去\"，同样不构成适合的搭配。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "переходить 意为\"穿过\"，与适合穿鞋子登山的语义无关。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "动词固定搭配",
+                          "подходить 的用法"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

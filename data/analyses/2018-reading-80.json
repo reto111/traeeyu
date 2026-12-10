@@ -1,0 +1,27 @@
+﻿{
+    "questionId":  "2018-reading-80",
+    "state":  "verified",
+    "originalMeaning":  "谁帮作者找到了哥哥？",
+    "correctReason":  "综合全文，帮助作者的是不相识的好心人（Незнакомые добрые люди）——那位有法语书的老妇人。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "父亲的老朋友没有出现在情节中。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "文中没说老妇人信预兆。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "在法国旅行的人完全没有相关描写。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "主旨归纳",
+                          "人物身份",
+                          "叙事分析"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

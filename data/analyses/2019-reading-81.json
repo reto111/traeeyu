@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2019-reading-81",
+    "state":  "verified",
+    "originalMeaning":  "阿列克谢·巴塔洛夫出生在什么样的家庭？",
+    "correctReason":  "原文第三段第一句：Алексей родился … в театральной семье。父母、叔叔婶婶都是演员，在莫斯科艺术剧院工作。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "作家家庭不对，虽然家中常有作家来访，但父母是演员。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "画家家庭不对，文中没有提到画家家庭成员。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "音乐家庭不对，父母是戏剧演员不是音乐家。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "家庭背景",
+                          "细节定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

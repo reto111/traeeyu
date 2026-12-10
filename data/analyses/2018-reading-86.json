@@ -1,0 +1,27 @@
+﻿{
+    "questionId":  "2018-reading-86",
+    "state":  "verified",
+    "originalMeaning":  "莫斯科人通常花多少时间在上班的路上？",
+    "correctReason":  "文章描述莫斯科通勤的艰辛，提到莫斯科人单程通勤通常不少于两小时（не меньше двух часов）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "不超过两小时与莫斯科实际情况相反。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "大约一小时对于莫斯科来说太短了。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "不超过半小时更短，完全不符合莫斯科的通勤现状。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "细节定位",
+                          "莫斯科城市生活",
+                          "文章主旨"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-85",
+    "state":  "verified",
+    "originalMeaning":  "这篇文章的主题是什么？",
+    "correctReason":  "文章围绕\"现代社会中的女性\"展开讨论，多位读者发表看法，编辑部最后也说继续讨论该话题。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "只谈了工作成功，不全面。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "母子关系只是例子，不是主题。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "\"女性世纪\"是预测，不是讨论主题。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "文章主旨"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

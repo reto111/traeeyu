@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2022-grammar-27",
+    "state":  "verified",
+    "originalMeaning":  "安德烈是个好客的人，喜欢在家中接待客人。",
+    "correctReason":  "у себя дома 是固定搭配，表示\"在自己家中\"，反身代词 себя 与前置词 у 连用。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "к себе 表示\"到自己那里\"（方向），与 дома 搭配错误。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "в себя 表示\"到自己里面\"，语义不通。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "в себе 表示\"在自己里面\"，不能表示\"在家\"。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "反身代词",
+                          "固定搭配",
+                          "前置词辨析"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

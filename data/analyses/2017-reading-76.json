@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-76",
+    "state":  "verified",
+    "originalMeaning":  "如果没人在地铁接你，要自己去，问题在于你需要多精确。",
+    "correctReason":  "文中提到方向感差的人需要精确。具体选项看原文——题目是关于找路人帮忙的。答案是 B：找路人确认方向。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "C. 看地图——没提地图。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "D. 跟着人群走——没提。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "选项 B 说\u0027不应该在生活中太精确\u0027——文章说方向感差的人恰恰需要精确（数步数、记地标），此选项与文章建议方向相反。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读细节"
+                      ],
+    "notes":  "经人工校核，与原卷答案一致。"
+}

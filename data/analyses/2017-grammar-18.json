@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-grammar-18",
+    "state":  "verified",
+    "originalMeaning":  "这家图书馆的书只能借出一个月。",
+    "correctReason":  "на месяц 是固定搭配，表示借书期限（借出一个月）。выдавать книги на дом на месяц = 借书回家期限一个月。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "месяц 是第一格，不能直接接 выдают на дом。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "за месяц 表示在一个月内完成某事，不表期限。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "в месяце 是第六格，表在月份里，不是期限。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定搭配",
+                          "时间期限表达"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

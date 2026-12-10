@@ -1,0 +1,27 @@
+﻿{
+    "questionId":  "2018-lexicon-49",
+    "state":  "verified",
+    "originalMeaning":  "俄语文学课从星期一推迟到了星期三。",
+    "correctReason":  "перенести с … на … 是固定搭配，表示从……改期到……。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "до среды 意为到周三之前为止，不表示改期后的新时间点。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "в среду 是第三格，不是改期的惯用结构。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "к среде 意为到周三之前，不表示改期到周三这个新时间点。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定搭配 перенести с…на…",
+                          "前置词搭配",
+                          "时间表达",
+                          "名词变格"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

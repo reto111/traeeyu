@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2019-reading-72",
+    "state":  "verified",
+    "originalMeaning":  "孩子们对什么感到惊讶？",
+    "correctReason":  "原文说 Федя 承认不会读书，所有孩子 с удивлением посмотрели на него，因为他已经9岁了还不会读。не знал грамоты = 不会读写。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "费佳没有嘲笑孩子，是孩子先笑了他不会读书。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "妈妈在德国集中营没法教他读书，不是教过。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "保育员给了他书让他读，不是送他书作为礼物。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "惊讶原因",
+                          "细节查找"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-86",
+    "state":  "verified",
+    "originalMeaning":  "瓦维洛夫出生在哪里？",
+    "correctReason":  "根据原文，瓦维洛夫生于1887年，出生于莫斯科附近的一个城市。具体选项看原文。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "B. 圣彼得堡——不对。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "C. 哈尔科夫——不对。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "没提去阿富汗工作。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "细节定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

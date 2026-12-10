@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-73",
+    "state":  "verified",
+    "originalMeaning":  "为什么塔季扬娜决定去问柳西卡？",
+    "correctReason":  "原文塔季扬娜说：\"у неё всегда миллион идей!\" 柳西卡总有很多好主意。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "柳西卡经常去国外旅行文中未提及。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "柳西卡在旅行社有熟人也未提到。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "柳西卡在电视台工作是事实，但不是找她的原因。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "因果关系"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

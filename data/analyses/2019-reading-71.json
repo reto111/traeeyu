@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2019-reading-71",
+    "state":  "verified",
+    "originalMeaning":  "费佳是什么人？",
+    "correctReason":  "原文第一句说 мальчик по имени Федя 在 детском доме（孤儿院），且后文提到他妈妈在德国去世，是孤儿。сирота = 孤儿。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "артист（演员）与文章完全无关。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "他不是保育员的儿子，保育员是照顾他的人。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "他不是孤儿院的工作人员，是被照顾的孩子。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "身份判断",
+                          "细节查找"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

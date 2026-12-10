@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2022-reading-89",
+    "state":  "verified",
+    "originalMeaning":  "为什么桑拿房建在湖边是幸运的？",
+    "correctReason":  "从桑拿出来跳入冰湖是一种极限体验，对喜欢挑战的人来说很幸运。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "湖水比泳池暖不符合实际。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "滑冰与桑拿房位置无关。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "对所有人有益过于绝对。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "因果推断",
+                          "文化习俗"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-84",
+    "state":  "verified",
+    "originalMeaning":  "亚历山大·丹韦尔斯基认为\"女性价值观\"是什么？",
+    "correctReason":  "原文：\"женским ценностям: заботе о мире и общем благополучии.\" 即关心和平与共同福祉。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "个人成功是\"男性价值观\"。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "以武力解决也是他说的\"男性价值观\"。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "女性在社会中的应有地位是倡议，不是价值观内涵。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "核心概念辨析"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

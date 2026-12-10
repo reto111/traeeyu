@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-grammar-22",
+    "state":  "verified",
+    "originalMeaning":  "会议上讨论的问题主要涉及经济方面。",
+    "correctReason":  "касаются чего 是固定搭配，要求第二格。экономика 阳性第二格是 экономики。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "экономикой 是第五格，不接在 касаются 后。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "по экономике 前置词+第三格，касаются 不接前置词。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "об экономике 前置词+第六格，同样不接。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定搭配",
+                          "касаются + 第二格"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

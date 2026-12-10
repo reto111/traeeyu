@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-reading-79",
+    "state":  "verified",
+    "originalMeaning":  "战后库尔恰托夫致力于什么？",
+    "correctReason":  "战后他主要致力于和平利用核能（мирному использованию атомной энергии）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "新建化学研究所文中未提及。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "在伊奥费院士实验室是战前经历。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "选项D原文表述断裂不完整。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "战后活动"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

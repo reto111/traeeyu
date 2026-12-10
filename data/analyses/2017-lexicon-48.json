@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2017-lexicon-48",
+    "state":  "verified",
+    "originalMeaning":  "有些事情人永远无法习惯。",
+    "correctReason":  "привыкнуть к чему 是固定搭配，要求 к + 第三格。此处是关系从句：人们永远无法习惯的事物。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "от которых 第二格，不接 к。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "о которых 第六格，不接 к。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "с которыми 第五格，不接 к。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "动词搭配",
+                          "关系从句",
+                          "привыкнуть + к + 第三格"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

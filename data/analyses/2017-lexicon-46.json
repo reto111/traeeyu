@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-46",
+    "state":  "verified",
+    "originalMeaning":  "与过去相比，人的睡眠时间减少了两到三个小时。",
+    "correctReason":  "уменьшилось на два-три часа：на + 第四格表具体数量的差值。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "через 表经过时间。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "за 表在时间内完成。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "в 表时间段范围。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "前置词搭配",
+                          "на + 第四格表差值"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

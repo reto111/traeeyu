@@ -1,0 +1,27 @@
+﻿{
+    "questionId":  "2018-reading-88",
+    "state":  "verified",
+    "originalMeaning":  "亚历山大上班路上做什么？",
+    "correctReason":  "文章描述亚历山大利用通勤时间制定当天的工作计划（составляет план на день）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "读报纸是普通通勤者可能做的，但文章明确说亚历山大在制定当天计划。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "给人打电话不是亚历山大利用通勤时间的方式。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "准备会议发言是干扰项。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "细节定位",
+                          "人物行为",
+                          "通勤生活"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

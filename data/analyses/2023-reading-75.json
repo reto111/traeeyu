@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-reading-75",
+    "state":  "verified",
+    "originalMeaning":  "胜利日庆典上什么事让安德烈·伊万诺维奇感到惊讶？",
+    "correctReason":  "他发现当年被自己戏称为胆小鬼的莉娜，上衣上佩着金星英雄勋章——她原来是苏联英雄。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "他入选主席团是事实，但不是让他惊讶的事。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "俱乐部满了人也不是惊讶的核心事件。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "文中只提到莉娜一个，没说所有学生获奖。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "核心事件定位",
+                          "故事转折"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

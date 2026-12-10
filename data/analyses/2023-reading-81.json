@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-reading-81",
+    "state":  "verified",
+    "originalMeaning":  "19 世纪欧洲和俄罗斯画家通常如何描绘战争？",
+    "correctReason":  "原文第一句明确说 Художники XIX века часто изображали войну красивой——他们常把战争画得很美。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "原文说画中心是皇帝或统帅骑马，士兵在远处背景。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "皇帝在画中心，不是在远处。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "原文说士兵像阅兵一样排列，不是马。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "细节对照",
+                          "干扰项错位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

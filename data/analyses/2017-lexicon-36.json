@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-36",
+    "state":  "verified",
+    "originalMeaning":  "孩子们的做法就像父母和老师教他们的那样。",
+    "correctReason":  "как 引导方式从句，表行为方式与教导者一致。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "что 引导内容从句，此处需要方式。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "какому 关系代词第三格，无法引导从句。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "когда 引导时间从句，不是方式。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "方式从句",
+                          "连词区分"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

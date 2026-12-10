@@ -1,0 +1,24 @@
+﻿{
+    "questionId":  "2017-reading-78",
+    "state":  "verified",
+    "originalMeaning":  "文中作者建议什么？",
+    "correctReason":  "建议方向感差的人不要难为情，找路人问。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "A. 出发前查地图——没提。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "B. 随身带指南针——没提。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "D. 不要一个人出门——没提。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "文章建议"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2023-lexicon-43",
+    "state":  "verified",
+    "originalMeaning":  "这是一个比乍看起来更复杂得多的任务。",
+    "correctReason":  "比较级后面接 чем 引导比较对象。сложнее чем кажется = 比乍看起来更复杂。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "что 不能引导比较结构。比较级后面只能接 чем 或 нежели。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "как 不能引导比较结构。此处是比较级不是同级比较。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "как будто 引导比喻从句，不构成比较结构。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "比较级结构",
+                          "比较级 + чем",
+                          "同级 vs 比较级"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

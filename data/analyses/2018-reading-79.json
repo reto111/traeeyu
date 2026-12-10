@@ -1,0 +1,27 @@
+﻿{
+    "questionId":  "2018-reading-79",
+    "state":  "verified",
+    "originalMeaning":  "谁打电话告诉作者她哥哥找到了？",
+    "correctReason":  "综合全文情节，是那位有法语书的老妇人帮忙找到了哥哥并打电话。妈妈说蜘蛛带来好消息，蜘蛛落在老妇人身上，暗示老妇人是关键人物。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "Solange 是无关名字，文章没有提到。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "俄文报纸编辑是无关选项。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "在莫斯科的法国学生也是干扰项。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "阅读理解",
+                          "叙事线索",
+                          "人物关联",
+                          "情节推断"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

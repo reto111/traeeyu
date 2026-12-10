@@ -1,0 +1,26 @@
+﻿{
+    "questionId":  "2023-grammar-27",
+    "state":  "verified",
+    "originalMeaning":  "从莫斯科飞往雅库茨克的飞机因大雪迫降在另一座城市。",
+    "correctReason":  "из-за + 第二格 表示原因，尤其用于不利、消极的原因。大雪是迫降的原因。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "из + 第二格 表示方向或材料，不表示原因。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "от + 第二格 可以表原因，但通常接感觉或生理反应（от страха），不接自然现象。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "с + 第二格 表示带着或从……表面，不构成原因搭配。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "前置词",
+                          "原因表达",
+                          "из-за 的用法"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

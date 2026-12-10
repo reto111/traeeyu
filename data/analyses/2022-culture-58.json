@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2022-culture-58",
+    "state":  "verified",
+    "originalMeaning":  "俄罗斯宪法日是12月12日。",
+    "correctReason":  "俄罗斯现行宪法于1993年12月12日通过公投生效，此后被定为宪法日。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "12 июня 是俄罗斯独立日。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "4 ноября 是民族团结日。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "7 ноября 是十月革命纪念日。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "俄罗斯历史常识",
+                          "国家法定节日"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-lexicon-54",
+    "state":  "verified",
+    "originalMeaning":  "牢固的友谊能够经受住时间和距离的考验。",
+    "correctReason":  "выдержать испытание 是固定搭配，意为经受住考验。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "задержать 意为阻挡、耽搁。задержать испытание = 阻止考验发生，与意思相反。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "одержать 意为获得（胜利），不能获得考验。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "поддержать 意为支持、维持，不能支持考验。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "固定搭配",
+                          "及物动词语义匹配"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

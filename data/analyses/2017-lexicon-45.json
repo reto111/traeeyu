@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-lexicon-45",
+    "state":  "verified",
+    "originalMeaning":  "出于自尊心，人可以拒绝必要的帮助。",
+    "correctReason":  "Из гордости 是固定搭配，表示出于自尊心（动机）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "С 不表动机来源。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "Для 表目的（为了自尊心）。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "Благодаря 表原因，且通常接积极的原因。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "前置词搭配",
+                          "表动机来源"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

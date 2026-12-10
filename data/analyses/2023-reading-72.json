@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2023-reading-72",
+    "state":  "verified",
+    "originalMeaning":  "战前莉娜的身份是什么？",
+    "correctReason":  "原文明确说她 1941 年 6 月战争爆发前刚从中学毕业，所以战前她是中学生（школьница）。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "飞行员是她战争中的身份。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "大学生是战后的身份。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "女教师文中从未提到。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "时间定位",
+                          "细节查找"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

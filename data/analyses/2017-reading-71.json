@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-reading-71",
+    "state":  "verified",
+    "originalMeaning":  "医生给萨尼亚提了什么建议？",
+    "correctReason":  "萨尼亚腿断了，作为冰球守门员不能再守门，医生建议他放弃这项运动（B 选项）。根据原文：Sanya broke his leg, can\u0027t play hockey anymore.",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "A. 住院——原文没提住院，提腿断了。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "C. 找另一个守门员——这是萨尼亚自己做的事，不是医生建议。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "D. 忘记不幸——原文没提这个建议。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "细节查找",
+                          "阅读定位"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-grammar-34",
+    "state":  "verified",
+    "originalMeaning":  "《中国民间艺术》展的门票从五月五日开始销售。",
+    "correctReason":  "пятого мая 是序数词的第二格形式，表示五月五日。俄语日期中序数词一律用第二格。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  1,
+                                  "reason":  "пятое 是第一格，日期序数词用第二格。"
+                              },
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "на пятое 带前置词，日期表达不需要。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "от пятого 带前置词，不构成日期。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "日期表达",
+                          "序数词第二格"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}

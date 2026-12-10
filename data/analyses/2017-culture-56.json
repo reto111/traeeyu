@@ -1,0 +1,25 @@
+﻿{
+    "questionId":  "2017-culture-56",
+    "state":  "verified",
+    "originalMeaning":  "\u0027Приятного аппетита!\u0027（祝你好胃口）表达的是什么？",
+    "correctReason":  "固定餐桌用语，祝愿对方用餐愉快，表祝福。",
+    "distractorReasons":  [
+                              {
+                                  "optionIndex":  2,
+                                  "reason":  "согласие（同意）——与语境不符。"
+                              },
+                              {
+                                  "optionIndex":  3,
+                                  "reason":  "восхищение（赞赏）——不是餐桌用语的功能。"
+                              },
+                              {
+                                  "optionIndex":  4,
+                                  "reason":  "сожаление（遗憾）——完全无关。"
+                              }
+                          ],
+    "grammarPoints":  [
+                          "俄语口语",
+                          "固定表达"
+                      ],
+    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+}
