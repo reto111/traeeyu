@@ -782,7 +782,9 @@
       "answer": 4,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-1",
+      "questionStem": "Кто такой Коля?"
     },
     {
       "id": "2018-reading-72",
@@ -799,7 +801,9 @@
       "answer": 2,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-1",
+      "questionStem": "В кого влюбился Коля?"
     },
     {
       "id": "2018-reading-73",
@@ -816,7 +820,9 @@
       "answer": 3,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-1",
+      "questionStem": "Зачем студенты тайно собрались?"
     },
     {
       "id": "2018-reading-74",
@@ -833,7 +839,9 @@
       "answer": 2,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-1",
+      "questionStem": "Почему Коля нс открыл Свете дверь лаборатории?"
     },
     {
       "id": "2018-reading-75",
@@ -850,7 +858,9 @@
       "answer": 1,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-1",
+      "questionStem": "Чем кончился рассказ?"
     },
     {
       "id": "2018-reading-76",
@@ -867,7 +877,9 @@
       "answer": 1,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-2",
+      "questionStem": "Почему брат автора уехал во францию ?"
     },
     {
       "id": "2018-reading-77",
@@ -884,7 +896,9 @@
       "answer": 4,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-2",
+      "questionStem": "Во что верила магь автора?"
     },
     {
       "id": "2018-reading-78",
@@ -901,7 +915,9 @@
       "answer": 3,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-2",
+      "questionStem": "Почему автор спросила пожилую женщину про Париж?"
     },
     {
       "id": "2018-reading-79",
@@ -918,7 +934,9 @@
       "answer": 1,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-2",
+      "questionStem": "Кто позвонил автору и сообщил, что её брата нашли?"
     },
     {
       "id": "2018-reading-80",
@@ -935,7 +953,9 @@
       "answer": 2,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-2",
+      "questionStem": "Кто помог автору найти брата?"
     },
     {
       "id": "2018-reading-81",
@@ -952,7 +972,9 @@
       "answer": 2,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-3",
+      "questionStem": "Из-за чего Левитан постоянно испытывал унижения?"
     },
     {
       "id": "2018-reading-82",
@@ -969,7 +991,9 @@
       "answer": 2,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-3",
+      "questionStem": "Кто помог Левитану продолжить учебу в Художественном училище?"
     },
     {
       "id": "2018-reading-83",
@@ -986,7 +1010,9 @@
       "answer": 2,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-3",
+      "questionStem": "Когда Третьяков купил одну из работ Левитана за 100 рублей?"
     },
     {
       "id": "2018-reading-84",
@@ -1003,7 +1029,9 @@
       "answer": 1,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-3",
+      "questionStem": "Что принесла Левитану поездка в Крым?"
     },
     {
       "id": "2018-reading-85",
@@ -1020,7 +1048,9 @@
       "answer": 3,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-3",
+      "questionStem": "Какую картину принято считать вершиной творчества Левитана?"
     },
     {
       "id": "2018-reading-86",
@@ -1037,7 +1067,9 @@
       "answer": 1,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-4",
+      "questionStem": "Сколько времени москвичи обычно тратят на дорогу на работу?"
     },
     {
       "id": "2018-reading-87",
@@ -1054,7 +1086,9 @@
       "answer": 3,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-4",
+      "questionStem": "Где живёт Наталья?"
     },
     {
       "id": "2018-reading-88",
@@ -1071,7 +1105,9 @@
       "answer": 2,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-4",
+      "questionStem": "Что делает Александр по дороге на работу?"
     },
     {
       "id": "2018-reading-89",
@@ -1088,7 +1124,9 @@
       "answer": 4,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-4",
+      "questionStem": "Зачем Ирина часто ходит по магазинам?"
     },
     {
       "id": "2018-reading-90",
@@ -1105,7 +1143,9 @@
       "answer": 1,
       "source": "2018 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2018-reading-text-4",
+      "questionStem": "Почему так активно живёт Сергей?"
     }
   ]
 }

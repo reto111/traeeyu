@@ -380,8 +380,22 @@
     }
 
     // 最终拼装
+    // passage 渲染（reading section）
+    let passageBlock = '';
+    if (qObj.passageId) {
+      const passage = DataLoader.getPassage(qObj.passageId);
+      if (passage) {
+        passageBlock = `
+          <div class="question-card" style="background:#faf8f2;border-color:#d4c9a8;margin-bottom:16px">
+            <div class="q-meta"><span style="color:#8a7d5a">📖 阅读原文</span></div>
+            <div style="font-family:'Segoe UI',sans-serif;line-height:1.8;color:#2a2a2a;white-space:pre-wrap;padding:4px 0">${passage.text}</div>
+          </div>`;
+      }
+    }
+
     main.innerHTML = `
       ${answerBar}
+      ${passageBlock}
 
       <div class="question-card">
         <div class="q-meta">

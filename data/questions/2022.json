@@ -782,7 +782,9 @@
       "answer": 3,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-1",
+      "questionStem": "С какой просьбой обратился Лёва к своим друзьям?"
     },
     {
       "id": "2022-reading-72",
@@ -799,7 +801,9 @@
       "answer": 1,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-1",
+      "questionStem": "Где хочет отдыхать Лёва?"
     },
     {
       "id": "2022-reading-73",
@@ -816,7 +820,9 @@
       "answer": 4,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-1",
+      "questionStem": "Почему Татьяна решила обратиться к Люське?"
     },
     {
       "id": "2022-reading-74",
@@ -833,7 +839,9 @@
       "answer": 3,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-1",
+      "questionStem": "Где Лёва замечательно отдохну?"
     },
     {
       "id": "2022-reading-75",
@@ -850,7 +858,9 @@
       "answer": 1,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-1",
+      "questionStem": "Когда Лёва встретил Фролова и Багреева?"
     },
     {
       "id": "2022-reading-76",
@@ -867,7 +877,9 @@
       "answer": 4,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-2",
+      "questionStem": "Где прошли детство и юность И.В. Курчатова?"
     },
     {
       "id": "2022-reading-77",
@@ -884,7 +896,9 @@
       "answer": 4,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-2",
+      "questionStem": "Где Курчатов сделал свои первые открытия в области ядерной физики?"
     },
     {
       "id": "2022-reading-78",
@@ -901,7 +915,9 @@
       "answer": 2,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-2",
+      "questionStem": "В каком году Курчатов начал возглавлять разработку атомной бомбы?"
     },
     {
       "id": "2022-reading-79",
@@ -918,7 +934,9 @@
       "answer": 2,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-2",
+      "questionStem": "Чему Курчатов посвятил много сил и таланта после войны?"
     },
     {
       "id": "2022-reading-80",
@@ -935,7 +953,9 @@
       "answer": 2,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-2",
+      "questionStem": "Почему химический элемент №называется Курчатовием?"
     },
     {
       "id": "2022-reading-81",
@@ -952,7 +972,9 @@
       "answer": 2,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-3",
+      "questionStem": "О чём каждую ночь беспокоилась мать Георгия Гречко?"
     },
     {
       "id": "2022-reading-82",
@@ -969,7 +991,9 @@
       "answer": 3,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-3",
+      "questionStem": "Что Эльвира Новикова считает самым важным для женщин?"
     },
     {
       "id": "2022-reading-83",
@@ -986,7 +1010,9 @@
       "answer": 1,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-3",
+      "questionStem": "Что является неизменной мечтой для женщин, по мнению Алексея Николаева?"
     },
     {
       "id": "2022-reading-84",
@@ -1003,7 +1029,9 @@
       "answer": 4,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-3",
+      "questionStem": "В чём видит «женские ценности» Александр Данверский?"
     },
     {
       "id": "2022-reading-85",
@@ -1020,7 +1048,9 @@
       "answer": 1,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-3",
+      "questionStem": "О чём идёт речь в этом тексте?"
     },
     {
       "id": "2022-reading-86",
@@ -1037,7 +1067,9 @@
       "answer": 4,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-4",
+      "questionStem": "Кому русские говорят «С лёгким паром » по традиции?"
     },
     {
       "id": "2022-reading-87",
@@ -1054,7 +1086,9 @@
       "answer": 1,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-4",
+      "questionStem": "Какой веник считают «мужским»?"
     },
     {
       "id": "2022-reading-88",
@@ -1071,7 +1105,9 @@
       "answer": 3,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-4",
+      "questionStem": "Зачем нужен веник в русской бане?"
     },
     {
       "id": "2022-reading-89",
@@ -1088,7 +1124,9 @@
       "answer": 4,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-4",
+      "questionStem": "Почему считается удачей, если баня стоит на берегу озера?"
     },
     {
       "id": "2022-reading-90",
@@ -1105,7 +1143,9 @@
       "answer": 1,
       "source": "2022 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2022-reading-text-4",
+      "questionStem": "Что рекомендуется пить в бане?"
     }
   ]
 }

@@ -748,7 +748,9 @@
       "answer": 2,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-1",
+      "questionStem": "Кто такой Федя?"
     },
     {
       "id": "2019-reading-72",
@@ -765,7 +767,9 @@
       "answer": 1,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-1",
+      "questionStem": "Чему удивились дети?"
     },
     {
       "id": "2019-reading-73",
@@ -782,7 +786,9 @@
       "answer": 2,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-1",
+      "questionStem": "Какой рецепт выписал Феде врач?"
     },
     {
       "id": "2019-reading-74",
@@ -799,7 +805,9 @@
       "answer": 4,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-1",
+      "questionStem": "Когда Федя первый раз улыбнулся?"
     },
     {
       "id": "2019-reading-75",
@@ -816,7 +824,9 @@
       "answer": 3,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-1",
+      "questionStem": "Благодаря чему Федя поправился?"
     },
     {
       "id": "2019-reading-76",
@@ -833,7 +843,9 @@
       "answer": 4,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-2",
+      "questionStem": "Где жила Ассоль с отцом в детстве?"
     },
     {
       "id": "2019-reading-77",
@@ -850,7 +862,9 @@
       "answer": 1,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-2",
+      "questionStem": "Кто рассказал Ассоль про корабль с алыми парусами?"
     },
     {
       "id": "2019-reading-78",
@@ -867,7 +881,9 @@
       "answer": 1,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-2",
+      "questionStem": "О чём мечтал Артур Грэй с детства?"
     },
     {
       "id": "2019-reading-79",
@@ -884,7 +900,9 @@
       "answer": 4,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-2",
+      "questionStem": "В чём главный смысл повести Грина, по мнению автора текста?"
     },
     {
       "id": "2019-reading-80",
@@ -901,7 +919,9 @@
       "answer": 2,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-2",
+      "questionStem": "Когда первый раз на Неве появился корабль мечты?"
     },
     {
       "id": "2019-reading-81",
@@ -918,7 +938,9 @@
       "answer": 3,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-3",
+      "questionStem": "В какой семье родился Алексей Баталов?"
     },
     {
       "id": "2019-reading-82",
@@ -935,7 +957,9 @@
       "answer": 1,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-3",
+      "questionStem": "Что произошло в жизнь Баталова, когда ему было лет?"
     },
     {
       "id": "2019-reading-83",
@@ -952,7 +976,9 @@
       "answer": 2,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-3",
+      "questionStem": "8З. Где жил Баталов в годы Великой Отечественной войны?"
     },
     {
       "id": "2019-reading-84",
@@ -969,7 +995,9 @@
       "answer": 3,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-3",
+      "questionStem": "Что сказала Анна Ахматова про юного Баталова?"
     },
     {
       "id": "2019-reading-85",
@@ -986,7 +1014,9 @@
       "answer": 1,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-3",
+      "questionStem": "Какой фильм Баталова пользовался самым большим успехом?"
     },
     {
       "id": "2019-reading-86",
@@ -1003,7 +1033,9 @@
       "answer": 3,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-4",
+      "questionStem": "Как понять предложение《Этот дуб видел Пушкина, который гулял по бульвару》?"
     },
     {
       "id": "2019-reading-87",
@@ -1020,7 +1052,9 @@
       "answer": 4,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-4",
+      "questionStem": "Где обычно устраивали бульвары в XVIII веке?"
     },
     {
       "id": "2019-reading-88",
@@ -1037,7 +1071,9 @@
       "answer": 2,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-4",
+      "questionStem": "Когда в Москве начали строить Тверской бульвар?"
     },
     {
       "id": "2019-reading-89",
@@ -1054,7 +1090,9 @@
       "answer": 4,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-4",
+      "questionStem": "Где состоялось открытие памятника Пушкину?"
     },
     {
       "id": "2019-reading-90",
@@ -1071,7 +1109,9 @@
       "answer": 1,
       "source": "2019 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2019-reading-text-4",
+      "questionStem": "Ha чьи деньги создали памятник Пушкину?"
     }
   ]
 }

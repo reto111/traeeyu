@@ -782,7 +782,9 @@
       "answer": 4,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-1",
+      "questionStem": "Когда Андрей Иванович начал преподавать античную литературу?"
     },
     {
       "id": "2023-reading-72",
@@ -799,7 +801,9 @@
       "answer": 3,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-1",
+      "questionStem": "Кем была Лена до войны?"
     },
     {
       "id": "2023-reading-73",
@@ -816,7 +820,9 @@
       "answer": 2,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-1",
+      "questionStem": "Какое решение Лена приняла после смерти брата?"
     },
     {
       "id": "2023-reading-74",
@@ -833,7 +839,9 @@
       "answer": 2,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-1",
+      "questionStem": "Почему Андрей Иванович назвал Лену трусихой?"
     },
     {
       "id": "2023-reading-75",
@@ -850,7 +858,9 @@
       "answer": 3,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-1",
+      "questionStem": "Что удивило Андрея Ивановича во время празднования годовщины Дня Победы?"
     },
     {
       "id": "2023-reading-76",
@@ -867,7 +877,9 @@
       "answer": 3,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-2",
+      "questionStem": "Зачем Андрей Чирков решил участвовать в марафоне в Москве?"
     },
     {
       "id": "2023-reading-77",
@@ -884,7 +896,9 @@
       "answer": 2,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-2",
+      "questionStem": "Как долго готовился Андрей Чирков к своему первому марафону?"
     },
     {
       "id": "2023-reading-78",
@@ -901,7 +915,9 @@
       "answer": 1,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-2",
+      "questionStem": "Какое расстояние Чирков пробежал за 27 лет?"
     },
     {
       "id": "2023-reading-79",
@@ -918,7 +934,9 @@
       "answer": 3,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-2",
+      "questionStem": "Какое событие произошло, когда Чиркову было 62 года?"
     },
     {
       "id": "2023-reading-80",
@@ -935,7 +953,9 @@
       "answer": 3,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-2",
+      "questionStem": "Что доказал Чирков своим жизненным опытом?"
     },
     {
       "id": "2023-reading-81",
@@ -952,7 +972,9 @@
       "answer": 1,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-3",
+      "questionStem": "Как европейские и русские художники часто изображали войну в XIX веке?"
     },
     {
       "id": "2023-reading-82",
@@ -969,7 +991,9 @@
       "answer": 1,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-3",
+      "questionStem": "Что Верещагин показывал в своих работах на военную тему?"
     },
     {
       "id": "2023-reading-83",
@@ -986,7 +1010,9 @@
       "answer": 2,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-3",
+      "questionStem": "Чем фельдмаршал Мольтке привлёк внимание Верещагина на выставке?"
     },
     {
       "id": "2023-reading-84",
@@ -1003,7 +1029,9 @@
       "answer": 3,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-3",
+      "questionStem": "Что приказал Мольтке после посещения выставки картин Верещагина?"
     },
     {
       "id": "2023-reading-85",
@@ -1020,7 +1048,9 @@
       "answer": 2,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-3",
+      "questionStem": "Что изображено на картине Верещагина, о которой шла речь в тексте?"
     },
     {
       "id": "2023-reading-86",
@@ -1037,7 +1067,9 @@
       "answer": 4,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-4",
+      "questionStem": "В какой стране слово «газета» впервые использовали в названии газеты?"
     },
     {
       "id": "2023-reading-87",
@@ -1054,7 +1086,9 @@
       "answer": 1,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-4",
+      "questionStem": "Что можно прочитать в «Курантах»?"
     },
     {
       "id": "2023-reading-88",
@@ -1071,7 +1105,9 @@
       "answer": 1,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-4",
+      "questionStem": "Какая газета вышла по указу Петра I?"
     },
     {
       "id": "2023-reading-89",
@@ -1088,7 +1124,9 @@
       "answer": 2,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-4",
+      "questionStem": "Как называется первый в России литературный журнал?"
     },
     {
       "id": "2023-reading-90",
@@ -1105,7 +1143,9 @@
       "answer": 4,
       "source": "2023 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2023-reading-text-4",
+      "questionStem": "Какие журналы получили бурное развитие в 70-е годы XVIII века?"
     }
   ]
 }

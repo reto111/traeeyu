@@ -782,7 +782,9 @@
       "answer": 3,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-1",
+      "questionStem": "Какое событие помогло В.В. Андрееву найти дело всей жизни?"
     },
     {
       "id": "2021-reading-72",
@@ -799,7 +801,9 @@
       "answer": 2,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-1",
+      "questionStem": "За сколько времени В.В. Андреев научился играть на балалайке?"
     },
     {
       "id": "2021-reading-73",
@@ -816,7 +820,9 @@
       "answer": 4,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-1",
+      "questionStem": "Почему критика называла В.В. Андреева «отцом балалайки»?"
     },
     {
       "id": "2021-reading-74",
@@ -833,7 +839,9 @@
       "answer": 2,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-1",
+      "questionStem": "В каком году был основан Оркестр народных инструментов имени В.В. Андреева?"
     },
     {
       "id": "2021-reading-75",
@@ -850,7 +858,9 @@
       "answer": 3,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-1",
+      "questionStem": "О чём мечтал В.В. Андреев?"
     },
     {
       "id": "2021-reading-76",
@@ -867,7 +877,9 @@
       "answer": 3,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-2",
+      "questionStem": "Какой рассказ однажды написал автор?"
     },
     {
       "id": "2021-reading-77",
@@ -884,7 +896,9 @@
       "answer": 2,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-2",
+      "questionStem": "Что не понравилось Оле в рассказе отца?"
     },
     {
       "id": "2021-reading-78",
@@ -901,7 +915,9 @@
       "answer": 4,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-2",
+      "questionStem": "Что Игорь должен предложить Вере, по мнению известного писателя?"
     },
     {
       "id": "2021-reading-79",
@@ -918,7 +934,9 @@
       "answer": 4,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-2",
+      "questionStem": "Как знакомый инженер помог автору?"
     },
     {
       "id": "2021-reading-80",
@@ -935,7 +953,9 @@
       "answer": 1,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-2",
+      "questionStem": "Какие слова автор наконец решил написать в своём рассказе?"
     },
     {
       "id": "2021-reading-81",
@@ -952,7 +972,9 @@
       "answer": 4,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-3",
+      "questionStem": "Что привлекает в Россию молодых музыкантов из других стран?"
     },
     {
       "id": "2021-reading-82",
@@ -969,7 +991,9 @@
       "answer": 3,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-3",
+      "questionStem": "Когда и где проводится конкурс «Щелкунчик»?"
     },
     {
       "id": "2021-reading-83",
@@ -986,7 +1010,9 @@
       "answer": 4,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-3",
+      "questionStem": "Кто может принять участие в конкурсе «Щелкунчик»?"
     },
     {
       "id": "2021-reading-84",
@@ -1003,7 +1029,9 @@
       "answer": 3,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-3",
+      "questionStem": "Кто входит в детское жюри конкурса?"
     },
     {
       "id": "2021-reading-85",
@@ -1020,7 +1048,9 @@
       "answer": 1,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-3",
+      "questionStem": "Почему конкурс называется «Щелкунчик»?"
     },
     {
       "id": "2021-reading-86",
@@ -1037,7 +1067,9 @@
       "answer": 2,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-4",
+      "questionStem": "Какой год считается годом рождения черлидинга?"
     },
     {
       "id": "2021-reading-87",
@@ -1054,7 +1086,9 @@
       "answer": 4,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-4",
+      "questionStem": "В какой стране черлидинг впервые появился как новый вид спорта?"
     },
     {
       "id": "2021-reading-88",
@@ -1071,7 +1105,9 @@
       "answer": 3,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-4",
+      "questionStem": "Какая команда стала чемпионом мира по черлидингу в году?"
     },
     {
       "id": "2021-reading-89",
@@ -1088,7 +1124,9 @@
       "answer": 2,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-4",
+      "questionStem": "Почему многие российские ребята с удовольствием занимаются черлидингом?"
     },
     {
       "id": "2021-reading-90",
@@ -1105,7 +1143,9 @@
       "answer": 3,
       "source": "2021 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2021-reading-text-4",
+      "questionStem": "Какое развитие получил черлидинг в современном мире?"
     }
   ]
 }

@@ -782,7 +782,9 @@
       "answer": 2,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-1",
+      "questionStem": "Что посоветовал Саньке врач?"
     },
     {
       "id": "2017-reading-72",
@@ -799,7 +801,9 @@
       "answer": 2,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-1",
+      "questionStem": "Почему Санька дал Женьке своё снаряжение?."
     },
     {
       "id": "2017-reading-73",
@@ -816,7 +820,9 @@
       "answer": 1,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-1",
+      "questionStem": "Когда комдцда,узнала, что вратарём будет Женька?"
     },
     {
       "id": "2017-reading-74",
@@ -833,7 +839,9 @@
       "answer": 3,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-1",
+      "questionStem": "За что ругали ребята Саньку в начале матча?"
     },
     {
       "id": "2017-reading-75",
@@ -850,7 +858,9 @@
       "answer": 4,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-1",
+      "questionStem": "Какое чувство испытывали ребята после матча?"
     },
     {
       "id": "2017-reading-76",
@@ -867,7 +877,9 @@
       "answer": 1,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-2",
+      "questionStem": "Почему госткДюднГюстремиться быть дсобенно точным?"
     },
     {
       "id": "2017-reading-77",
@@ -884,7 +896,9 @@
       "answer": 4,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-2",
+      "questionStem": "На сколько минут можно опоздать, когда идёшь в гости?"
     },
     {
       "id": "2017-reading-78",
@@ -901,7 +915,9 @@
       "answer": 3,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-2",
+      "questionStem": "Почему автор предлагает позаботиться о иветах заранее?"
     },
     {
       "id": "2017-reading-79",
@@ -918,7 +934,9 @@
       "answer": 4,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-2",
+      "questionStem": "Что не советует гостям автор?"
     },
     {
       "id": "2017-reading-80",
@@ -935,7 +953,9 @@
       "answer": 2,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-2",
+      "questionStem": "Зачем гостьи отправляются вслед за хозяйкой на кухню?"
     },
     {
       "id": "2017-reading-81",
@@ -952,7 +972,9 @@
       "answer": 4,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-3",
+      "questionStem": "Сколько времени Джон Рой отращивал усы, которые стали мировым рекордом?"
     },
     {
       "id": "2017-reading-82",
@@ -969,7 +991,9 @@
       "answer": 1,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-3",
+      "questionStem": "Как к бороде относился Пётр Первый?"
     },
     {
       "id": "2017-reading-83",
@@ -986,7 +1010,9 @@
       "answer": 1,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-3",
+      "questionStem": "Кто предпочитает носить бороду сегодня?"
     },
     {
       "id": "2017-reading-84",
@@ -1003,7 +1029,9 @@
       "answer": 3,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-3",
+      "questionStem": "Почему мужчины придают значение бороде?"
     },
     {
       "id": "2017-reading-85",
@@ -1020,7 +1048,9 @@
       "answer": 3,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-3",
+      "questionStem": "Как правильно понимать русскую пословицу «Была бы голова - будет и борода»?"
     },
     {
       "id": "2017-reading-86",
@@ -1037,7 +1067,9 @@
       "answer": 1,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-4",
+      "questionStem": "Чем Вавилов впервые привлёк внимание научной общественности?"
     },
     {
       "id": "2017-reading-87",
@@ -1054,7 +1086,9 @@
       "answer": 3,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-4",
+      "questionStem": "Когда Вавилов побывал во многих городах Европы?"
     },
     {
       "id": "2017-reading-88",
@@ -1071,7 +1105,9 @@
       "answer": 2,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-4",
+      "questionStem": "За что Вавилова повсюду любили и уважали?"
     },
     {
       "id": "2017-reading-89",
@@ -1088,7 +1124,9 @@
       "answer": 3,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-4",
+      "questionStem": "Чем ценна коллекция Вавилова?"
     },
     {
       "id": "2017-reading-90",
@@ -1105,7 +1143,9 @@
       "answer": 3,
       "source": "2017 年真题 PDF 自动提取",
       "status": "ok",
-      "tags": []
+      "tags": [],
+      "passageId": "2017-reading-text-4",
+      "questionStem": "Как оценивал Вавилова академик Прянишников?"
     }
   ]
 }

@@ -164,6 +164,7 @@
   let answers = [];      // [{id, userAnswer}] — 与 questions 一一对应
   let currentIdx = 0;
   let submitted = false;
+  let _shownPassages = new Set();  // 跟踪已显示的 passageId，同 passage 只显示一次
 
   const SECTION_LABELS = DataLoader.SECTION_LABELS;
 
@@ -212,6 +213,20 @@
 
     const progress = Math.round(((currentIdx) / total) * 100);
 
+    // passage 渲染：reading section 且有 passageId 且首次显示
+    let passageHtml = '';
+    if (q.passageId && !_shownPassages.has(q.passageId)) {
+      const passage = DataLoader.getPassage(q.passageId);
+      if (passage) {
+        _shownPassages.add(q.passageId);
+        passageHtml = `
+          <div class="q-card" style="background:#faf8f2;border-color:#d4c9a8;margin-bottom:12px">
+            <div class="q-meta" style="color:#8a7d5a;font-size:12px">📖 阅读原文</div>
+            <div style="font-family:'Segoe UI',sans-serif;line-height:1.8;color:#2a2a2a;white-space:pre-wrap;padding:4px 0">${passage.text}</div>
+          </div>`;
+      }
+    }
+
     area.innerHTML = `
       <div class="quiz-header">
         <div style="font-weight:600">
@@ -221,6 +236,8 @@
         <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
         <div class="progress-text">${progress}%</div>
       </div>
+
+      ${passageHtml}
 
       <div class="q-card">
         <div class="q-meta">
@@ -378,6 +395,19 @@
     const ans = answers[currentIdx];
     const total = questions.length;
 
+    // passage 渲染（review 模式也要显示）
+    let passageHtml = '';
+    if (q.passageId) {
+      const passage = DataLoader.getPassage(q.passageId);
+      if (passage) {
+        passageHtml = `
+          <div class="q-card" style="background:#faf8f2;border-color:#d4c9a8;margin-bottom:12px">
+            <div class="q-meta" style="color:#8a7d5a;font-size:12px">📖 阅读原文</div>
+            <div style="font-family:'Segoe UI',sans-serif;line-height:1.8;color:#2a2a2a;white-space:pre-wrap;padding:4px 0">${passage.text}</div>
+          </div>`;
+      }
+    }
+
     area.innerHTML = `
       <div class="quiz-header">
         <div style="font-weight:600">
@@ -388,6 +418,8 @@
           <a href="analysis.html?q=${q.id}" class="btn">🔍 查看完整解析</a>
         </div>
       </div>
+
+      ${passageHtml}
 
       <div class="q-card">
         <div class="q-meta">

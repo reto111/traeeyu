@@ -6,6 +6,7 @@
 const DataLoader = (() => {
   let _allQuestions = null;  // { "2023": [...], "2022": [...] }
   let _allAnalyses = null;   // { "2023-vocab-01": {...}, ... }
+  let _allPassages = null;   // { "2023-reading-text-1": {...}, ... }
 
   const SECTION_LABELS = {
     grammar: '语法',
@@ -22,10 +23,11 @@ const DataLoader = (() => {
   const YEARS_TO_LOAD = [2024, 2023, 2022, 2021, 2019, 2018, 2017];
 
   async function loadAll() {
-    if (_allQuestions !== null) return { questions: _allQuestions, analyses: _allAnalyses };
+    if (_allQuestions !== null) return { questions: _allQuestions, analyses: _allAnalyses, passages: _allPassages };
 
     _allQuestions = {};
     _allAnalyses = {};
+    _allPassages = {};
 
     // 并行加载所有年份
     const yearPromises = YEARS_TO_LOAD.map(async (year) => {
@@ -51,7 +53,18 @@ const DataLoader = (() => {
       }
     } catch (e) { /* 没有 analyses.json 很正常 */ }
 
-    return { questions: _allQuestions, analyses: _allAnalyses };
+    // 加载 passages（独立 JSON）
+    try {
+      const resp = await fetch(`../data/passages/passages.json`);
+      if (resp.ok) {
+        const data = await resp.json();
+        if (typeof data === 'object') {
+          _allPassages = data;
+        }
+      }
+    } catch (e) { /* 没有 passages.json 很正常 */ }
+
+    return { questions: _allQuestions, analyses: _allAnalyses, passages: _allPassages };
   }
 
   function getYears() {
@@ -99,6 +112,10 @@ const DataLoader = (() => {
     return _allAnalyses[questionId] || null;
   }
 
+  function getPassage(passageId) {
+    return _allPassages ? (_allPassages[passageId] || null) : null;
+  }
+
   // 随机抽题：从所有 status=ok 的题里按条件抽
   function pickRandomQuestions({ years, sections, count }) {
     const pool = [];
@@ -119,7 +136,7 @@ const DataLoader = (() => {
 
   return {
     loadAll, getYears, getYearQuestions, getYearSections,
-    getQuestion, getQuestionById, getAnalysis, pickRandomQuestions,
+    getQuestion, getQuestionById, getAnalysis, getPassage, pickRandomQuestions,
     SECTION_LABELS
   };
 })();
