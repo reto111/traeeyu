@@ -24,8 +24,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true   # 自动启用 Pages（首次跑的时候仓库还没启用）
 
-      # 纯静态站，直接把 site/ + data/ 当根目录部署
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
