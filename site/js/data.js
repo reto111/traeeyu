@@ -165,10 +165,42 @@ const DataLoader = (() => {
     return questions.filter(q => _hasGrammarPoint(q.id, targetPoints));
   }
 
+  // 同考点相关推荐：找共享 grammarPoints 最多的其他题
+  function getRelatedByGrammarPoints(questionId, limit = 5) {
+    const ana = _allAnalyses[questionId];
+    if (!ana || !ana.grammarPoints || ana.grammarPoints.length === 0) return [];
+    const myPoints = new Set(ana.grammarPoints);
+    const parts = questionId.split('-');
+    const myYear = parts[0], mySec = parts[1];
+
+    const scored = [];
+    Object.values(_allAnalyses).forEach(other => {
+      if (other.questionId === questionId) return;
+      if (!other.grammarPoints) return;
+      // 不同年份 / 不同 section 都可以推荐（用户想看同考点的其他题）
+      let overlap = 0;
+      other.grammarPoints.forEach(t => { if (myPoints.has(t)) overlap++; });
+      if (overlap > 0) {
+        const op = other.questionId.split('-');
+        const sameSec = op[1] === mySec ? 1 : 0;
+        // 同 section + 多重叠优先
+        scored.push({
+          id: other.questionId,
+          overlap,
+          sameSec,
+          score: overlap * 2 + sameSec,
+          year: op[0], sec: op[1]
+        });
+      }
+    });
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, limit);
+  }
+
   return {
     loadAll, getYears, getYearQuestions, getYearSections,
     getQuestion, getQuestionById, getAnalysis, getPassage, pickRandomQuestions,
-    getAllGrammarPoints, filterQuestionsByGrammarPoints,
+    getAllGrammarPoints, filterQuestionsByGrammarPoints, getRelatedByGrammarPoints,
     SECTION_LABELS
   };
 })();

@@ -113,6 +113,7 @@
     <div class="actions">
       <a href="#years" class="btn primary">按年份开始练习 →</a>
       <a href="#random" class="btn">🎲 随机组卷测试</a>
+      <button class="btn ghost" onclick="startDailyPractice()">⚡ 今日一练 · 5 题</button>
     </div>
   </div>
 
@@ -329,6 +330,19 @@
     sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify({
       type: 'random',
       years, sections, count, grammarPoint,
+      ids: picked.map(q => q.id)
+    }));
+    window.location.href = 'quiz.html?type=random';
+  }
+
+  function startDailyPractice() {
+    const years = DataLoader.getYears();
+    const sections = ['grammar', 'lexicon', 'culture', 'reading'];
+    const picked = DataLoader.pickRandomQuestions({ years, sections, count: 5 });
+    if (picked.length === 0) { alert('题库还没有题目'); return; }
+    Store.saveAttempt(picked.map(q => ({ id: q.id, userAnswer: null })));
+    sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify({
+      type: 'daily', years, sections, count: 5,
       ids: picked.map(q => q.id)
     }));
     window.location.href = 'quiz.html?type=random';

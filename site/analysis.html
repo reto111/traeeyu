@@ -513,6 +513,24 @@
         </div>
         <a class="btn primary" href="year.html?year=${qObj.year}">← 返回套卷</a>
       </div>
+
+      ${renderRelated(id, qObj)}
+    `;
+  }
+
+  function renderRelated(id, qObj) {
+    const related = DataLoader.getRelatedByGrammarPoints(id, 5);
+    if (!related || related.length === 0) return '';
+    return `
+      <div class="card" style="margin-top:20px;padding:18px 22px">
+        <h3 style="margin-bottom:12px;color:var(--c-primary)">🔗 同考点推荐</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          ${related.map(r => {
+            const label = `${r.year} · ${SECTION_LABELS[r.sec] || r.sec}`;
+            return `<a class="tag-item" href="analysis.html?q=${r.id}" style="text-decoration:none;cursor:pointer">${r.id} <small style="opacity:.7">· ${label}</small></a>`;
+          }).join('')}
+        </div>
+      </div>
     `;
   }
 

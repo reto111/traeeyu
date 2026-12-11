@@ -54,6 +54,69 @@
     display: flex;
     gap: 8px;
     margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  /* 统计卡片 */
+  .stats-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    flex: 1;
+    min-width: 100px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #faf8f2;
+    border: 1px solid #e8ddc3;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--c-primary);
+  }
+  .stat-card.correct .num { color: var(--c-success); }
+  .stat-card.warn .num { color: var(--c-accent); }
+  .stat-card .label {
+    font-size: 11px;
+    color: var(--c-muted);
+    margin-top: 2px;
+  }
+  .stat-bar {
+    height: 4px;
+    background: #e8ddc3;
+    border-radius: 2px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .stat-bar-fill {
+    height: 100%;
+    background: var(--c-primary);
+    border-radius: 2px;
+  }
+
+  /* 考点过滤 */
+  .filter-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .filter-row label {
+    font-size: 13px;
+    color: var(--c-muted);
+  }
+  .filter-row select {
+    padding: 6px 10px;
+    border: 1px solid var(--c-border);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 13px;
+    min-width: 180px;
   }
 
   .empty-year {
@@ -90,6 +153,165 @@
   const q = getQuery();
   const year = parseInt(q.year, 10);
 
+  // 做过的题：从历史记录 + 当前 attempt 汇总
+  function computeDoneMap() {
+    const map = {};  // id -> { correct: bool }
+    // 历史记录：每次测试里 correct/total 对比
+    const history = Store.getHistory();
+    history.forEach(h => {
+      // 历史记录里存的是 ids + 用户答案（如果有的话）
+      // 简化处理：从 meta 里拿 section 列表对比 answer
+      if (h.answers) {
+        h.answers.forEach(a => {
+          const q = DataLoader.getQuestionById(a.id);
+          if (q) {
+            map[a.id] = { correct: Number(a.userAnswer) === Number(q.answer) };
+          }
+        });
+      }
+    });
+    // 当前 attempt
+    const attempt = Store.getAttempt();
+    if (attempt) {
+      attempt.forEach(a => {
+        if (a.userAnswer !== null && a.userAnswer !== undefined) {
+          const q = DataLoader.getQuestionById(a.id);
+          if (q) map[a.id] = { correct: Number(a.userAnswer) === Number(q.answer) };
+        }
+      });
+    }
+    return map;
+  }
+
+  function computeSectionStats(sec, doneMap) {
+    const questions = DataLoader.getYearQuestions(year).filter(q => q.section === sec);
+    const total = questions.length;
+    let done = 0, correct = 0, wrong = 0;
+    questions.forEach(q => {
+      if (doneMap[q.id]) {
+        done++;
+        if (doneMap[q.id].correct) correct++;
+        else wrong++;
+      }
+    });
+    const rate = done > 0 ? Math.round(correct / done * 100) : 0;
+    return { total, done, correct, wrong, rate };
+  }
+
+  function renderSection(sec) {
+    const questions = DataLoader.getYearQuestions(year).filter(q => q.section === sec);
+    const doneMap = computeDoneMap();
+    const stats = computeSectionStats(sec, doneMap);
+
+    // 统计卡片
+    const statsHTML = `
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="num">${stats.done}/${stats.total}</div>
+          <div class="label">已完成</div>
+          <div class="stat-bar"><div class="stat-bar-fill" style="width:${stats.total > 0 ? stats.done/stats.total*100 : 0}%"></div></div>
+        </div>
+        <div class="stat-card correct">
+          <div class="num">${stats.correct}</div>
+          <div class="label">答对</div>
+        </div>
+        <div class="stat-card warn">
+          <div class="num">${stats.wrong}</div>
+          <div class="label">答错</div>
+        </div>
+        <div class="stat-card ${stats.rate >= 80 ? 'correct' : stats.rate >= 60 ? '' : (stats.done > 0 ? 'warn' : '')}">
+          <div class="num">${stats.done > 0 ? stats.rate + '%' : '—'}</div>
+          <div class="label">正确率</div>
+        </div>
+      </div>
+    `;
+
+    // 考点过滤下拉
+    const pointSelId = `pointSel_${sec}`;
+    const filterHTML = `
+      <div class="filter-row">
+        <label>🔍 按考点筛选：</label>
+        <select id="${pointSelId}" onchange="filterSectionGrid('${sec}')">
+          <option value="">— 全部考点 —</option>
+        </select>
+        <em id="pointCount_${sec}" style="font-size:12px;color:var(--c-muted)"></em>
+      </div>
+    `;
+
+    const gridId = `grid_${sec}`;
+    const gridHTML = renderGrid(questions, doneMap);
+
+    const startBtns = `
+      <div class="section-actions">
+        <button class="btn primary" onclick="startSection('${sec}')">🚀 开始练习此题型</button>
+        <button class="btn" onclick="startSectionRange('${sec}')">🎯 自定义题号范围</button>
+      </div>
+    `;
+
+    // 延迟填充考点下拉（等 DOM 渲染后）
+    setTimeout(() => populateGrammarPointSel(pointSelId, sec, questions), 0);
+
+    return `
+      <div class="section-block">
+        <h3>${SECTION_LABELS[sec] || sec} <span class="count">${questions.length} 题</span></h3>
+        ${statsHTML}
+        ${filterHTML}
+        ${startBtns}
+        <div id="${gridId}">${gridHTML}</div>
+      </div>
+    `;
+  }
+
+  function renderGrid(questions, doneMap) {
+    return questions.map(q => {
+      const classes = ['qn-btn'];
+      if (q.status === 'unverified') classes.push('tbd');
+      if (doneMap[q.id]) {
+        classes.push(doneMap[q.id].correct ? 'done' : 'wrong');
+      }
+      return `
+        <button class="${classes.join(' ')}" onclick="openQuestion('${q.section}', ${q.index})" title="题号 ${q.index}${q.status === 'unverified' ? ' · 待核' : ''}${doneMap[q.id] ? (doneMap[q.id].correct ? ' · 答对' : ' · 答错') : ''}">
+          ${q.index}
+          ${q.status === 'unverified' ? '<span style="font-size:9px;position:absolute;top:2px;right:3px">⚠</span>' : ''}
+        </button>
+      `;
+    }).join('');
+  }
+
+  function populateGrammarPointSel(selId, sec, questions) {
+    const sel = document.getElementById(selId);
+    if (!sel) return;
+    // 取这个 section 里有哪些考点
+    const counter = {};
+    questions.forEach(q => {
+      const ana = DataLoader.getAnalysis(q.id);
+      if (ana && ana.grammarPoints) {
+        ana.grammarPoints.forEach(t => { counter[t] = (counter[t] || 0) + 1; });
+      }
+    });
+    Object.entries(counter).sort((a, b) => b[1] - a[1]).forEach(([tag, cnt]) => {
+      const opt = document.createElement('option');
+      opt.value = tag;
+      opt.textContent = `${tag}（${cnt}）`;
+      sel.appendChild(opt);
+    });
+  }
+
+  function filterSectionGrid(sec) {
+    const sel = document.getElementById(`pointSel_${sec}`);
+    const countEl = document.getElementById(`pointCount_${sec}`);
+    const tag = sel.value;
+    let questions = DataLoader.getYearQuestions(year).filter(q => q.section === sec);
+    if (tag) {
+      questions = DataLoader.filterQuestionsByGrammarPoints(questions, [tag]);
+      countEl.textContent = `筛选后 ${questions.length} 题`;
+    } else {
+      countEl.textContent = '';
+    }
+    const doneMap = computeDoneMap();
+    document.getElementById(`grid_${sec}`).innerHTML = renderGrid(questions, doneMap);
+  }
+
   async function init() {
     await DataLoader.loadAll();
     document.getElementById('crumbYear').textContent = `${year} 年真题`;
@@ -99,7 +321,7 @@
 
   function render() {
     const sections = DataLoader.getYearSections(year);
-    const sectionKeys = Object.keys(sections);  // 保持 DataLoader 里定义的顺序
+    const sectionKeys = Object.keys(sections);
     const content = document.getElementById('content');
 
     if (sectionKeys.length === 0) {
@@ -110,34 +332,7 @@
       return;
     }
 
-    content.innerHTML = sectionKeys.map(sec => {
-      const questions = sections[sec];
-      // 每区一个"开始此题型"按钮
-      const startBtns = `
-        <div class="section-actions">
-          <button class="btn primary" onclick="startSection('${sec}')">🚀 开始练习此题型</button>
-          <button class="btn" onclick="startSectionRange('${sec}')">🎯 自定义题号范围</button>
-        </div>
-      `;
-      const grid = questions.map(q => {
-        const classes = ['qn-btn'];
-        if (q.status === 'unverified') classes.push('tbd');
-        // 标记是否做过（简化：不记具体对错状态，等做题页回来再更新）
-        return `
-          <button class="${classes.join(' ')}" onclick="openQuestion('${q.section}', ${q.index})" title="题号 ${q.index}${q.status === 'unverified' ? ' · 待核' : ''}">
-            ${q.index}
-            ${q.status === 'unverified' ? '<span style="font-size:9px;position:absolute;top:2px;right:3px">⚠</span>' : ''}
-          </button>
-        `;
-      }).join('');
-      return `
-        <div class="section-block">
-          <h3>${SECTION_LABELS[sec] || sec} <span class="count">${questions.length} 题</span></h3>
-          ${startBtns}
-          <div class="qn-grid">${grid}</div>
-        </div>
-      `;
-    }).join('');
+    content.innerHTML = sectionKeys.map(sec => renderSection(sec)).join('');
   }
 
   function startSection(section) {
