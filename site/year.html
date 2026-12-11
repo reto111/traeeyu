@@ -242,14 +242,17 @@
     const gridHTML = renderGrid(questions, doneMap);
 
     const startBtns = `
-      <div class="section-actions">
-        <button class="btn primary" onclick="startSection('${sec}')">🚀 开始练习此题型</button>
+      <div class="section-actions" id="btns_${sec}">
+        <button class="btn primary" id="btnStart_${sec}" onclick="startSection('${sec}')">🚀 开始练习此题型（${questions.filter(q => q.status !== 'unverified').length} 题）</button>
         <button class="btn" onclick="startSectionRange('${sec}')">🎯 自定义题号范围</button>
       </div>
     `;
 
     // 延迟填充考点下拉（等 DOM 渲染后）
-    setTimeout(() => populateGrammarPointSel(pointSelId, sec, questions), 0);
+    setTimeout(() => {
+      populateGrammarPointSel(pointSelId, sec, questions);
+      updateBtnLabels(sec);
+    }, 0);
 
     return `
       <div class="section-block">
@@ -310,6 +313,28 @@
     }
     const doneMap = computeDoneMap();
     document.getElementById(`grid_${sec}`).innerHTML = renderGrid(questions, doneMap);
+    updateBtnLabels(sec);
+  }
+
+  function updateBtnLabels(sec) {
+    const btn = document.getElementById(`btnStart_${sec}`);
+    if (!btn) return;
+    const sel = document.getElementById(`pointSel_${sec}`);
+    const tag = sel ? sel.value : '';
+    const count = getFilteredQuestions(sec).length;
+    if (count === 0) {
+      btn.disabled = true;
+      btn.textContent = tag ? `该考点无可用题目` : `无可用题目`;
+      btn.style.opacity = '0.5';
+    } else {
+      btn.disabled = false;
+      btn.style.opacity = '';
+      if (tag) {
+        btn.textContent = `🎯 练习「${tag}」（${count} 题）`;
+      } else {
+        btn.textContent = `🚀 开始练习此题型（${count} 题）`;
+      }
+    }
   }
 
   async function init() {
@@ -335,24 +360,38 @@
     content.innerHTML = sectionKeys.map(sec => renderSection(sec)).join('');
   }
 
-  function startSection(section) {
-    const questions = DataLoader.getYearQuestions(year)
+  // 获取某个 section 当前过滤后的题目集（排除 unverified）
+  function getFilteredQuestions(section) {
+    const all = DataLoader.getYearQuestions(year)
       .filter(q => q.section === section && q.status !== 'unverified');
-    if (questions.length === 0) { alert('该题型没有可练习的题目'); return; }
+    const sel = document.getElementById(`pointSel_${section}`);
+    const tag = sel ? sel.value : '';
+    if (tag) {
+      return DataLoader.filterQuestionsByGrammarPoints(all, [tag]);
+    }
+    return all;
+  }
+
+  function startSection(section) {
+    const questions = getFilteredQuestions(section);
+    const sel = document.getElementById(`pointSel_${section}`);
+    const tag = sel ? sel.value : '';
+    if (questions.length === 0) { alert(tag ? '所选考点没有可练习的题目' : '该题型没有可练习的题目'); return; }
     Store.saveAttempt(questions.map(q => ({ id: q.id, userAnswer: null })));
     sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify({
-      type: 'year', year, section,
+      type: 'year', year, section, grammarPoint: tag || null,
       ids: questions.map(q => q.id)
     }));
     window.location.href = `quiz.html?year=${year}&section=${section}`;
   }
 
   function startSectionRange(section) {
-    const questions = DataLoader.getYearQuestions(year)
-      .filter(q => q.section === section && q.status !== 'unverified');
-    if (questions.length === 0) { alert('该题型没有可练习的题目'); return; }
-    // 简单实现：让用户输入开始题和结束题
-    const from = prompt(`从第几题开始？（1 ~ ${questions.length}）`, '1');
+    const questions = getFilteredQuestions(section);
+    const sel = document.getElementById(`pointSel_${section}`);
+    const tag = sel ? sel.value : '';
+    if (questions.length === 0) { alert(tag ? '所选考点没有可练习的题目' : '该题型没有可练习的题目'); return; }
+    const rangeLabel = tag ? `「${tag}」相关的 1 ~ ${questions.length}` : `1 ~ ${questions.length}`;
+    const from = prompt(`从第几题开始？（${rangeLabel}）`, '1');
     if (from === null) return;
     const to = prompt(`到第几题结束？（${from} ~ ${questions.length}）`, questions.length);
     if (to === null) return;
@@ -363,7 +402,7 @@
     const picked = questions.filter(q => q.index >= fromN && q.index <= toN);
     Store.saveAttempt(picked.map(q => ({ id: q.id, userAnswer: null })));
     sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify({
-      type: 'year', year, section, from: fromN, to: toN,
+      type: 'year', year, section, from: fromN, to: toN, grammarPoint: tag || null,
       ids: picked.map(q => q.id)
     }));
     window.location.href = `quiz.html?year=${year}&section=${section}`;
