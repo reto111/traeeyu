@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIeyu · 编辑后台</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  :root {
+    --c-admin-bg: #f5f2ec;
+    --c-dirty: #e65100;
+  }
+  body { background: var(--c-admin-bg); }
+
+  .admin-topbar {
+    background: var(--c-surface);
+    border-bottom: 2px solid var(--c-accent);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .admin-topbar .topbar-inner {
+    max-width: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .admin-topbar .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .admin-topbar .brand small { color: var(--c-accent); font-weight: 400; margin-left: 4px; }
+
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .filter-bar label { font-size: 13px; color: var(--c-muted); }
+  .filter-bar select {
+    padding: 6px 10px; border: 1px solid var(--c-border); border-radius: 6px;
+    background: #fff; font-size: 13px; min-width: 120px;
+  }
+  .filter-bar select.multi { min-width: 160px; }
+
+  .admin-actions {
+    display: flex; gap: 8px; align-items: center;
+  }
+  .dirty-badge {
+    font-size: 12px; padding: 3px 10px; border-radius: 12px;
+    background: var(--c-warning-soft); color: var(--c-warning);
+  }
+
+  .admin-container {
+    max-width: 1400px; margin: 0 auto; padding: 20px;
+    display: grid; grid-template-columns: 320px 1fr; gap: 16px;
+  }
+  @media (max-width: 900px) {
+    .admin-container { grid-template-columns: 1fr; }
+  }
+
+  .list-panel {
+    background: var(--c-surface); border: 1px solid var(--c-border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    display: flex; flex-direction: column; max-height: calc(100vh - 120px);
+    overflow: hidden;
+  }
+  .list-panel .panel-head {
+    padding: 12px 16px; border-bottom: 1px solid var(--c-border);
+    font-size: 13px; color: var(--c-muted);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .list-scroll {
+    overflow-y: auto; flex: 1;
+  }
+  .list-item {
+    padding: 10px 16px; border-bottom: 1px solid #f0ebe1;
+    cursor: pointer; transition: background .12s;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .list-item:hover { background: #faf6f1; }
+  .list-item.active { background: var(--c-primary-soft); border-left: 3px solid var(--c-primary); padding-left: 13px; }
+  .list-item .li-id { font-family: "Consolas", monospace; font-size: 12px; color: var(--c-text); }
+  .list-item .li-section { font-size: 11px; color: var(--c-muted); }
+  .list-item .li-right { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .list-item .dirty-star { color: var(--c-dirty); font-size: 14px; }
+
+  .state-badge {
+    font-size: 10px; padding: 1px 6px; border-radius: 8px; font-weight: 500;
+  }
+  .state-badge.empty { background: #f5f5f5; color: #999; }
+  .state-badge.draft { background: var(--c-warning-soft); color: var(--c-warning); }
+  .state-badge.verified { background: var(--c-success-soft); color: var(--c-success); }
+
+  .editor-panel {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .editor-empty {
+    background: var(--c-surface); border: 1px solid var(--c-border);
+    border-radius: var(--radius); padding: 80px 40px; text-align: center;
+    color: var(--c-muted);
+  }
+
+  .card {
+    background: var(--c-surface); border: 1px solid var(--c-border);
+    border-radius: var(--radius); padding: 20px 24px; box-shadow: var(--shadow);
+  }
+  .card h3 {
+    font-size: 16px; padding-bottom: 10px; margin-bottom: 14px;
+    border-bottom: 2px solid var(--c-primary);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  /* 题目预览 */
+  .q-preview .q-meta {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+  }
+  .q-preview .qid {
+    font-family: "Consolas", monospace; font-size: 12px; color: var(--c-muted);
+    background: #f3efe9; padding: 2px 8px; border-radius: 4px;
+  }
+  .q-preview .q-stem {
+    font-family: "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6;
+    padding: 14px 18px; background: #fdfcf9; border-radius: 6px;
+    border-left: 4px solid var(--c-primary); margin-bottom: 14px;
+  }
+  .q-preview .q-option {
+    padding: 10px 14px; border: 1px solid var(--c-border); border-radius: 6px;
+    margin-bottom: 6px; display: flex; gap: 10px; align-items: flex-start;
+    font-family: "Segoe UI", sans-serif; font-size: 15px;
+  }
+  .q-preview .q-option .letter {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #f3efe9; color: var(--c-muted); font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 12px;
+  }
+  .q-preview .q-option.correct .letter { background: var(--c-success); color: #fff; }
+
+  /* 编辑表单 */
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block; font-size: 13px; font-weight: 600;
+    color: var(--c-text); margin-bottom: 6px;
+  }
+  .field label .hint { font-weight: 400; color: var(--c-muted); font-size: 12px; }
+  .field input[type=text], .field textarea, .field select {
+    width: 100%; padding: 10px 12px;
+    border: 1px solid var(--c-border); border-radius: 6px;
+    font-family: inherit; font-size: 14px;
+    background: #fff; transition: border-color .15s;
+  }
+  .field input[type=text]:focus, .field textarea:focus, .field select:focus {
+    outline: none; border-color: var(--c-primary);
+  }
+  .field textarea { resize: vertical; min-height: 80px; line-height: 1.6; }
+  .field textarea.lg { min-height: 140px; }
+  .field select { max-width: 200px; }
+
+  .distractor-list { display: flex; flex-direction: column; gap: 10px; }
+  .distractor-item {
+    border: 1px solid var(--c-border); border-radius: 6px; padding: 10px 14px;
+    background: #fdfcf9;
+  }
+  .distractor-item .di-header {
+    font-size: 12px; color: var(--c-muted); margin-bottom: 6px;
+    font-family: "Segoe UI", sans-serif;
+  }
+  .distractor-item textarea {
+    min-height: 50px; padding: 8px 10px; border: 1px solid var(--c-border);
+    border-radius: 4px; width: 100%; font-size: 13px; resize: vertical;
+  }
+
+  .tags-input {
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px;
+    border: 1px solid var(--c-border); border-radius: 6px; background: #fff;
+    min-height: 40px; align-items: center;
+  }
+  .tags-input .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; background: var(--c-primary-soft); color: var(--c-primary);
+    border-radius: 12px; font-size: 12px; font-weight: 500;
+  }
+  .tags-input .tag button {
+    background: none; border: none; color: var(--c-primary);
+    cursor: pointer; font-size: 14px; padding: 0; line-height: 1;
+  }
+  .tags-input input {
+    flex: 1; min-width: 80px; border: none; outline: none; font-size: 14px;
+    padding: 4px 0; background: transparent;
+  }
+
+  /* 按钮 */
+  .btn {
+    padding: 8px 18px; border-radius: 6px; border: 1px solid var(--c-border);
+    background: #fff; font-size: 13px; cursor: pointer; transition: all .12s;
+  }
+  .btn:hover { border-color: var(--c-primary); color: var(--c-primary); }
+  .btn.primary { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+  .btn.primary:hover { background: #245075; color: #fff; }
+  .btn.accent { background: var(--c-accent); border-color: var(--c-accent); color: #fff; }
+  .btn.accent:hover { background: #9e3229; color: #fff; }
+  .btn.success { background: var(--c-success); border-color: var(--c-success); color: #fff; }
+  .btn.success:hover { background: #256d28; color: #fff; }
+  .btn.sm { padding: 5px 12px; font-size: 12px; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .editor-actions {
+    display: flex; gap: 10px; flex-wrap: wrap; padding-top: 10px;
+    border-top: 1px solid var(--c-border); margin-top: 10px;
+  }
+
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background: var(--c-text); color: #fff; padding: 12px 24px;
+    border-radius: 6px; font-size: 14px; z-index: 9999;
+    animation: fadeInUp .2s ease, fadeOut .3s ease 2.2s forwards;
+  }
+  @keyframes fadeInUp { from { opacity: 0; transform: translate(-50%, 20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  @keyframes fadeOut { to { opacity: 0; } }
+
+  .crumb-link {
+    font-size: 12px; color: var(--c-muted);
+  }
+  .crumb-link a { color: var(--c-primary); }
+</style>
+</head>
+<body>
+
+<div class="admin-topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="logo" style="width:28px;height:28px;background:var(--c-accent);color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">A</div>
+      AIeyu <small>编辑后台</small>
+    </div>
+
+    <div class="filter-bar">
+      <label>年份</label>
+      <select id="fYear"><option value="">全部</option></select>
+      <label>题型</label>
+      <select id="fSection"><option value="">全部</option></select>
+      <label>解析状态</label>
+      <select id="fState">
+        <option value="">全部</option>
+        <option value="empty">无解析</option>
+        <option value="draft">草稿</option>
+        <option value="verified">已校核</option>
+      </select>
+    </div>
+
+    <div class="admin-actions">
+      <span class="dirty-badge" id="dirtyBadge" style="display:none">0 条未保存修改</span>
+      <button class="btn sm primary" onclick="exportBatch()">📦 批量导出修改</button>
+      <a class="crumb-link" href="index.html">← 返回首页</a>
+    </div>
+  </div>
+</div>
+
+<div class="admin-container">
+  <!-- 左：题目列表 -->
+  <div class="list-panel">
+    <div class="panel-head">
+      <span id="listCount">加载中…</span>
+    </div>
+    <div class="list-scroll" id="listScroll"></div>
+  </div>
+
+  <!-- 右：编辑面板 -->
+  <div class="editor-panel" id="editorPanel">
+    <div class="editor-empty">← 从左侧选择一道题开始编辑</div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+  const STORAGE_DRAFT_PREFIX = 'aieyu_admin_draft_';
+  const STORAGE_MODIFIED_SET = 'aieyu_admin_modified_ids';
+
+  let allQuestions = [];
+  let allAnalyses = {};
+  let currentQ = null;       // 当前选中的题目
+  let currentDraft = null;   // 当前题的编辑草稿
+  let modifiedIds = new Set(); // 已修改过的题目 id（持久化）
+
+  // ========== 初始化 ==========
+  async function init() {
+    await DataLoader.loadAll();
+
+    // 拉平所有年份的题目到一个数组
+    const years = DataLoader.getYears();
+    years.forEach(y => {
+      DataLoader.getYearQuestions(y).forEach(q => allQuestions.push(q));
+    });
+    // 遍历所有题目 id 构造解析索引（用公共 API getAnalysis，避免访问私有变量）
+    allAnalyses = {};
+    allQuestions.forEach(q => {
+      const a = DataLoader.getAnalysis(q.id);
+      if (a) allAnalyses[q.id] = a;
+    });
+
+    // 恢复 modifiedIds
+    try {
+      const saved = localStorage.getItem(STORAGE_MODIFIED_SET);
+      if (saved) modifiedIds = new Set(JSON.parse(saved));
+    } catch(e) {}
+
+    // 填充年份筛选
+    const fYear = document.getElementById('fYear');
+    years.forEach(y => {
+      const o = document.createElement('option');
+      o.value = y; o.textContent = y + ' 年';
+      fYear.appendChild(o);
+    });
+
+    // 填充题型筛选
+    const fSec = document.getElementById('fSection');
+    Object.entries(DataLoader.SECTION_LABELS).forEach(([k, v]) => {
+      const o = document.createElement('option');
+      o.value = k; o.textContent = v;
+      fSec.appendChild(o);
+    });
+
+    // 绑定筛选事件
+    document.getElementById('fYear').onchange = renderList;
+    document.getElementById('fSection').onchange = renderList;
+    document.getElementById('fState').onchange = renderList;
+
+    renderList();
+  }
+
+  // ========== 列表渲染 ==========
+  function getFilteredList() {
+    const y = document.getElementById('fYear').value;
+    const s = document.getElementById('fSection').value;
+    const st = document.getElementById('fState').value;
+
+    return allQuestions.filter(q => {
+      if (y && String(q.year) !== y) return false;
+      if (s && q.section !== s) return false;
+      if (st) {
+        const ana = DataLoader.getAnalysis(q.id);
+        const curDraft = getDraft(q.id);
+        const state = curDraft ? curDraft.state : (ana ? ana.state : 'empty');
+        if (st === 'empty' && state !== 'empty') return false;
+        if (st === 'draft' && state !== 'draft') return false;
+        if (st === 'verified' && state !== 'verified') return false;
+      }
+      return true;
+    }).sort((a, b) => {
+      if (a.year !== b.year) return b.year - a.year;
+      const secOrder = { grammar: 0, lexicon: 1, culture: 2, reading: 3 };
+      if (secOrder[a.section] !== secOrder[b.section]) return secOrder[a.section] - secOrder[b.section];
+      return a.index - b.index;
+    });
+  }
+
+  function renderList() {
+    const list = getFilteredList();
+    document.getElementById('listCount').textContent = `共 ${list.length} 题`;
+
+    const html = list.map(q => {
+      const ana = DataLoader.getAnalysis(q.id);
+      const curDraft = getDraft(q.id);
+      const state = curDraft ? curDraft.state : (ana ? ana.state : 'empty');
+      const sectionName = DataLoader.SECTION_LABELS[q.section] || q.section;
+      const dirty = modifiedIds.has(q.id);
+      const active = currentQ && currentQ.id === q.id;
+
+      return `
+        <div class="list-item ${active ? 'active' : ''}" onclick="selectQuestion('${q.id}')">
+          <div>
+            <div class="li-id">${q.id}</div>
+            <div class="li-section">${q.year} · ${sectionName} · #${q.index}</div>
+          </div>
+          <div class="li-right">
+            ${dirty ? '<span class="dirty-star" title="有未保存草稿">★</span>' : ''}
+            <span class="state-badge ${state}">${state === 'empty' ? '无' : state === 'draft' ? '草稿' : '已核'}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('listScroll').innerHTML = html;
+  }
+
+  // ========== 选题 + 编辑面板 ==========
+  function selectQuestion(qid) {
+    const q = DataLoader.getQuestionById(qid);
+    if (!q) return;
+    currentQ = q;
+    currentDraft = getDraft(qid) || buildDraftFromQuestion(q);
+    renderList(); // 高亮 active
+    renderEditor();
+  }
+
+  function buildDraftFromQuestion(q) {
+    const ana = DataLoader.getAnalysis(q.id);
+    if (ana) {
+      return JSON.parse(JSON.stringify(ana)); // 深拷贝
+    }
+    // 新建 empty 态
+    return {
+      questionId: q.id,
+      state: 'empty',
+      originalMeaning: '',
+      correctReason: '',
+      distractorReasons: [],
+      grammarPoints: [],
+      notes: ''
+    };
+  }
+
+  function getDraft(qid) {
+    try {
+      const raw = localStorage.getItem(STORAGE_DRAFT_PREFIX + qid);
+      return raw ? JSON.parse(raw) : null;
+    } catch(e) { return null; }
+  }
+
+  function saveDraft(qid, draft) {
+    try {
+      localStorage.setItem(STORAGE_DRAFT_PREFIX + qid, JSON.stringify(draft));
+      if (!modifiedIds.has(qid)) {
+        modifiedIds.add(qid);
+        localStorage.setItem(STORAGE_MODIFIED_SET, JSON.stringify([...modifiedIds]));
+      }
+      updateDirtyBadge();
+    } catch(e) {
+      alert('本地保存失败：' + e.message);
+    }
+  }
+
+  function discardDraft(qid) {
+    try {
+      localStorage.removeItem(STORAGE_DRAFT_PREFIX + qid);
+      modifiedIds.delete(qid);
+      localStorage.setItem(STORAGE_MODIFIED_SET, JSON.stringify([...modifiedIds]));
+      updateDirtyBadge();
+    } catch(e) {}
+  }
+
+  function updateDirtyBadge() {
+    const el = document.getElementById('dirtyBadge');
+    const n = modifiedIds.size;
+    if (n > 0) {
+      el.style.display = '';
+      el.textContent = `${n} 条未保存修改`;
+    } else {
+      el.style.display = 'none';
+    }
+  }
+
+  // ========== 编辑面板渲染 ==========
+  function renderEditor() {
+    const panel = document.getElementById('editorPanel');
+    if (!currentQ) {
+      panel.innerHTML = `<div class="editor-empty">← 从左侧选择一道题开始编辑</div>`;
+      return;
+    }
+
+    const q = currentQ;
+    const d = currentDraft;
+    const options = q.options || [];
+    const correctIdx = q.answer; // 1-4
+
+    // 构造干扰项 map：optionIndex(1-4) → reason
+    const distractorMap = {};
+    (d.distractorReasons || []).forEach(dr => {
+      distractorMap[dr.optionIndex] = dr.reason;
+    });
+
+    // 选项预览
+    const letters = ['', 'А', 'Б', 'В', 'Г'];
+    const qOptionsHTML = options.map((opt, i) => {
+      const idx = i + 1;
+      const isCorrect = idx === correctIdx;
+      return `
+        <div class="q-option ${isCorrect ? 'correct' : ''}">
+          <div class="letter">${letters[idx]}</div>
+          <div class="opt-text" style="font-family:'Segoe UI',sans-serif">${escapeHtml(opt.replace(/^[АБВГаивг]\.\s*/, ''))}</div>
+          ${isCorrect ? '<span style="color:var(--c-success);font-size:12px;">✓ 正确答案</span>' : ''}
+        </div>
+      `;
+    }).join('');
+
+    // 干扰项编辑区
+    const distHTML = [1, 2, 3, 4].map(idx => {
+      const letter = letters[idx];
+      if (idx === correctIdx) return ''; // 正确答案不做干扰项解释
+      const text = (options[idx - 1] || '').replace(/^[АБВГаивг]\.\s*/, '');
+      return `
+        <div class="distractor-item">
+          <div class="di-header">干扰项 ${letter}：${escapeHtml(text)}</div>
+          <textarea placeholder="为什么不选这个？" id="di_${idx}" oninput="onDraftChange()">${escapeHtml(distractorMap[idx] || '')}</textarea>
+        </div>
+      `;
+    }).join('');
+
+    // 考点标签
+    const tagsHTML = (d.grammarPoints || []).map(t => `
+      <span class="tag">${escapeHtml(t)}<button type="button" onclick="removeTag('${escapeHtml(t)}')">×</button></span>
+    `).join('');
+
+    panel.innerHTML = `
+      <!-- 题目预览 -->
+      <div class="card q-preview">
+        <h3>📋 题目预览</h3>
+        <div class="q-meta">
+          <span class="qid">${q.id}</span>
+          <span style="font-size:12px;color:var(--c-muted)">${q.year} 年 · ${DataLoader.SECTION_LABELS[q.section]} · 题号 #${q.index}</span>
+          <span class="state-badge ${d.state}">${d.state === 'empty' ? '无解析' : d.state === 'draft' ? '草稿' : '已校核'}</span>
+          ${modifiedIds.has(q.id) ? '<span class="dirty-star" style="color:var(--c-dirty);font-size:14px;">★ 有草稿</span>' : ''}
+        </div>
+        <div class="q-stem" style="font-family:'Segoe UI',sans-serif">${escapeHtml(q.stem)}</div>
+        ${qOptionsHTML}
+      </div>
+
+      <!-- 解析编辑 -->
+      <div class="card">
+        <h3>✏️ 编辑解析</h3>
+
+        <div class="field">
+          <label>解析状态</label>
+          <select id="f_state" onchange="onDraftChange()">
+            <option value="empty" ${d.state === 'empty' ? 'selected' : ''}>无解析</option>
+            <option value="draft" ${d.state === 'draft' ? 'selected' : ''}>草稿（模型生成，未校核）</option>
+            <option value="verified" ${d.state === 'verified' ? 'selected' : ''}>已校核（人工确认）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>原句翻译 <span class="hint">（题干中文直译）</span></label>
+          <textarea id="f_trans" class="lg" oninput="onDraftChange()">${escapeHtml(d.originalMeaning || '')}</textarea>
+        </div>
+
+        <div class="field">
+          <label>正确选项 · 为什么对 <span class="hint">（语法规则/固定搭配/语义匹配依据）</span></label>
+          <textarea id="f_correct" class="lg" oninput="onDraftChange()">${escapeHtml(d.correctReason || '')}</textarea>
+        </div>
+
+        <div class="field">
+          <label>干扰项 · 为什么错 <span class="hint">（每个干扰项单独解释；正确答案项已排除）</span></label>
+          <div class="distractor-list">${distHTML}</div>
+        </div>
+
+        <div class="field">
+          <label>考点标签 <span class="hint">（回车添加，点 × 删除）</span></label>
+          <div class="tags-input">
+            ${tagsHTML}
+            <input type="text" id="f_tags_input" placeholder="输入考点后回车"
+                   onkeydown="if(event.key==='Enter'){event.preventDefault();addTag();}">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>备注 <span class="hint">（校核记录、来源说明等）</span></label>
+          <textarea id="f_notes" oninput="onDraftChange()">${escapeHtml(d.notes || '')}</textarea>
+        </div>
+
+        <div class="editor-actions">
+          <button class="btn" onclick="saveCurrentDraft()">💾 保存到本地草稿</button>
+          <button class="btn success" onclick="exportCurrent()">📥 导出本道 JSON</button>
+          <button class="btn accent" onclick="discardCurrent()">🗑️ 丢弃草稿</button>
+          <span style="flex:1"></span>
+          <button class="btn" onclick="prevQuestion()" ${!canGoPrev() ? 'disabled' : ''}>← 上一题</button>
+          <button class="btn" onclick="nextQuestion()" ${!canGoNext() ? 'disabled' : ''}>下一题 →</button>
+        </div>
+      </div>
+    `;
+
+    // 把 HTML 元素的值同步回 currentDraft
+    syncDraftFromDOM();
+  }
+
+  // ========== 草稿同步 ==========
+  function syncDraftFromDOM() {
+    if (!currentDraft) return;
+    const elState = document.getElementById('f_state');
+    const elTrans = document.getElementById('f_trans');
+    const elCorrect = document.getElementById('f_correct');
+    const elNotes = document.getElementById('f_notes');
+    if (elState) currentDraft.state = elState.value;
+    if (elTrans) currentDraft.originalMeaning = elTrans.value;
+    if (elCorrect) currentDraft.correctReason = elCorrect.value;
+    if (elNotes) currentDraft.notes = elNotes.value;
+
+    // 干扰项
+    const distractors = [];
+    [1, 2, 3, 4].forEach(idx => {
+      const tid = document.getElementById('di_' + idx);
+      if (tid) {
+        distractors.push({ optionIndex: idx, reason: tid.value });
+      }
+    });
+    currentDraft.distractorReasons = distractors;
+  }
+
+  function onDraftChange() {
+    syncDraftFromDOM();
+    // 实时保存（防抖 300ms）
+    clearTimeout(window._saveTimer);
+    window._saveTimer = setTimeout(() => {
+      saveDraft(currentQ.id, currentDraft);
+      showToast('已自动保存本地草稿');
+      renderList(); // 更新 dirty 星标
+    }, 300);
+  }
+
+  function saveCurrentDraft() {
+    syncDraftFromDOM();
+    saveDraft(currentQ.id, currentDraft);
+    showToast('草稿已保存 ✓');
+    renderList();
+  }
+
+  function discardCurrent() {
+    if (!confirm('确定丢弃本题的所有未保存修改？此操作不可恢复。')) return;
+    discardDraft(currentQ.id);
+    currentDraft = buildDraftFromQuestion(currentQ);
+    showToast('已丢弃草稿');
+    renderList();
+    renderEditor();
+  }
+
+  // ========== 标签管理 ==========
+  function addTag() {
+    const input = document.getElementById('f_tags_input');
+    if (!input) return;
+    const v = input.value.trim();
+    if (!v) return;
+    if (!currentDraft.grammarPoints) currentDraft.grammarPoints = [];
+    if (!currentDraft.grammarPoints.includes(v)) {
+      currentDraft.grammarPoints.push(v);
+    }
+    input.value = '';
+    // 立即保存并重渲染编辑器（重渲染会丢焦点，但用户刚回车完）
+    saveDraft(currentQ.id, currentDraft);
+    showToast('标签已添加');
+    renderEditor();
+  }
+
+  function removeTag(tag) {
+    if (!currentDraft.grammarPoints) return;
+    currentDraft.grammarPoints = currentDraft.grammarPoints.filter(t => t !== tag);
+    saveDraft(currentQ.id, currentDraft);
+    renderEditor();
+  }
+
+  // ========== 导出 ==========
+  function exportCurrent() {
+    syncDraftFromDOM();
+    // 空状态的解析文件通常不存在，导出时补默认值
+    const ana = currentDraft;
+    if (!ana.originalMeaning) ana.originalMeaning = '';
+    if (!ana.correctReason) ana.correctReason = '';
+    if (!ana.distractorReasons) ana.distractorReasons = [];
+    if (!ana.grammarPoints) ana.grammarPoints = [];
+    if (!ana.notes) ana.notes = '';
+
+    const json = JSON.stringify(ana, null, 4);
+    downloadBlob(`${ana.questionId}.json`, 'application/json', json);
+    showToast('已下载 ' + ana.questionId + '.json');
+  }
+
+  function exportBatch() {
+    syncDraftFromDOM(); // 保存当前题
+    // 收集所有已修改题
+    const modified = [];
+    modifiedIds.forEach(qid => {
+      const q = DataLoader.getQuestionById(qid);
+      if (!q) return;
+      const draft = getDraft(qid);
+      if (!draft) return;
+      modified.push({ id: qid, data: draft });
+    });
+
+    if (modified.length === 0) {
+      alert('当前没有未保存的修改，请先编辑一些题目。');
+      return;
+    }
+
+    if (!confirm(`将批量导出 ${modified.length} 条修改过的解析。\n\n导出后请手动替换 /data/analyses/ 目录下的对应 JSON 文件。\n\n是否继续？`)) return;
+
+    // 方案：导出一个 JSON 文件，里面是 { id: {解析数据}, ... }
+    const bundle = {};
+    modified.forEach(m => { bundle[m.id] = m.data; });
+    const json = JSON.stringify(bundle, null, 4);
+    const ts = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+    downloadBlob(`analyses-batch-${ts}.json`, 'application/json', json);
+    showToast(`已批量导出 ${modified.length} 条`);
+  }
+
+  // ========== 导航 ==========
+  function canGoPrev() {
+    const list = getFilteredList();
+    if (!currentQ || list.length === 0) return false;
+    const idx = list.findIndex(q => q.id === currentQ.id);
+    return idx > 0;
+  }
+  function canGoNext() {
+    const list = getFilteredList();
+    if (!currentQ || list.length === 0) return false;
+    const idx = list.findIndex(q => q.id === currentQ.id);
+    return idx >= 0 && idx < list.length - 1;
+  }
+  function prevQuestion() {
+    const list = getFilteredList();
+    const idx = list.findIndex(q => q.id === currentQ.id);
+    if (idx > 0) selectQuestion(list[idx - 1].id);
+  }
+  function nextQuestion() {
+    const list = getFilteredList();
+    const idx = list.findIndex(q => q.id === currentQ.id);
+    if (idx >= 0 && idx < list.length - 1) selectQuestion(list[idx + 1].id);
+  }
+
+  // ========== 工具 ==========
+  function escapeHtml(s) {
+    if (!s) return '';
+    return String(s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[c]));
+  }
+
+  function downloadBlob(filename, mime, content) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function showToast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast'; t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2600);
+  }
+
+  // ========== 启动 ==========
+  init();
+</script>
+</body>
+</html>
