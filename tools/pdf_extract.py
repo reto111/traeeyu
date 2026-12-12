@@ -14,11 +14,24 @@ PDF → OCR → 题目结构化 Pipeline
 import sys, os, re, json, argparse
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).parent / '_deps'))
+try:
+    import pymupdf
+    _HAS_PYMUPDF = True
+except ImportError:
+    _HAS_PYMUPDF = False
 
-import pymupdf
-from rapidocr_onnxruntime import RapidOCR
-import numpy as np
+try:
+    from pypdf import PdfReader
+    _HAS_PYPDF = True
+except ImportError:
+    _HAS_PYPDF = False
+
+try:
+    from rapidocr_onnxruntime import RapidOCR
+    import numpy as np
+    _HAS_RAPIDOCR = True
+except ImportError:
+    _HAS_RAPIDOCR = False
 
 
 class PDFQuestionExtractor:
@@ -254,22 +267,284 @@ class PDFQuestionExtractor:
         return diffs
 
 
+class PDFAnswerExtractor:
+    """答案页解析 —— 优先用 pypdf 直接读文本层，fallback 到 OCR"""
+
+    ABCD_TO_NUM = {'A': 1, 'B': 2, 'C': 3, 'D': 4,
+                   'А': 1, 'Б': 2, 'В': 3, 'Г': 4,
+                   'a': 1, 'b': 2, 'c': 3, 'd': 4}
+
+    def __init__(self):
+        if not _HAS_PYPDF and not _HAS_PYMUPDF:
+            print('[警告] pypdf / pymupdf 都没有，答案页解析将不可用')
+
+    def extract_text(self, pdf_path, pages=None):
+        """提取 PDF 文本。pages=None 时扫描全部页。"""
+        if _HAS_PYPDF:
+            reader = PdfReader(pdf_path)
+            total = len(reader.pages)
+            if pages is None:
+                page_indices = range(total)
+            else:
+                page_indices = [p - 1 for p in self._parse_page_range(pages)]
+            chunks = []
+            for i in page_indices:
+                if 0 <= i < total:
+                    t = reader.pages[i].extract_text() or ''
+                    if t.strip():
+                        chunks.append(t.strip())
+            return '\n'.join(chunks)
+        elif _HAS_PYMUPDF:
+            doc = pymupdf.open(pdf_path)
+            total = len(doc)
+            if pages is None:
+                page_indices = range(total)
+            else:
+                page_indices = [p - 1 for p in self._parse_page_range(pages)]
+            chunks = []
+            for i in page_indices:
+                if 0 <= i < total:
+                    t = doc[i].get_text() or ''
+                    if t.strip():
+                        chunks.append(t.strip())
+            doc.close()
+            return '\n'.join(chunks)
+        else:
+            raise RuntimeError('没有可用的 PDF 文本提取库（请安装 pypdf 或 pymupdf）')
+
+    def extract_answers_by_ocr(self, pdf_path, pages, ocr_lang='ru'):
+        """OCR fallback（扫描版 PDF 答案页）——复用 PDFQuestionExtractor 的 OCR + y 聚类"""
+        if not _HAS_PYMUPDF or not _HAS_RAPIDOCR:
+            raise RuntimeError('OCR 模式需要 pymupdf + rapidocr_onnxruntime')
+        ocr = PDFQuestionExtractor(ocr_lang=ocr_lang)
+        lines = ocr.ocr_pages(pdf_path, self._parse_page_range(pages))
+        paragraphs = ocr.group_paragraphs(lines)
+        text = '\n'.join(p['text'] for p in paragraphs)
+        return text
+
+    def _parse_page_range(self, spec):
+        pages = []
+        for part in spec.split(','):
+            if '-' in part:
+                a, b = part.split('-')
+                pages.extend(range(int(a), int(b) + 1))
+            else:
+                pages.append(int(part))
+        return sorted(set(pages))
+
+    def parse_answers_from_text(self, text):
+        """从文本里解析答案，返回 {index: 1-4} dict"""
+        if not text or not text.strip():
+            return {}
+
+        lines = text.split('\n')
+        # 规整化：去掉前后空格、合并多余空白
+        cleaned = []
+        for raw in lines:
+            s = raw.strip()
+            if not s:
+                continue
+            # 跳过明显不是答案的行（太短或含非答案字符）
+            cleaned.append(s)
+
+        qnum_re = re.compile(r'^(\d{1,2}\s+\d{1,2}(\s+\d{1,2})*)$')
+        ans_re = re.compile(r'^([A-DА-Гa-dа-г]\s+[A-DА-Гa-dа-г](\s+[A-DА-Гa-dа-г])*)$')
+
+        answers = {}
+        i = 0
+        while i < len(cleaned) - 1:
+            cur = cleaned[i]
+            nxt = cleaned[i + 1]
+
+            is_qnum = bool(qnum_re.match(cur))
+            is_ans = bool(ans_re.match(nxt))
+
+            if is_qnum and is_ans:
+                nums = cur.split()
+                letters = nxt.split()
+                # 数量必须匹配
+                if len(nums) == len(letters):
+                    for num, let in zip(nums, letters):
+                        try:
+                            idx = int(num)
+                        except ValueError:
+                            i += 1
+                            continue
+                        val = self.ABCD_TO_NUM.get(let.upper())
+                        if val is not None:
+                            answers[idx] = val
+                    i += 2
+                    continue
+            i += 1
+
+        return answers
+
+    def extract_and_parse(self, pdf_path, year, out_dir='_ocr_out', pages=None, use_ocr=False):
+        """完整流程：提取文本 → 解析答案 → 写 JSON → 预览"""
+        out_path = Path(out_dir)
+        out_path.mkdir(exist_ok=True)
+
+        print(f"[1/3] 提取文本 from {pdf_path}" + (f" 页 {pages}" if pages else " (自动全页扫描)"))
+        if use_ocr:
+            if pages is None:
+                raise ValueError("OCR 模式必须指定 --answer-pages")
+            text = self.extract_answers_by_ocr(pdf_path, pages)
+        else:
+            text = self.extract_text(pdf_path, pages)
+        print(f"  文本长度: {len(text)} 字符")
+
+        print(f"[2/3] 解析答案 ...")
+        answers = self.parse_answers_from_text(text)
+        print(f"  识别到 {len(answers)} 个答案（题号 {min(answers.keys()) if answers else '?'} ~ {max(answers.keys()) if answers else '?'}）")
+
+        print(f"[3/3] 写输出 ...")
+        json_file = out_path / f"{year}_answers_parsed.json"
+        raw_file = out_path / f"{year}_answers_raw.txt"
+        raw_file.write_text(text, encoding='utf-8')
+        with open(json_file, 'w', encoding='utf-8') as f:
+            json.dump({str(k): v for k, v in sorted(answers.items())},
+                      f, ensure_ascii=False, indent=2)
+
+        print(f"  ✅ {raw_file}")
+        print(f"  ✅ {json_file}")
+
+        if answers:
+            print(f"\n=== 预览（前 15 个）===")
+            for idx in sorted(answers.keys())[:15]:
+                letter = {1: 'А', 2: 'Б', 3: 'В', 4: 'Г'}[answers[idx]]
+                print(f"  Q{idx:>2}: {answers[idx]} ({letter})")
+
+        return answers
+
+    def compare_with_json(self, answers, json_path):
+        """对比答案和已有 questions JSON"""
+        with open(json_path, 'r', encoding='utf-8-sig') as f:
+            data = json.load(f)
+        questions = data.get('questions', data) if isinstance(data, dict) else data
+        mismatches = []
+        matched = 0
+        missing = []
+
+        for q in questions:
+            idx = q.get('index')
+            if idx is None:
+                continue
+            expected = q.get('answer')
+            if idx in answers:
+                if expected == answers[idx]:
+                    matched += 1
+                else:
+                    mismatches.append({'index': idx, 'json': expected, 'ocr': answers[idx],
+                                       'qid': q.get('id', '?')})
+            else:
+                missing.append(idx)
+
+        print(f"\n=== 答案对比 ===")
+        print(f"JSON 里有答案: {len(questions)} 题")
+        print(f"OCR 识别: {len(answers)} 个答案")
+        print(f"匹配: {matched} / 差异: {len(mismatches)} / 缺失: {len(missing)}")
+
+        if mismatches:
+            print(f"\n差异题 ({len(mismatches)}):")
+            for m in mismatches[:20]:
+                print(f"  Q{m['index']} ({m['qid']}): JSON={m['json']}  vs  OCR={m['ocr']}")
+
+        if missing:
+            print(f"\nJSON 有但 OCR 没识别 ({len(missing)}): {missing[:10]}")
+
+        return mismatches
+
+    def apply_to_json(self, answers, json_path, dry_run=True):
+        """把解析到的答案写回 questions JSON"""
+        with open(json_path, 'r', encoding='utf-8-sig') as f:
+            data = json.load(f)
+
+        questions = data['questions'] if isinstance(data, dict) and 'questions' in data else data
+        applied = 0
+        skipped = 0
+        conflicts = []
+
+        for q in questions:
+            idx = q.get('index')
+            if idx is None or idx not in answers:
+                continue
+            old = q.get('answer')
+            new = answers[idx]
+            if old != new:
+                if dry_run:
+                    conflicts.append({'id': q.get('id', '?'), 'index': idx,
+                                      'old': old, 'new': new})
+                else:
+                    q['answer'] = new
+                    applied += 1
+            else:
+                skipped += 1
+
+        if dry_run:
+            print(f"\n=== DRY-RUN: 将修改 {len(conflicts)} / 跳过 {skipped} ===")
+            for c in conflicts[:30]:
+                print(f"  {c['id']}: {c['old']} → {c['new']}")
+            if len(conflicts) > 30:
+                print(f"  ... 还有 {len(conflicts) - 30} 条")
+            print(f"\n加 --apply 执行实际写入")
+        else:
+            with open(json_path, 'w', encoding='utf-8') as f:
+                json.dump(data, f, ensure_ascii=False, indent=2)
+            print(f"\n✅ 已更新 {json_path}: 修改 {applied} / 跳过 {skipped}")
+
+        return applied if not dry_run else len(conflicts)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--pdf', required=True)
-    ap.add_argument('--pages', required=True, help="'8-14' or '8,10,12'")
-    ap.add_argument('--section', required=True, help='grammar|lexicon|culture|reading')
+    ap.add_argument('--pdf', help='题目 PDF 路径')
+    ap.add_argument('--pages', help='题目页范围（如 "8-14"）')
+    ap.add_argument('--section', help='grammar|lexicon|culture|reading')
     ap.add_argument('--year', type=int, required=True)
     ap.add_argument('--compare', help='对比已有 JSON 路径')
     ap.add_argument('--lang', default='ru')
+
+    # === 答案模式 ===
+    ap.add_argument('--answers', action='store_true',
+                    help='答案页模式：提取 PDF 中的答案列表')
+    ap.add_argument('--answer-pages', help='答案页页码范围（如 "13" 或 "12-13"）；不指定则全页扫描')
+    ap.add_argument('--ocr', action='store_true',
+                    help='答案页用 OCR（适用于扫描版 PDF）；默认用 pypdf 直接读文本')
+    ap.add_argument('--apply', help='把答案写回指定 JSON（如 data/questions/2017.json）；不加 --dry-run 才真写')
+    ap.add_argument('--dry-run', action='store_true', default=True,
+                    help='--apply 时先 dry-run（默认）；加 --no-dry-run 执行实际写入')
+    ap.add_argument('--no-dry-run', dest='dry_run', action='store_false',
+                    help='关闭 dry-run，--apply 直接写入')
+
     args = ap.parse_args()
 
-    ex = PDFQuestionExtractor(ocr_lang=args.lang)
-    qs = ex.extract_and_parse(args.pdf, args.pages, args.year, args.section)
-
-    if args.compare:
-        ex._sec = args.section
-        ex.compare_with_existing(qs, args.compare)
+    if args.answers:
+        if not args.pdf:
+            print("❌ 答案模式需要 --pdf 指定 PDF 路径")
+            sys.exit(1)
+        ex = PDFAnswerExtractor()
+        answers = ex.extract_and_parse(
+            args.pdf, args.year,
+            pages=args.answer_pages,
+            use_ocr=args.ocr
+        )
+        if args.compare:
+            ex.compare_with_json(answers, args.compare)
+        if args.apply:
+            ex.apply_to_json(answers, args.apply, dry_run=args.dry_run)
+    else:
+        if not args.pdf or not args.pages or not args.section:
+            print("❌ 题目模式需要 --pdf + --pages + --section")
+            sys.exit(1)
+        if not _HAS_PYMUPDF or not _HAS_RAPIDOCR:
+            print("❌ 题目模式需要 pymupdf + rapidocr_onnxruntime（当前未安装）")
+            print("   可用 pip install pymupdf rapidocr-onnxruntime 安装")
+            sys.exit(1)
+        ex = PDFQuestionExtractor(ocr_lang=args.lang)
+        qs = ex.extract_and_parse(args.pdf, args.pages, args.year, args.section)
+        if args.compare:
+            ex._sec = args.section
+            ex.compare_with_existing(qs, args.compare)
 
 
 if __name__ == '__main__':
