@@ -85,6 +85,16 @@
   .list-item .li-section { font-size: 11px; color: var(--c-muted); }
   .list-item .li-right { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
   .list-item .dirty-star { color: var(--c-dirty); font-size: 14px; }
+  .list-item input[type=checkbox] { margin-right: 8px; cursor: pointer; width: 15px; height: 15px; flex-shrink: 0; }
+
+  .batch-bar {
+    padding: 10px 16px; border-top: 1px solid #f0ebe1;
+    background: #faf6f1; display: none; flex-wrap: wrap;
+    gap: 8px; align-items: center; font-size: 13px;
+  }
+  .batch-bar.show { display: flex; }
+  .batch-bar .batch-info { color: var(--c-muted); font-size: 12px; }
+  .batch-bar .btn { padding: 5px 12px; font-size: 12px; }
 
   .state-badge {
     font-size: 10px; padding: 1px 6px; border-radius: 8px; font-weight: 500;
@@ -261,9 +271,19 @@
   <!-- 左：题目列表 -->
   <div class="list-panel">
     <div class="panel-head">
-      <span id="listCount">加载中…</span>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;margin:0">
+        <input type="checkbox" id="selAll" onchange="toggleSelectAll(this.checked)" style="width:15px;height:15px;cursor:pointer">
+        <span id="listCount">加载中…</span>
+      </label>
     </div>
     <div class="list-scroll" id="listScroll"></div>
+    <div class="batch-bar" id="batchBar">
+      <span class="batch-info" id="batchInfo">已选 0 题</span>
+      <button class="btn sm success" onclick="doBatchSetState('verified')">✓ 全部标为已校核</button>
+      <button class="btn sm" onclick="doBatchSetState('draft')">✎ 全部标为草稿</button>
+      <button class="btn sm accent" onclick="doBatchDiscard()">🗑️ 丢弃选中草稿</button>
+      <button class="btn sm" onclick="clearSelection()">清除选择</button>
+    </div>
   </div>
 
   <!-- 右：编辑面板 -->
@@ -282,6 +302,7 @@
   let currentQ = null;       // 当前选中的题目
   let currentDraft = null;   // 当前题的编辑草稿
   let modifiedIds = new Set(); // 已修改过的题目 id（持久化）
+  let selectedIds = new Set(); // 当前批量选中的题目 id（仅内存）
 
   // ========== 初始化 ==========
   async function init() {
@@ -369,6 +390,7 @@
 
       return `
         <div class="list-item ${active ? 'active' : ''}" onclick="selectQuestion('${q.id}')">
+          <input type="checkbox" data-qid="${q.id}" onchange="onToggleOne(this.checked)" onclick="event.stopPropagation()">
           <div>
             <div class="li-id">${q.id}</div>
             <div class="li-section">${q.year} · ${sectionName} · #${q.index}</div>
@@ -382,6 +404,106 @@
     }).join('');
 
     document.getElementById('listScroll').innerHTML = html;
+
+    // 清除不在当前筛选中的选中项，然后恢复可见项的勾选状态
+    const filteredIds = new Set(list.map(q => q.id));
+    selectedIds = new Set([...selectedIds].filter(id => filteredIds.has(id)));
+    const cbs = document.querySelectorAll('#listScroll input[type=checkbox][data-qid]');
+    cbs.forEach(cb => {
+      if (selectedIds.has(cb.dataset.qid)) cb.checked = true;
+    });
+    // 全选状态
+    const selAll = document.getElementById('selAll');
+    selAll.checked = selectedIds.size > 0 && selectedIds.size === list.length;
+    updateBatchBar();
+  }
+
+  // ========== 批量选择 & 操作 ==========
+  function toggleSelectAll(checked) {
+    const list = getFilteredList();
+    if (checked) {
+      list.forEach(q => selectedIds.add(q.id));
+    } else {
+      list.forEach(q => selectedIds.delete(q.id));
+    }
+    // 重新渲染可见项的 checkbox
+    const cbs = document.querySelectorAll('#listScroll input[type=checkbox][data-qid]');
+    cbs.forEach(cb => cb.checked = checked);
+    updateBatchBar();
+  }
+
+  function onToggleOne(checked) {
+    const cbs = document.querySelectorAll('#listScroll input[type=checkbox][data-qid]');
+    selectedIds.clear();
+    cbs.forEach(cb => {
+      if (cb.checked) selectedIds.add(cb.dataset.qid);
+    });
+    const selAll = document.getElementById('selAll');
+    const list = getFilteredList();
+    selAll.checked = selectedIds.size > 0 && selectedIds.size === list.length;
+    updateBatchBar();
+  }
+
+  function updateBatchBar() {
+    const bar = document.getElementById('batchBar');
+    const info = document.getElementById('batchInfo');
+    const n = selectedIds.size;
+    if (n > 0) {
+      bar.classList.add('show');
+      info.textContent = `已选 ${n} 题`;
+    } else {
+      bar.classList.remove('show');
+    }
+  }
+
+  function clearSelection() {
+    selectedIds.clear();
+    const cbs = document.querySelectorAll('#listScroll input[type=checkbox][data-qid]');
+    cbs.forEach(cb => cb.checked = false);
+    document.getElementById('selAll').checked = false;
+    updateBatchBar();
+  }
+
+  function doBatchSetState(targetState) {
+    const ids = [...selectedIds];
+    if (ids.length === 0) return;
+    const stateName = { verified: '已校核', draft: '草稿' }[targetState];
+    if (!confirm(`确定将选中的 ${ids.length} 题全部标为「${stateName}」？\n\n修改会保存到本地草稿，最后需要批量导出替换文件。`)) return;
+
+    let touched = 0;
+    ids.forEach(qid => {
+      const q = DataLoader.getQuestionById(qid);
+      if (!q) return;
+      let draft = getDraft(qid);
+      if (!draft) draft = buildDraftFromQuestion(q);
+      draft.state = targetState;
+      saveDraft(qid, draft);
+      touched++;
+
+      // 如果当前选中的题恰好是正在编辑的，同步 currentDraft
+      if (currentQ && currentQ.id === qid) currentDraft = draft;
+    });
+
+    showToast(`已标记 ${touched} 题为「${stateName}」`);
+    renderList();
+    if (currentQ && ids.includes(currentQ.id)) renderEditor();
+  }
+
+  function doBatchDiscard() {
+    const ids = [...selectedIds];
+    if (ids.length === 0) return;
+    if (!confirm(`确定丢弃选中的 ${ids.length} 题的所有本地草稿？\n\n原始 JSON 文件不受影响，但未导出的本地编辑将全部丢失。`)) return;
+
+    ids.forEach(qid => {
+      discardDraft(qid);
+    });
+    showToast(`已丢弃 ${ids.length} 题的草稿`);
+    clearSelection();
+    renderList();
+    if (currentQ && ids.includes(currentQ.id)) {
+      currentDraft = buildDraftFromQuestion(currentQ);
+      renderEditor();
+    }
   }
 
   // ========== 选题 + 编辑面板 ==========
