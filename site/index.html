@@ -17,6 +17,42 @@
   .hero p { color: var(--c-muted); margin-bottom: 18px; }
   .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
+  /* 统计卡片 */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--c-surface);
+    border: 1px solid var(--c-border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .stat-card .num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--c-primary);
+    line-height: 1.1;
+  }
+  .stat-card .label {
+    font-size: 12px;
+    color: var(--c-muted);
+    margin-top: 4px;
+  }
+  .stat-card .sub {
+    font-size: 11px;
+    color: var(--c-muted);
+    margin-top: 2px;
+  }
+  .stat-card.accent {
+    background: linear-gradient(135deg, var(--c-primary-soft) 0%, #fff 100%);
+    border-color: var(--c-primary);
+  }
+  .stat-card.accent .num { color: var(--c-accent); }
+
   .year-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -117,6 +153,9 @@
     </div>
   </div>
 
+  <!-- 题库统计 -->
+  <div class="stats-row" id="statsRow"></div>
+
   <!-- 随机组卷 -->
   <div class="random-panel" id="random">
     <h2>🎲 随机组卷测试</h2>
@@ -181,6 +220,7 @@
 
   async function init() {
     await DataLoader.loadAll();
+    renderStats();
     renderYearGrid();
     renderYearChecks();
     renderGrammarPointSelect();
@@ -272,6 +312,44 @@
     Store.clearProgress();
     Store.clearAttempt();
     document.getElementById('resumeContainer').innerHTML = '';
+  }
+
+  function renderStats() {
+    const years = DataLoader.getYears();
+    const allQs = [];
+    years.forEach(y => DataLoader.getYearQuestions(y).forEach(q => allQs.push(q)));
+    const totalQ = allQs.length;
+
+    // section 数量
+    const sectionTotals = {};
+    allQs.forEach(q => { sectionTotals[q.section] = (sectionTotals[q.section] || 0) + 1; });
+
+    // 解析状态
+    let verified = 0, draft = 0, empty = 0;
+    allQs.forEach(q => {
+      const a = DataLoader.getAnalysis(q.id);
+      if (!a || !a.state || a.state === 'empty') empty++;
+      else if (a.state === 'verified') verified++;
+      else if (a.state === 'draft') draft++;
+    });
+    const coverage = totalQ > 0 ? Math.round((verified + draft) / totalQ * 100) : 0;
+
+    const cards = [
+      { num: totalQ, label: '总题数', sub: `${years.length} 年真题`, accent: true },
+      { num: sectionTotals.grammar || 0, label: '语法', sub: '16-35' },
+      { num: sectionTotals.lexicon || 0, label: '词汇', sub: '36-55' },
+      { num: sectionTotals.culture || 0, label: '国情', sub: '56-60' },
+      { num: sectionTotals.reading || 0, label: '阅读', sub: '71-90' },
+      { num: `${coverage}%`, label: '解析覆盖率', sub: `已核 ${verified} / 草稿 ${draft} / 无 ${empty}` },
+    ];
+
+    document.getElementById('statsRow').innerHTML = cards.map(c => `
+      <div class="stat-card ${c.accent ? 'accent' : ''}">
+        <div class="num">${c.num}</div>
+        <div class="label">${c.label}</div>
+        ${c.sub ? `<div class="sub">${c.sub}</div>` : ''}
+      </div>
+    `).join('');
   }
 
   function renderYearGrid() {
