@@ -135,12 +135,14 @@ def main():
             done_ids = {item['id'] for item in old_bundle.get('items', [])}
             print(f'resume: 已完成 {len(done_ids)} 道，继续跑剩余')
 
-    # 3. 逐道处理
-    bundle = {'generated_at': datetime.now().isoformat(), 'model': 'kimi-k3.1-pro', 'items': []}
+    # 用 id 做 key，与 apply-admin-export.ps1 兼容
+    bundle = {'_generated_at': datetime.now().isoformat(), '_model': 'kimi-k3.1-pro'}
     if args.resume and done_ids:
-        # 保留已有条目
         old_bundle = json.loads(out_path.read_text(encoding='utf-8'))
-        bundle['items'] = old_bundle['items']
+        bundle = dict(old_bundle)
+        # 清理旧 items 数组（如果有）
+        if 'items' in bundle:
+            del bundle['items']
 
     ok = fail = skip = 0
     t0 = time.time()
@@ -161,7 +163,7 @@ def main():
 
         try:
             analysis, elapsed = call_ai(q_for_ai)
-            bundle['items'].append(analysis)
+            bundle[aid] = analysis
             ok += 1
             print(f'OK ({elapsed}s, draft)')
         except urllib.error.HTTPError as e:

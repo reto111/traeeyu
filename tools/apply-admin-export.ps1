@@ -16,7 +16,7 @@ try {
     Write-Host ('FAIL: JSON parse: ' + $_.Exception.Message) -ForegroundColor Red; exit 1
 }
 
-$ids = $bundle.PSObject.Properties.Name
+$ids = $bundle.PSObject.Properties.Name | Where-Object { $_ -notlike '_*' }
 if (-not $ids -or $ids.Count -eq 0) { Write-Host 'WARN: empty bundle' -ForegroundColor Yellow; exit 0 }
 
 Write-Host ('INFO: ' + $ids.Count + ' modifications') -ForegroundColor Cyan
@@ -29,7 +29,7 @@ $onlyInBundle = 0
 
 foreach ($id in $ids) {
     $tp = Join-Path (Join-Path $repoRoot $AnalysesDir) ($id + '.json')
-    $bj = ($bundle.$id | ConvertTo-Json -Depth 10 -Compress)
+    $bj = ($bundle.($id) | ConvertTo-Json -Depth 10 -Compress)
     if (Test-Path $tp) {
         $ej = ((Get-Content $tp -Raw -Encoding UTF8 | ConvertFrom-Json) | ConvertTo-Json -Depth 10 -Compress)
         if ($ej -eq $bj) { $alreadySame++; continue }
@@ -68,7 +68,7 @@ foreach ($item in $toWrite) {
     try {
         $dir = Split-Path $item.Target
         if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
-        $bundle.$item.Id | ConvertTo-Json -Depth 10 | Set-Content $item.Target -Encoding UTF8
+        ($bundle.($item.Id) | ConvertTo-Json -Depth 10) | Set-Content $item.Target -Encoding UTF8
         $ok++
     } catch { $fail++ }
 }
