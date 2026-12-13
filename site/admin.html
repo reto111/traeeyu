@@ -293,6 +293,7 @@
 </div>
 
 <script src="js/data.js"></script>
+<script src="js/ai.js"></script>
 <script>
   const STORAGE_DRAFT_PREFIX = 'aieyu_admin_draft_';
   const STORAGE_MODIFIED_SET = 'aieyu_admin_modified_ids';
@@ -681,6 +682,7 @@
         </div>
 
         <div class="editor-actions">
+          <button class="btn" onclick="callAIDraft()" id="btnAI">🤖 AI 生成草稿</button>
           <button class="btn" onclick="saveCurrentDraft()">💾 保存到本地草稿</button>
           <button class="btn success" onclick="exportCurrent()">📥 导出本道 JSON</button>
           <button class="btn accent" onclick="discardCurrent()">🗑️ 丢弃草稿</button>
@@ -743,6 +745,51 @@
     showToast('已丢弃草稿');
     renderList();
     renderEditor();
+  }
+
+  // ========== AI 生成 ==========
+  async function callAIDraft() {
+    if (!currentQ) { showToast('请先选一道题'); return; }
+    const btn = document.getElementById('btnAI');
+    const origHTML = btn.innerHTML;
+    btn.disabled = true; btn.innerHTML = '⏳ AI 思考中…';
+
+    try {
+      const available = await AI.isAvailable();
+      if (!available) {
+        showToast('❌ AI server 未启动。请先运行：python tools/server.py 并填 .env');
+        btn.disabled = false; btn.innerHTML = origHTML;
+        return;
+      }
+      showToast('🤖 正在调用 AI，可能 10-30 秒…');
+
+      const resp = await AI.analyze(currentQ);
+      const draft = AI.toDraft(resp);
+
+      // 如果用户已经有本地草稿，问要不要覆盖
+      const existing = getDraft(currentQ.id);
+      if (existing && Object.keys(existing).some(k => existing[k] && (Array.isArray(existing[k]) ? existing[k].length > 0 : true))) {
+        if (!confirm('本题已有本地草稿。用 AI 结果覆盖？\n（选"取消"则 AI 结果只在当前编辑面板显示，不自动保存）')) {
+          // 不保存，只显示
+          currentDraft = draft;
+          renderEditor();
+          showToast('✅ AI 结果已显示（未保存）');
+          btn.disabled = false; btn.innerHTML = origHTML;
+          return;
+        }
+      }
+
+      saveDraft(currentQ.id, draft);
+      currentDraft = draft;
+      renderList();
+      renderEditor();
+      showToast(`✅ AI 草稿已生成（用时 ${resp.meta?.elapsed_sec || '?'}s）`);
+    } catch (e) {
+      showToast('❌ AI 调用失败: ' + e.message);
+      console.error('AI error:', e);
+    } finally {
+      btn.disabled = false; btn.innerHTML = origHTML;
+    }
   }
 
   // ========== 标签管理 ==========

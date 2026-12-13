@@ -163,9 +163,56 @@
 <script src="js/data.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/app.js"></script>
+<script src="js/ai.js"></script>
 <script>
   const q = getQuery();
   const SECTION_LABELS = DataLoader.SECTION_LABELS;
+
+  // ========== AI 追问 ==========
+  async function callAIFollow(id) {
+    const btn = document.getElementById('btnAI');
+    const origHTML = btn.innerHTML;
+    btn.disabled = true; btn.innerHTML = '⏳ AI 思考中…';
+
+    try {
+      const available = await AI.isAvailable();
+      if (!available) {
+        alert('AI server 未启动。\n\n请先：\n1. 复制 .env.example → .env 填 DASHSCOPE_API_KEY\n2. pip install flask python-dotenv requests flask-cors\n3. python tools/server.py');
+        btn.disabled = false; btn.innerHTML = origHTML;
+        return;
+      }
+
+      const qObj = DataLoader.getQuestionById(id);
+      const resp = await AI.analyze(qObj);
+      const draft = AI.toDraft(resp);
+
+      // 显示 AI 结果面板（插入到 bottom-bar 上方）
+      const panel = document.createElement('div');
+      panel.style.cssText = 'margin-top:16px;background:#f5f3ec;border:1px solid #d4c9a8;border-radius:10px;padding:20px 24px';
+      panel.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3 style="margin:0;color:var(--c-primary)">🤖 AI 生成的解析草稿 <small style="color:var(--c-muted);font-weight:400;font-size:12px">(用时 ${resp.meta?.elapsed_sec || '?'}s · ${resp.meta?.model || '?'})</small></h3>
+          <a class="btn" href="admin.html?q=${id}">去 admin 编辑 →</a>
+        </div>
+        <div style="font-size:13px;color:var(--c-muted);margin-bottom:14px;background:#fff8e1;border-radius:6px;padding:8px 12px;border:1px solid #ffe082">
+          ⚠️ AI 生成内容标记为 draft（草稿），请人工校核后再标 verified。本页查看不写入磁盘，点击"去 admin 编辑"可手动替换。
+        </div>
+        ${draft.originalMeaning ? `<p><strong>中文翻译：</strong>${draft.originalMeaning}</p>` : ''}
+        ${draft.correctReason ? `<p><strong style="color:var(--c-success)">为什么选对：</strong>${draft.correctReason}</p>` : ''}
+        ${draft.distractorReasons?.length ? `<p><strong style="color:var(--c-accent)">干扰项：</strong></p>${draft.distractorReasons.map(d => `<p style="padding-left:16px;margin:4px 0">· 选项 ${optionLetter(Number(d.optionIndex))}: ${d.reason}</p>`).join('')}` : ''}
+        ${draft.grammarPoints?.length ? `<div class="tags-row" style="margin-top:8px">${draft.grammarPoints.map(t => `<span class="tag-item">${t}</span>`).join('')}</div>` : ''}
+      `;
+
+      const bottomBar = document.querySelector('.bottom-bar');
+      bottomBar.parentNode.insertBefore(panel, bottomBar);
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (e) {
+      alert('AI 调用失败: ' + e.message);
+      console.error('AI error:', e);
+    } finally {
+      btn.disabled = false; btn.innerHTML = origHTML;
+    }
+  }
 
   async function init() {
     await DataLoader.loadAll();
@@ -510,6 +557,7 @@
         <div>
           <button class="btn" onclick="Store.markMastered('${id}');alert('已标记为掌握，将从错题本移除')">✓ 标记已掌握</button>
           <button class="btn" onclick="Store.markWrong('${id}');alert('已加入错题本')" style="margin-left:6px">📚 加入错题本</button>
+          ${analysisState === 'empty' ? `<button class="btn" id="btnAI" onclick="callAIFollow('${id}')" style="margin-left:6px">🤖 AI 生成解析</button>` : `<button class="btn ghost" id="btnAI" onclick="callAIFollow('${id}')" style="margin-left:6px">🤖 AI 追问</button>`}
         </div>
         <a class="btn primary" href="year.html?year=${qObj.year}">← 返回套卷</a>
       </div>
