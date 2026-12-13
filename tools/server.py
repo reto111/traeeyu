@@ -32,7 +32,7 @@ except Exception:
     pass
 
 API_KEY = os.getenv("AI_API_KEY", "")
-MODEL = os.getenv("AI_MODEL", "moonshot-v1-8k")
+MODEL = os.getenv("AI_MODEL", "kimi-k3.1-pro")
 ENDPOINT = os.getenv("AI_ENDPOINT",
                      "https://api.moonshot.cn/v1/chat/completions")
 PORT = int(os.getenv("SERVER_PORT", "8787"))
@@ -119,18 +119,24 @@ def _build_user_prompt(q):
         f"  {chr(ord('А') + i)}. {q['options'][i]}"
         for i in range(4)
     )
-    return f"""题目 ID: {q.get('id', '?')}
+    parts = [f"""题目 ID: {q.get('id', '?')}
 年份: {q.get('year', '?')}
 题型: {q.get('section', '?')}
-正确答案: {chr(ord('А') + q.get('answer', 1) - 1)}
-
+正确答案: {chr(ord('А') + q.get('answer', 1) - 1)}"""]
+    # 如果有 passage（阅读题原文），注入到 prompt
+    passage = q.get('passage') or q.get('source')
+    if passage and len(str(passage)) > 10:
+        parts.append(f"""阅读原文:
+{passage}""")
+    parts.append(f"""
 俄语题干:
 {q.get('stem', '')}
 
 选项:
 {options_text}
 
-请按要求输出 JSON 格式的三段式解析。"""
+请按要求输出 JSON 格式的三段式解析。""")
+    return "\n".join(parts)
 
 
 def _call_dashscope(messages):
@@ -138,8 +144,8 @@ def _call_dashscope(messages):
     payload = json.dumps({
         "model": MODEL,
         "messages": messages,
-        "temperature": 0.3,
-        "max_tokens": 1500,
+        "temperature": 1,
+        "max_tokens": 3000,
     }).encode("utf-8")
 
     req = urllib.request.Request(
@@ -152,7 +158,7 @@ def _call_dashscope(messages):
         method="POST",
     )
     t0 = time.time()
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    with urllib.request.urlopen(req, timeout=120) as resp:
         body = resp.read().decode("utf-8")
     elapsed = round(time.time() - t0, 2)
     parsed = json.loads(body)
@@ -225,6 +231,7 @@ class Handler(BaseHTTPRequestHandler):
             content, elapsed = _call_dashscope(messages)
             parsed = json.loads(content)
             parsed.setdefault("state", "draft")
+            parsed["id"] = q.get("id", "")
             self._send_json(200, {
                 "analysis": parsed,
                 "meta": {"elapsed_sec": elapsed, "model": MODEL},

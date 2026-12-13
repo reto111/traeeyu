@@ -55,3 +55,11 @@ _tmp/
 # ===== 数据库备份（如有）=====
 *.db.backup-*
 *.sqlite.backup-*
+
+# AI batch output
+_ai_batch_out/
+
+# test scripts
+_test_*.py
+_debug_*.py
+_audit_*.py
