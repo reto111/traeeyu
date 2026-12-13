@@ -31,10 +31,10 @@ try:
 except Exception:
     pass
 
-API_KEY = os.getenv("DASHSCOPE_API_KEY", "")
-MODEL = os.getenv("DASHSCOPE_MODEL", "qwen-plus")
-ENDPOINT = os.getenv("DASHSCOPE_ENDPOINT",
-                     "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions")
+API_KEY = os.getenv("AI_API_KEY", "")
+MODEL = os.getenv("AI_MODEL", "moonshot-v1-8k")
+ENDPOINT = os.getenv("AI_ENDPOINT",
+                     "https://api.moonshot.cn/v1/chat/completions")
 PORT = int(os.getenv("SERVER_PORT", "8787"))
 
 SYSTEM_PROMPT = """你是一名中国高校俄语专业的资深教师，熟悉俄语专四（ТЕМ-4）的出题规律和考点。
@@ -159,7 +159,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _handle_analyze(self):
         if not API_KEY:
-            self._send_json(500, {"error": "API key 未配置。请在 .env 中设 DASHSCOPE_API_KEY"}); return
+            self._send_json(500, {"error": "API key 未配置。请在 .env 中设 AI_API_KEY"}); return
         data = self._read_body()
         q = data.get("question")
         if not q:

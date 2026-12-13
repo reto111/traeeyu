@@ -177,7 +177,7 @@
     try {
       const available = await AI.isAvailable();
       if (!available) {
-        alert('AI server 未启动。\n\n请先：\n1. 复制 .env.example → .env 填 DASHSCOPE_API_KEY\n2. pip install flask python-dotenv requests flask-cors\n3. python tools/server.py');
+        alert('AI server 未启动。\n\n请先：\n1. 复制 .env.example → .env 填 AI_API_KEY（Kimi/Moonshot 控制台获取）\n2. python tools/server.py\n3. python -m http.server 8000');
         btn.disabled = false; btn.innerHTML = origHTML;
         return;
       }

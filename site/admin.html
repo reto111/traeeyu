@@ -757,7 +757,7 @@
     try {
       const available = await AI.isAvailable();
       if (!available) {
-        showToast('❌ AI server 未启动。请先运行：python tools/server.py 并填 .env');
+        showToast('❌ AI server 未启动。请先运行：python tools/server.py 并填 .env 的 AI_API_KEY');
         btn.disabled = false; btn.innerHTML = origHTML;
         return;
       }
