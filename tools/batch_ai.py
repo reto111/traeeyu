@@ -20,6 +20,8 @@ ADIR = ROOT / 'data' / 'analyses'
 PDIR = ROOT / 'data' / 'passages'
 OUTDIR = ROOT / '_ai_batch_out'
 OUTDIR.mkdir(exist_ok=True)
+CANDIR = ROOT / '_ai_candidates'
+CANDIR.mkdir(exist_ok=True)
 
 SERVER = 'http://localhost:8787'
 
@@ -91,6 +93,7 @@ def main():
     ap.add_argument('--limit', type=int, default=0, help='最多跑 N 道')
     ap.add_argument('--resume', action='store_true', help='跳过已在输出 bundle 里的题')
     ap.add_argument('--sleep', type=float, default=2.0, help='两题之间等待秒数')
+    ap.add_argument('--candidates', action='store_true', help='同时写入候选层 _ai_candidates/{qid}.json，保留原文件不动')
     args = ap.parse_args()
 
     # 1. 收集目标
@@ -164,6 +167,12 @@ def main():
         try:
             analysis, elapsed = call_ai(q_for_ai)
             bundle[aid] = analysis
+            # 候选层：保留原文件，AI 输出单独存
+            if args.candidates:
+                cand_path = CANDIR / f'{aid}.json'
+                cand_path.write_text(
+                    json.dumps(analysis, ensure_ascii=False, indent=4), encoding='utf-8'
+                )
             ok += 1
             print(f'OK ({elapsed}s, draft)')
         except urllib.error.HTTPError as e:

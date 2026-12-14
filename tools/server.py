@@ -109,20 +109,27 @@ SYSTEM_PROMPT = """你是一位面向中国大二学生的俄语专四（ТЕМ-
 
 ## 诚实性
 
-- 仔细核对正确答案（用户会提供），reason 不要自相矛盾
+- 正确答案已由用户给出（格式：序号｜字母标签｜完整选项文本），**你的任务是论证它为什么正确，不要自己重新判断哪一项是对的**
+- 仔细核对 correctReason 论证的选项、distractorReasons 列的三个干扰项，与用户给出的正确答案保持一致
 - 不确定时明确说明，不要假装确定
 - 不要编造例句或作品出处"""
 
 
 def _build_user_prompt(q):
+    # 选项: 序号｜字母标签｜完整文本
     options_text = "\n".join(
-        f"  {chr(ord('А') + i)}. {q['options'][i]}"
+        f"  {i+1}｜{chr(ord('А') + i)}｜{q['options'][i]}"
         for i in range(4)
     )
+    # 正确答案三重锚定：序号（从 1 开始）｜字母标签｜完整选项文本
+    ans_idx = q.get('answer', 1) - 1
+    ans_label = chr(ord('А') + ans_idx)
+    ans_text = q['options'][ans_idx] if ans_idx < len(q.get('options', [])) else ''
+    ans_line = f"{ans_idx + 1}｜{ans_label}｜{ans_text}"
     parts = [f"""题目 ID: {q.get('id', '?')}
 年份: {q.get('year', '?')}
 题型: {q.get('section', '?')}
-正确答案: {chr(ord('А') + q.get('answer', 1) - 1)}"""]
+正确答案: {ans_line}"""]
     # 如果有 passage（阅读题原文），注入到 prompt
     passage = q.get('passage') or q.get('source')
     if passage and len(str(passage)) > 10:
