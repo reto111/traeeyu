@@ -234,6 +234,71 @@
     font-size: 12px; color: var(--c-muted);
   }
   .crumb-link a { color: var(--c-primary); }
+
+  /* 候选层相关 */
+  .cand-badge {
+    font-size: 10px; padding: 1px 6px; border-radius: 8px; font-weight: 500;
+    background: #e3f2fd; color: #1565c0;
+  }
+  .cand-toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 14px; font-size: 12px;
+    cursor: pointer; border: 1px solid var(--c-border);
+    background: #fff; transition: all .15s;
+  }
+  .cand-toggle.on {
+    background: #1565c0; color: #fff; border-color: #1565c0;
+  }
+
+  .compare-card {
+    background: var(--c-surface); border: 1px solid var(--c-border);
+    border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow);
+  }
+  .compare-card h3 {
+    font-size: 14px; padding-bottom: 8px; margin-bottom: 10px;
+    border-bottom: 2px solid #1565c0; color: #1565c0;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .compare-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  @media (max-width: 900px) {
+    .compare-row { grid-template-columns: 1fr; }
+  }
+  .compare-col {
+    border: 1px solid var(--c-border); border-radius: 6px;
+    padding: 12px 14px; background: #fdfcf9;
+  }
+  .compare-col.original { border-color: var(--c-success); }
+  .compare-col.ai { border-color: #1565c0; }
+  .compare-col h4 {
+    font-size: 12px; margin-bottom: 8px; padding-bottom: 6px;
+    border-bottom: 1px dashed var(--c-border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .compare-col h4 .tag {
+    font-size: 10px; padding: 1px 6px; border-radius: 8px;
+  }
+  .compare-col.original h4 .tag { background: var(--c-success-soft); color: var(--c-success); }
+  .compare-col.ai h4 .tag { background: #e3f2fd; color: #1565c0; }
+  .compare-block {
+    margin-bottom: 10px; font-size: 13px; line-height: 1.6;
+  }
+  .compare-block .cb-label {
+    font-size: 11px; color: var(--c-muted); font-weight: 600;
+    margin-bottom: 3px; text-transform: uppercase; letter-spacing: .5px;
+  }
+  .compare-block .cb-val {
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .diff-same { color: var(--c-muted); }
+  .diff-new { background: #e8f5e9; padding: 0 2px; border-radius: 2px; }
+  .diff-old { background: #ffebee; padding: 0 2px; border-radius: 2px; text-decoration: line-through; color: #c62828; }
+
+  .cand-actions {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px;
+    border-top: 1px solid var(--c-border);
+  }
 </style>
 </head>
 <body>
@@ -257,6 +322,9 @@
         <option value="draft">草稿</option>
         <option value="verified">已校核</option>
       </select>
+      <label class="cand-toggle" id="candToggle" onclick="toggleCandFilter()">
+        <span>🧠 候选层审阅</span>
+      </label>
     </div>
 
     <div class="admin-actions">
@@ -305,6 +373,11 @@
   let modifiedIds = new Set(); // 已修改过的题目 id（持久化）
   let selectedIds = new Set(); // 当前批量选中的题目 id（仅内存）
 
+  // 候选层
+  let candidateMap = {};      // { qid: analysisDict }
+  let candFilterOn = false;   // 是否只显示有候选层的题
+  const STORAGE_CAND_REJECTED = 'aieyu_admin_cand_rejected'; // 已丢弃的候选 id 集合
+
   // ========== 初始化 ==========
   async function init() {
     await DataLoader.loadAll();
@@ -348,6 +421,83 @@
     document.getElementById('fSection').onchange = renderList;
     document.getElementById('fState').onchange = renderList;
 
+    // 加载候选层
+    await loadCandidates();
+
+    renderList();
+  }
+
+  // ========== 候选层加载 ==========
+  async function loadCandidates() {
+    // 从 localStorage 恢复"已丢弃"集合
+    let rejected = new Set();
+    try { rejected = new Set(JSON.parse(localStorage.getItem(STORAGE_CAND_REJECTED) || '[]')); } catch(e) {}
+
+    // 尝试 fetch ../_ai_candidates/ 目录下的文件
+    // 先用一个 manifest（如果 server.py 提供），否则批量尝试常见 id
+    // 简单方案：尝试 fetch _candidates.json 索引
+    try {
+      const resp = await fetch('../_ai_candidates/_index.json');
+      if (resp.ok) {
+        const raw = await resp.json();
+        candidateMap = {};
+        Object.entries(raw).forEach(([k, v]) => {
+          if (k.startsWith('_')) return;
+          if (rejected.has(k)) return; // 跳过已丢弃
+          candidateMap[k] = v;
+        });
+        console.log(`[admin] 候选层加载: ${Object.keys(candidateMap).length} 道（已丢弃 ${rejected.size}）`);
+        return;
+      }
+    } catch(e) {}
+
+    // 回退：尝试从 bundle JSON 读
+    try {
+      const resp = await fetch('../_ai_batch_out/_latest_bundle.json');
+      if (resp.ok) {
+        const bundle = await resp.json();
+        candidateMap = {};
+        Object.entries(bundle).forEach(([k, v]) => {
+          if (k.startsWith('_')) return;
+          if (rejected.has(k)) return;
+          candidateMap[k] = v;
+        });
+        console.log(`[admin] 候选层 (from bundle): ${Object.keys(candidateMap).length} 道`);
+        return;
+      }
+    } catch(e) {}
+
+    console.log('[admin] 候选层: 无可用（未启动或空目录）');
+  }
+
+  function getRejectedSet() {
+    try { return new Set(JSON.parse(localStorage.getItem(STORAGE_CAND_REJECTED) || '[]')); }
+    catch(e) { return new Set(); }
+  }
+
+  function addRejected(qid) {
+    const s = getRejectedSet();
+    s.add(qid);
+    localStorage.setItem(STORAGE_CAND_REJECTED, JSON.stringify([...s]));
+  }
+
+  function removeRejected(qid) {
+    const s = getRejectedSet();
+    s.delete(qid);
+    localStorage.setItem(STORAGE_CAND_REJECTED, JSON.stringify([...s]));
+  }
+
+  async function reloadCandidates() {
+    candidateMap = {};
+    await loadCandidates();
+    if (currentQ) renderEditor();
+    renderList();
+    showToast(`候选层已刷新：${Object.keys(candidateMap).length} 道`);
+  }
+
+  function toggleCandFilter() {
+    candFilterOn = !candFilterOn;
+    document.getElementById('candToggle').classList.toggle('on', candFilterOn);
     renderList();
   }
 
@@ -358,6 +508,9 @@
     const st = document.getElementById('fState').value;
 
     return allQuestions.filter(q => {
+      // 候选层筛选：只显示有候选的题
+      if (candFilterOn && !candidateMap[q.id]) return false;
+
       if (y && String(q.year) !== y) return false;
       if (s && q.section !== s) return false;
       if (st) {
@@ -393,7 +546,7 @@
         <div class="list-item ${active ? 'active' : ''}" onclick="selectQuestion('${q.id}')">
           <input type="checkbox" data-qid="${q.id}" onchange="onToggleOne(this.checked)" onclick="event.stopPropagation()">
           <div>
-            <div class="li-id">${q.id}</div>
+            <div class="li-id">${q.id} ${candidateMap[q.id] ? '<span class="cand-badge">AI 候选</span>' : ''}</div>
             <div class="li-section">${q.year} · ${sectionName} · #${q.index}</div>
           </div>
           <div class="li-right">
@@ -639,6 +792,8 @@
         ${qOptionsHTML}
       </div>
 
+      ${renderCompareCard(q, d)}
+
       <!-- 解析编辑 -->
       <div class="card">
         <h3>✏️ 编辑解析</h3>
@@ -695,6 +850,116 @@
 
     // 把 HTML 元素的值同步回 currentDraft
     syncDraftFromDOM();
+  }
+
+  // ========== 候选层 side-by-side 对比 ==========
+  function renderCompareCard(q, d) {
+    const cand = candidateMap[q.id];
+    if (!cand) return '';
+
+    const originalAna = DataLoader.getAnalysis(q.id) || {};
+    // originalAna.state: 当前磁盘上的 verified/draft
+    // d.state: 当前编辑面板上的 draft（可能是本地草稿）
+
+    const fmtDist = (ana) => {
+      const arr = ana.distractorReasons || [];
+      if (!arr.length) return '(空)';
+      return arr.map(x => {
+        const letter = ['', 'А', 'Б', 'В', 'Г'][x.optionIndex] || '?';
+        return `<div style="margin-bottom:4px">· ${letter}: ${escapeHtml(x.reason || '')}</div>`;
+      }).join('');
+    };
+    const fmtTags = (ana) => (ana.grammarPoints || []).map(t => `<span style="display:inline-block;padding:1px 6px;margin-right:4px;background:#eee;border-radius:8px;font-size:11px">${escapeHtml(t)}</span>`).join('') || '(空)';
+
+    return `
+      <div class="compare-card">
+        <h3>🧠 AI 候选层对比 · 逐题审阅</h3>
+        <div class="compare-row">
+          <div class="compare-col original">
+            <h4><span>📘 当前版本</span><span class="tag">${originalAna.state || 'empty'}</span></h4>
+            <div class="compare-block">
+              <div class="cb-label">原句翻译</div>
+              <div class="cb-val">${escapeHtml(originalAna.originalMeaning || d.originalMeaning || '(空)')}</div>
+            </div>
+            <div class="compare-block">
+              <div class="cb-label">正确理由</div>
+              <div class="cb-val">${escapeHtml(originalAna.correctReason || d.correctReason || '(空)')}</div>
+            </div>
+            <div class="compare-block">
+              <div class="cb-label">干扰项</div>
+              <div class="cb-val">${fmtDist(originalAna.state ? originalAna : d)}</div>
+            </div>
+            <div class="compare-block">
+              <div class="cb-label">考点</div>
+              <div class="cb-val">${fmtTags(originalAna.state ? originalAna : d)}</div>
+            </div>
+          </div>
+
+          <div class="compare-col ai">
+            <h4><span>🤖 AI 候选</span><span class="tag">draft（待核）</span></h4>
+            <div class="compare-block">
+              <div class="cb-label">原句翻译</div>
+              <div class="cb-val">${escapeHtml(cand.originalMeaning || '(空)')}</div>
+            </div>
+            <div class="compare-block">
+              <div class="cb-label">正确理由</div>
+              <div class="cb-val">${escapeHtml(cand.correctReason || '(空)')}</div>
+            </div>
+            <div class="compare-block">
+              <div class="cb-label">干扰项</div>
+              <div class="cb-val">${fmtDist(cand)}</div>
+            </div>
+            <div class="compare-block">
+              <div class="cb-label">考点</div>
+              <div class="cb-val">${fmtTags(cand)}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cand-actions">
+          <button class="btn success" onclick="acceptCandidate()">✓ 采用 AI 版本（草稿）</button>
+          <button class="btn primary" onclick="acceptCandidateAsVerified()">✓✓ 采用 + 直接标已核</button>
+          <button class="btn accent" onclick="rejectCandidate()">🗑️ 丢弃 AI 候选</button>
+          <span style="flex:1"></span>
+          <button class="btn sm" onclick="reloadCandidates()">🔄 刷新候选层</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function acceptCandidate() {
+    if (!currentQ || !candidateMap[currentQ.id]) return;
+    const cand = JSON.parse(JSON.stringify(candidateMap[currentQ.id]));
+    cand.state = 'draft';
+    cand.id = currentQ.id;
+    saveDraft(currentQ.id, cand);
+    currentDraft = cand;
+    renderList();
+    renderEditor();
+    showToast('✅ 已采用 AI 候选（标记为草稿）');
+  }
+
+  function acceptCandidateAsVerified() {
+    if (!currentQ || !candidateMap[currentQ.id]) return;
+    if (!confirm('确定直接标为已校核？\n\n建议先"采用 AI 版本（草稿）"，逐字段确认后再标 verified。')) return;
+    const cand = JSON.parse(JSON.stringify(candidateMap[currentQ.id]));
+    cand.state = 'verified';
+    cand.id = currentQ.id;
+    saveDraft(currentQ.id, cand);
+    currentDraft = cand;
+    renderList();
+    renderEditor();
+    showToast('✅ 已采用并标为已校核');
+  }
+
+  function rejectCandidate() {
+    if (!currentQ) return;
+    if (!confirm('丢弃本题 AI 候选？\n\n会从候选审阅列表移除。磁盘文件保留在 _ai_candidates/，以后可以重新加载。')) return;
+    addRejected(currentQ.id);
+    delete candidateMap[currentQ.id];
+    showToast('已丢弃候选');
+    renderList();
+    renderEditor();
   }
 
   // ========== 草稿同步 ==========
