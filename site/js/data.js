@@ -172,36 +172,60 @@ const DataLoader = (() => {
     return questions.filter(q => _hasGrammarPoint(q.id, targetPoints));
   }
 
-  // 同考点相关推荐：找共享 grammarPoints 最多的其他题
+  // 同考点相关推荐：优先共享 grammarPoints 最多的其他题
+  // fallback：grammarPoints 无重叠时，退化为同 section + 同题号
   function getRelatedByGrammarPoints(questionId, limit = 5) {
     const ana = _allAnalyses[questionId];
-    if (!ana || !ana.grammarPoints || ana.grammarPoints.length === 0) return [];
-    const myPoints = new Set(ana.grammarPoints);
     const parts = questionId.split('-');
     const myYear = parts[0], mySec = parts[1];
+    const myIdx = parseInt(parts[2], 10);
 
-    const scored = [];
-    Object.values(_allAnalyses).forEach(other => {
-      if (other.questionId === questionId) return;
-      if (!other.grammarPoints) return;
-      // 不同年份 / 不同 section 都可以推荐（用户想看同考点的其他题）
-      let overlap = 0;
-      other.grammarPoints.forEach(t => { if (myPoints.has(t)) overlap++; });
-      if (overlap > 0) {
-        const op = other.questionId.split('-');
-        const sameSec = op[1] === mySec ? 1 : 0;
-        // 同 section + 多重叠优先
-        scored.push({
-          id: other.questionId,
-          overlap,
-          sameSec,
-          score: overlap * 2 + sameSec,
-          year: op[0], sec: op[1]
-        });
-      }
+    // ===== 阶段 1：按 grammarPoints 重叠匹配 =====
+    if (ana && ana.grammarPoints && ana.grammarPoints.length > 0) {
+      const myPoints = new Set(ana.grammarPoints);
+      const scored = [];
+      Object.values(_allAnalyses).forEach(other => {
+        if (other.questionId === questionId) return;
+        if (!other.grammarPoints) return;
+        let overlap = 0;
+        other.grammarPoints.forEach(t => { if (myPoints.has(t)) overlap++; });
+        if (overlap > 0) {
+          const op = other.questionId.split('-');
+          const sameSec = op[1] === mySec ? 1 : 0;
+          scored.push({
+            id: other.questionId, overlap, sameSec,
+            score: overlap * 2 + sameSec,
+            year: op[0], sec: op[1]
+          });
+        }
+      });
+      scored.sort((a, b) => b.score - a.score);
+      if (scored.length >= 2) return scored.slice(0, limit);
+      // grammarPoints 匹配太少，继续走 fallback
+    }
+
+    // ===== 阶段 2 fallback：同 section + 同题号，跨年份均匀抽取 =====
+    const byYear = {};  // { year: [{qid, year, sec}] }
+    Object.keys(_allAnalyses).forEach(qid => {
+      if (qid === questionId) return;
+      const op = qid.split('-');
+      if (op[1] !== mySec) return;
+      const theirIdx = parseInt(op[2], 10);
+      if (isNaN(theirIdx)) return;
+      const year = op[0];
+      if (year === myYear) return;
+      // 匹配同题号优先，±5 范围内都可接受
+      const dist = Math.abs(theirIdx - myIdx);
+      if (dist > 5) return;
+      if (!byYear[year]) byYear[year] = [];
+      byYear[year].push({ id: qid, year, sec: op[1], dist });
     });
-    scored.sort((a, b) => b.score - a.score);
-    return scored.slice(0, limit);
+    // 每年取 dist 最小的那 1 题，按年份升序
+    const fallback = Object.values(byYear).map(arr => {
+      arr.sort((a, b) => a.dist - b.dist);
+      return arr[0];
+    }).sort((a, b) => a.year.localeCompare(b.year));
+    return fallback.slice(0, limit);
   }
 
   return {
