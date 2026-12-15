@@ -135,7 +135,8 @@ def main():
         if existing:
             out_path = existing[-1]
             old_bundle = json.loads(out_path.read_text(encoding='utf-8'))
-            done_ids = {item['id'] for item in old_bundle.get('items', [])}
+            # bundle 格式是扁平 key 结构（{id: analysis, _meta: ...}），过滤 _ 开头的元数据键
+            done_ids = {k for k in old_bundle.keys() if not k.startswith('_')}
             print(f'resume: 已完成 {len(done_ids)} 道，继续跑剩余')
 
     # 用 id 做 key，与 apply-admin-export.ps1 兼容

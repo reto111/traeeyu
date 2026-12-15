@@ -63,3 +63,8 @@ _ai_batch_out/
 _test_*.py
 _debug_*.py
 _audit_*.py
+
+# ===== 合并脚本自动备份 / 临时 Trae 产物 =====
+_backups/
+_backup/
+.trae-html-share-packages/

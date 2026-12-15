@@ -360,8 +360,8 @@
   </div>
 </div>
 
-<script src="js/data.js"></script>
-<script src="js/ai.js"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/ai.js?v=3"></script>
 <script>
   const STORAGE_DRAFT_PREFIX = 'aieyu_admin_draft_';
   const STORAGE_MODIFIED_SET = 'aieyu_admin_modified_ids';
@@ -437,7 +437,7 @@
     // 先用一个 manifest（如果 server.py 提供），否则批量尝试常见 id
     // 简单方案：尝试 fetch _candidates.json 索引
     try {
-      const resp = await fetch('../_ai_candidates/_index.json');
+      const resp = await fetch('../_ai_candidates/_index.json?v=' + Date.now());
       if (resp.ok) {
         const raw = await resp.json();
         candidateMap = {};

@@ -122,7 +122,7 @@ def _build_user_prompt(q):
         for i in range(4)
     )
     # 正确答案三重锚定：序号（从 1 开始）｜字母标签｜完整选项文本
-    ans_idx = q.get('answer', 1) - 1
+    ans_idx = int(q.get('answer', 1)) - 1
     ans_label = chr(ord('А') + ans_idx)
     ans_text = q['options'][ans_idx] if ans_idx < len(q.get('options', [])) else ''
     ans_line = f"{ans_idx + 1}｜{ans_label}｜{ans_text}"

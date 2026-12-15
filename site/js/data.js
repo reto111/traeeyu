@@ -21,6 +21,7 @@ const DataLoader = (() => {
 
   async function loadAll() {
     if (_allQuestions !== null) return { questions: _allQuestions, analyses: _allAnalyses, passages: _allPassages };
+    const TS = Date.now(); // cache busting
 
     _allQuestions = {};
     _allAnalyses = {};
@@ -29,7 +30,7 @@ const DataLoader = (() => {
     // 并行加载所有年份
     const yearPromises = YEARS_TO_LOAD.map(async (year) => {
       try {
-        const resp = await fetch(`../data/questions/${year}.json`);
+        const resp = await fetch(`../data/questions/${year}.json?_t=${TS}`);
         if (!resp.ok) return; // 没有这个年份的文件，跳过
         const data = await resp.json();
         _allQuestions[year] = data.questions || [];
@@ -43,9 +44,15 @@ const DataLoader = (() => {
     const allQIds = [];
     Object.values(_allQuestions).forEach(arr => arr.forEach(q => allQIds.push(q.id)));
     const aPromises = allQIds.map(id =>
-      fetch(`../data/analyses/${id}.json`)
+      fetch(`../data/analyses/${id}.json?_t=${TS}`)
         .then(r => r.ok ? r.json() : null)
-        .then(a => { if (a) _allAnalyses[a.questionId] = a; })
+        .then(a => {
+          if (a) {
+            // 兜底：有些 AI 生成的文件只有 id 没有 questionId
+            if (!a.questionId && a.id) a.questionId = a.id;
+            _allAnalyses[a.questionId || id] = a;
+          }
+        })
         .catch(() => { /* 这道题没有解析，正常 */ })
     );
     await Promise.all(aPromises);

@@ -88,6 +88,22 @@
   .q-option.locked.selected .letter { background: var(--c-accent); color: #fff; }
   .q-option.locked.correct { border-color: var(--c-success); background: var(--c-success-soft); }
   .q-option.locked.correct .letter { background: var(--c-success); color: #fff; }
+  .q-option.locked.wrong { border-color: var(--c-accent); background: var(--c-accent-soft); }
+  .q-option.locked.wrong .letter { background: var(--c-accent); color: #fff; }
+
+  .feedback-bar {
+    margin: 12px 0 4px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .feedback-bar.correct { background: var(--c-success-soft); color: var(--c-success); border: 1px solid var(--c-success); }
+  .feedback-bar.wrong { background: var(--c-accent-soft); color: var(--c-accent); border: 1px solid var(--c-accent); }
+  .feedback-bar a { margin-left: auto; font-size: 13px; text-decoration: underline; }
 
   .nav-row {
     display: flex;
@@ -162,6 +178,7 @@
   let meta = null;
   let questions = [];    // DataLoader.Question 对象数组（按顺序）
   let answers = [];      // [{id, userAnswer}] — 与 questions 一一对应
+  let evaluated = [];    // [{id, isCorrect}] — 已评估记录
   let currentIdx = 0;
   let submitted = false;
   let _shownPassages = new Set();  // 跟踪已显示的 passageId，同 passage 只显示一次
@@ -250,6 +267,9 @@
     const q = questions[currentIdx];
     const ans = answers[currentIdx];
     const total = questions.length;
+    const correct = Number(q.answer);
+    const ev = evaluated.find(e => e.id === q.id);
+    const isEvaluated = !!ev;
 
     const progress = Math.round(((currentIdx) / total) * 100);
 
@@ -267,11 +287,55 @@
       }
     }
 
+    // 选项渲染：已评估 → 带颜色锁定；未评估 → 可点击
+    const optionsHtml = q.options.map((opt, i) => {
+      const num = i + 1;
+      let cls = ['q-option'];
+      if (isEvaluated) {
+        cls.push('locked');
+        if (num === correct) cls.push('correct');
+        else if (ans.userAnswer === num) cls.push('wrong');
+      } else {
+        if (ans.userAnswer === num) cls.push('selected');
+        cls.push('clickable');
+      }
+      return `
+        <div class="${cls.join(' ')}" data-idx="${num}"
+             ${isEvaluated ? '' : `onclick="pick(${num})"`}>
+          <div class="letter">${optionLetter(num)}</div>
+          <div style="font-family:'Segoe UI',sans-serif;flex:1">${extractOptionText(opt)}</div>
+          ${isEvaluated && num === correct ? '<span style="color:var(--c-success);font-weight:700">✓ 正确</span>' : ''}
+          ${isEvaluated && ans.userAnswer === num && num !== correct ? '<span style="color:var(--c-accent);font-weight:700">✗ 你选的</span>' : ''}
+        </div>
+      `;
+    }).join('');
+
+    // 反馈条：已评估才显示
+    let feedbackHtml = '';
+    if (isEvaluated && ans.userAnswer !== null) {
+      const fbClass = ev.isCorrect ? 'correct' : 'wrong';
+      const fbText = ev.isCorrect
+        ? '🎉 答对了！'
+        : `❌ 答错了，正确答案是 ${optionLetter(correct)}`;
+      feedbackHtml = `
+        <div class="feedback-bar ${fbClass}">
+          <span>${fbText}</span>
+          <a href="analysis.html?q=${q.id}" target="_blank">📖 看完整解析 →</a>
+        </div>`;
+    } else if (isEvaluated && ans.userAnswer === null) {
+      feedbackHtml = `
+        <div class="feedback-bar wrong">
+          <span>⏭ 未作答，正确答案是 ${optionLetter(correct)}</span>
+          <a href="analysis.html?q=${q.id}" target="_blank">📖 看完整解析 →</a>
+        </div>`;
+    }
+
     area.innerHTML = `
       <div class="quiz-header">
         <div style="font-weight:600">
           第 ${currentIdx + 1} / ${total} 题
           ${q.status === 'unverified' ? '<span class="badge tbd" style="margin-left:6px">待核</span>' : ''}
+          ${isEvaluated ? (ev.isCorrect ? '<span style="margin-left:6px;color:var(--c-success);font-size:13px">✓ 已核对</span>' : '<span style="margin-left:6px;color:var(--c-accent);font-size:13px">✗ 已核对</span>') : ''}
         </div>
         <div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div>
         <div class="progress-text">${progress}%</div>
@@ -285,22 +349,15 @@
           <span>来源：${q.source || '未知'}</span>
         </div>
         <div class="q-stem">${q.stem}</div>
-        <div class="q-options">
-          ${q.options.map((opt, i) => `
-            <div class="q-option ${ans.userAnswer === i + 1 ? 'selected' : ''}"
-                 data-idx="${i+1}" onclick="pick(${i+1})">
-              <div class="letter">${optionLetter(i+1)}</div>
-              <div style="font-family:'Segoe UI',sans-serif">${extractOptionText(opt)}</div>
-            </div>
-          `).join('')}
-        </div>
+        <div class="q-options">${optionsHtml}</div>
+        ${feedbackHtml}
       </div>
 
       <div class="nav-row">
         <button class="btn" onclick="prev()" ${currentIdx === 0 ? 'disabled' : ''}>← 上一题</button>
         ${currentIdx === total - 1
           ? `<button class="btn accent" onclick="submitAll()">✅ 提交整卷</button>`
-          : `<button class="btn primary" onclick="next()">下一题 →</button>`}
+          : `<button class="btn primary" onclick="next()">${isEvaluated ? '下一题 →' : '确认并下一题 →'}</button>`}
       </div>
       ${answers.some(a => a.userAnswer === null) ? '' : `
         <div class="submit-bar" style="margin-top:20px">
@@ -314,7 +371,11 @@
   }
 
   function pick(optionNum) {
-    answers[currentIdx].userAnswer = optionNum;
+    const q = questions[currentIdx];
+    const ans = answers[currentIdx];
+    // 已评估的题不允许改
+    if (evaluated.find(e => e.id === q.id)) return;
+    ans.userAnswer = optionNum;
     // 即时高亮
     document.querySelectorAll('.q-option').forEach(el => {
       el.classList.toggle('selected', Number(el.dataset.idx) === optionNum);
@@ -322,12 +383,40 @@
     Store.saveAttempt(answers);
   }
 
-  function prev() { if (currentIdx > 0) { currentIdx--; renderQuestion(); } }
-  function next() { if (currentIdx < questions.length - 1) { currentIdx++; renderQuestion(); } }
+  function evaluateCurrent() {
+    const q = questions[currentIdx];
+    const ans = answers[currentIdx];
+    const correct = Number(q.answer);
+    if (!evaluated.find(e => e.id === q.id)) {
+      evaluated.push({ id: q.id, isCorrect: ans.userAnswer !== null && ans.userAnswer === correct });
+    }
+  }
+
+  function prev() {
+    if (currentIdx > 0) {
+      evaluateCurrent();  // 先评估当前
+      currentIdx--;
+      renderQuestion();
+    }
+  }
+  function next() {
+    if (currentIdx < questions.length - 1) {
+      evaluateCurrent();  // 先评估当前
+      currentIdx++;
+      renderQuestion();
+    }
+  }
 
   function submitAll() {
     if (!confirmDialog('确认提交吗？提交后答案将锁定，无法修改。')) return;
-    // 记录错题
+    // 先评估最后一题（如果还没）
+    questions.forEach((q, i) => {
+      if (!evaluated.find(e => e.id === q.id)) {
+        const correct = Number(q.answer);
+        evaluated.push({ id: q.id, isCorrect: answers[i].userAnswer !== null && answers[i].userAnswer === correct });
+      }
+    });
+    // 记录错题（答错或未答）
     questions.forEach((q, i) => {
       const correct = Number(q.answer);
       if (answers[i].userAnswer !== null && answers[i].userAnswer !== correct) {
@@ -499,6 +588,7 @@
 
   function restart() {
     answers = questions.map(() => ({ id: null, userAnswer: null }));
+    evaluated = [];
     // 恢复原始 meta
     const origType = (meta.type === 'year' || meta.type === 'random') ? meta.type : 'random';
     sessionStorage.setItem('aieyu_quiz_meta', JSON.stringify({
