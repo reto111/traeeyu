@@ -386,9 +386,11 @@
   function evaluateCurrent() {
     const q = questions[currentIdx];
     const ans = answers[currentIdx];
+    // 只有已作答才标记为 evaluated —— 未答翻页返回仍可作答
+    if (ans.userAnswer === null) return;
     const correct = Number(q.answer);
     if (!evaluated.find(e => e.id === q.id)) {
-      evaluated.push({ id: q.id, isCorrect: ans.userAnswer !== null && ans.userAnswer === correct });
+      evaluated.push({ id: q.id, isCorrect: ans.userAnswer === correct });
     }
   }
 
