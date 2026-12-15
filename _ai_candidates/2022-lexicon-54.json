@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-54",
+  "originalMeaning": "这双新鞋完全不适合登山。",
+  "correctReason": "«подходила»，подходить для表示适合某用途，обувь为阴性。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«входила»，进入。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«заходила»，走进或顺访。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«переходила»，越过或转入。"
+    }
+  ],
+  "grammarPoints": [
+    "适用性",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

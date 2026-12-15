@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-20",
+  "originalMeaning": "广播音乐节目《白桦》通常从中午到两点，持续两小时。",
+  "correctReason": "«два часа»，длиться接无介词第四格，正好与起止时刻相符。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«двумя часами»，第五格常表时间差。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«на два часа»，预定期限。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«за два часа»，完成任务所花时间。"
+    }
+  ],
+  "grammarPoints": [
+    "时长",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

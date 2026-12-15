@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-46",
+  "originalMeaning": "老师布置了家庭作文《我怎样度过暑假》。",
+  "correctReason": "«на дом»，задать на дом表示布置课后完成的任务。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«на дому»，表上门或在家工作。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«домой»，表回家方向。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«дома»，表静态地点。"
+    }
+  ],
+  "grammarPoints": [
+    "家庭作业",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

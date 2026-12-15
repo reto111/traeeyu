@@ -1,0 +1,25 @@
+{
+  "id": "2022-culture-59",
+  "originalMeaning": "《伊万·苏萨宁》是格林卡的首部歌剧，也是俄罗斯古典歌剧的奠基之作。",
+  "correctReason": "«Глинки»，格林卡创作了又名《为沙皇献身》的这部歌剧。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Мусоргского»，创作《鲍里斯·戈杜诺夫》。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Чайковского»，创作《叶甫盖尼·奥涅金》。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Шостаковича»，创作《鼻子》。"
+    }
+  ],
+  "grammarPoints": [
+    "歌剧史",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

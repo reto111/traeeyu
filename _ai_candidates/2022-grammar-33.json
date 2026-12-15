@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-33",
+  "originalMeaning": "真正的朋友会在必要时最先来帮助你。",
+  "correctReason": "«при»，при необходимости表示有需要时。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«от»，表示起因且接第二格。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«из-за»，表示缘由。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«в»，通常说в случае необходимости。"
+    }
+  ],
+  "grammarPoints": [
+    "条件介词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

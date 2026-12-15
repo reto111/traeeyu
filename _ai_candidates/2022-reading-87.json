@@ -1,0 +1,25 @@
+{
+  "id": "2022-reading-87",
+  "originalMeaning": "哪种浴帚被称作男性浴帚？",
+  "correctReason": "第4篇中，«Дубовый»，дубовый指橡树枝，文中说适合皮肤不太敏感的人。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Липовый»，椴树枝较温和。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Берёзовый»，白桦仅列举。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Смородиновый»，醋栗枝仅列举。"
+    }
+  ],
+  "grammarPoints": [
+    "材料辨析",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

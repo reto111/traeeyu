@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-31",
+  "originalMeaning": "我决定整天待在家里，直到等来他的电话。",
+  "correctReason": "«пока не»，пока не接完成体，等到电话是持续等待的终点。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«когда»，只说明发生时刻。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«по мере того как»，要求渐变过程。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«с тех пор как»，引出起点。"
+    }
+  ],
+  "grammarPoints": [
+    "时间界限",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

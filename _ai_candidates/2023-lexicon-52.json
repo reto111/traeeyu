@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-52",
+  "originalMeaning": "博物馆的画不多，但每件展品都值得关注。",
+  "correctReason": "«внимания»，достойна чего接第二格внимания。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«внимание»，第四格。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«вниманию»，第三格。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«вниманием»，第五格。"
+    }
+  ],
+  "grammarPoints": [
+    "短尾支配",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

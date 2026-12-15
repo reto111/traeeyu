@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-28",
+  "originalMeaning": "儿子要我给他买一辆像我那样的自行车。",
+  "correctReason": "«какой»，такой…какой呼应，какой与省略的велосипед一致。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«каков»，短尾强调性质判断。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«который»，通常接тот指特定一辆。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«кое-какой»，表示某一个。"
+    }
+  ],
+  "grammarPoints": [
+    "关联代词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

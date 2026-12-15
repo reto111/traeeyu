@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-25",
+  "originalMeaning": "阿廖沙着凉生病了，所以今天没来上课。",
+  "correctReason": "«заболел»，простудился и заболел以两个完成体写先后发生的事。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«болен»，说明当前患病状态。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«болел»，强调过去一段病程。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«болит»，通常以疼痛部位作主语。"
+    }
+  ],
+  "grammarPoints": [
+    "状态变化",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-47",
+  "originalMeaning": "问题很难，你没准备就答不出来。",
+  "correctReason": "«ответишь»，ты接第二人称单数，не ответишь表示将无法答出。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«ответить»，不定式需第三格тебе。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«отвечать»，未完成体不定式。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«отвечаешь»，描述正在或经常不答。"
+    }
+  ],
+  "grammarPoints": [
+    "将来时",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

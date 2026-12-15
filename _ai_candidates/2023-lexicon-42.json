@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-42",
+  "originalMeaning": "娜佳给儿子穿好暖外套，便领他去幼儿园。",
+  "correctReason": "«Надев»，надев表示穿衣已完成，随后才出发。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Надевая»，表示边穿边走。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Надевавшая»，主动形动词需依附名词。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Надетая»，被动形动词指被穿上的衣物。"
+    }
+  ],
+  "grammarPoints": [
+    "动作先后",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

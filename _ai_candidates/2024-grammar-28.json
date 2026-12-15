@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-28",
+  "originalMeaning": "房子虽旧，窗户却亮着灯，说明有人住在那里。",
+  "correctReason": "«кто-то»，灯光表明有具体住户但身份不明，用кто-то。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«никто»，须与не живёт呼应。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«кто-нибудь»，多用于不确定的任选对象。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«некого»，无人可供某动作涉及，常接不定式。"
+    }
+  ],
+  "grammarPoints": [
+    "不定代词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-52",
+  "originalMeaning": "新时代要求青年具备非凡的力量和本领。",
+  "correctReason": "«от молодежи»，требовать от кого чего，от引出被要求者。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«молодежь»，会把青年当成被索取的对象。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«молодежью»，第五格缺支配。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«к молодежи»，适用于требования к。"
+    }
+  ],
+  "grammarPoints": [
+    "动词支配",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

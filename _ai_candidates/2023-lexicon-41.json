@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-41",
+  "originalMeaning": "雨后迎来一个美好温暖的日子，像我们九月偶有的那种。",
+  "correctReason": "«какие»，какие指同一类日子，复数与бывают呼应。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«как»，未补出复数主语。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«который»，单数需бывает。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«как будто»，表仿佛而非同类。"
+    }
+  ],
+  "grammarPoints": [
+    "类型比较",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

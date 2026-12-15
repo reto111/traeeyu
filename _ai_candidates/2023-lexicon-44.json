@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-44",
+  "originalMeaning": "伊戈尔译完了，只剩几个词要核实。",
+  "correctReason": "«ему»，ему осталось加不定式，第三格表示尚须行动的人。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«он»，第一格。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«его»，第二或第四格。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«им»，第五格。"
+    }
+  ],
+  "grammarPoints": [
+    "无人称结构",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

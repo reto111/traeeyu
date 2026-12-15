@@ -1,0 +1,25 @@
+{
+  "id": "2023-culture-59",
+  "originalMeaning": "2023年圣彼得堡庆祝建城320周年。",
+  "correctReason": "«320-летие»，建城于1703年，2023减1703等于320。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«300-летие»，对应2003年。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«310-летие»，对应2013年。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«350-летие»，对应2053年。"
+    }
+  ],
+  "grammarPoints": [
+    "建城史",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-42",
+  "originalMeaning": "商店太小，无法提供足够丰富的商品。",
+  "correctReason": "«чтобы»，слишком…чтобы加不定式表示程度过高而无法实现。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«что»，通常与так搭配接限定句。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«как»，引比较。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«как бы»，多表担忧或假设。"
+    }
+  ],
+  "grammarPoints": [
+    "程度结果",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

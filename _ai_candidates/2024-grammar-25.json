@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-25",
+  "originalMeaning": "奥莉加劝哥哥别把发生的事告诉父母。",
+  "correctReason": "«рассказывать»，уговорить кого не делать表示劝某人不做，未完成体用于制止。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«рассказать»，完成体偏重一次结果，非通常劝阻形式。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«рассказывай»，直接命令式。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«рассказав»，副动词。"
+    }
+  ],
+  "grammarPoints": [
+    "否定不定式",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

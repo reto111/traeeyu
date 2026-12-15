@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-55",
+  "originalMeaning": "学生俄语表达能力不足，很难传达自己的意思。",
+  "correctReason": "«русской речью»，владеть чем要求第五格，речь变为речью。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«русской речи»，第二或第三或第六格。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«русскую речь»，第四格。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«к русской речи»，介词加第三格。"
+    }
+  ],
+  "grammarPoints": [
+    "第五格支配",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

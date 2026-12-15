@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-41",
+  "originalMeaning": "浓雾持续了几小时，因此我们无法准时起飞。",
+  "correctReason": "«так что»，так что引出雾造成的结果。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«что»，单用что缺程度呼应词。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«как»，表示方式。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«так как»，表示原因，颠倒因果。"
+    }
+  ],
+  "grammarPoints": [
+    "结果从句",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

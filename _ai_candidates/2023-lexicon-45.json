@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-45",
+  "originalMeaning": "初春阳光和暖时，在林中散步真舒服。",
+  "correctReason": "«когда»，когда回指дни，说明哪段时间。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«где»，处所。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«откуда»，来源。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«что»，从句主谓齐全，缺时间关系。"
+    }
+  ],
+  "grammarPoints": [
+    "时间状语",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-53",
+  "originalMeaning": "教授给学生讲了一堂现代俄罗斯艺术课。",
+  "correctReason": "«лекцию»，прочитать лекцию о表示作专题讲座。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«урок»，通常провести урок。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«занятие»，通常провести занятие。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«семинар»，通常провести семинар。"
+    }
+  ],
+  "grammarPoints": [
+    "授课搭配",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

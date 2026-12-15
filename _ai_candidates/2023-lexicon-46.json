@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-46",
+  "originalMeaning": "随着经济发展，国内不断出现新岗位。",
+  "correctReason": "«По мере того как»，по мере того как说明两个过程同步推进。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Перед тем, как»，表示发生之前。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Прежде чем»，突出先后顺序。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Пока не»，表示截止界限。"
+    }
+  ],
+  "grammarPoints": [
+    "同步渐变",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

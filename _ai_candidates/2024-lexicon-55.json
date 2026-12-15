@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-55",
+  "originalMeaning": "准备过新年时，我们给亲友买礼物。",
+  "correctReason": "«к Новому году»，готовиться к支配第三格，к Новому году。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«для Нового года»，表示用途，不能直接补足готовиться的对象。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«в Новый год»，表示在新年期间。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«на Новый год»，表示为新年买礼物，不能作此处的准备对象。"
+    }
+  ],
+  "grammarPoints": [
+    "准备搭配",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2023-culture-56",
+  "originalMeaning": "中俄贸易额首次突破一千亿美元是在2018年。",
+  "correctReason": "«2018»，题目问首次越过千亿美元关口，对应2018年。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«2019»，晚一年。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«2020»，晚两年。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«2021»，晚三年。"
+    }
+  ],
+  "grammarPoints": [
+    "中俄贸易",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-16",
+  "originalMeaning": "萨沙十六岁学会开车。",
+  "correctReason": "«водить»，водить машину指掌握驾驶技能。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«возить»，用车运送人或货。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«ездить»，乘车出行接на машине。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«носить»，随身携带。"
+    }
+  ],
+  "grammarPoints": [
+    "驾驶搭配",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

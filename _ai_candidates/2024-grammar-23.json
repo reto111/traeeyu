@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-23",
+  "originalMeaning": "如果没有太阳，地球上也不会有生命。",
+  "correctReason": "«Если бы»，если бы与主句не было бы呼应，假设与事实相反。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Если»，缺假设语气标记。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Раз»，既然，预设条件成立。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Хотя бы»，至少或即便。"
+    }
+  ],
+  "grammarPoints": [
+    "非现实条件",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

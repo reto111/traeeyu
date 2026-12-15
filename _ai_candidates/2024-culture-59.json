@@ -1,0 +1,25 @@
+{
+  "id": "2024-culture-59",
+  "originalMeaning": "父母把孩子抱起来，孩子便能感受到关爱。",
+  "correctReason": "«на руки»，брать на руки表示抱起来，方向用第四格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«в руки»，常表示拿在手里或掌控。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«в руках»，静态在手中。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«на руках»，适合держать на руках。"
+    }
+  ],
+  "grammarPoints": [
+    "方向搭配",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

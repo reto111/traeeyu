@@ -1,0 +1,25 @@
+{
+  "id": "2022-reading-89",
+  "originalMeaning": "为什么文章说浴室建在湖边很幸运？",
+  "correctReason": "文中提到身体健康又喜欢刺激的人可以在蒸浴后跳进冰窟窿。отличная закалка 指这种冷热变化带来的耐寒锻炼。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "原文没有比较湖水和泳池水的温度。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "文中写的是跳入冰水，没有提到滑冰。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "для всех 把适用范围扩大到所有人，原文明确限定 при условии, что ты здоров。"
+    }
+  ],
+  "grammarPoints": [
+    "条件细节",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

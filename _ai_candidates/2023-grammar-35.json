@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-35",
+  "originalMeaning": "尤拉，别关灯，我要看书。",
+  "correctReason": "«выключай»，读书需要灯光，не выключай用未完成体劝阻关灯。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«включай»，别开灯与目的相反。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«включи»，开灯且为完成体。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«выключи»，多用于提醒别误关。"
+    }
+  ],
+  "grammarPoints": [
+    "否定命令",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

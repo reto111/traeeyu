@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-46",
+  "originalMeaning": "学生的演出十分精彩，仿佛是专业演员在表演。",
+  "correctReason": "«как будто»，как будто引出观众产生的印象。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«что»，会断言真有专业演员，与学生演出语境不合。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«каким»，第五格关系词不能连接该完整分句。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«как бы»，как бы常与假设或担忧语境配合，此处题键取直接比拟。"
+    }
+  ],
+  "grammarPoints": [
+    "假拟比较",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

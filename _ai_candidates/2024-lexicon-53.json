@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-53",
+  "originalMeaning": "有时即便有必要，也很难拒绝别人的请求。",
+  "correctReason": "«в просьбе»，отказать кому в чём说明拒绝某人的何种请求。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«от просьбы»，适合отказаться от。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«к просьбе»，不能补足拒绝的内容。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«с просьбой»，常与обратиться搭配。"
+    }
+  ],
+  "grammarPoints": [
+    "拒绝搭配",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

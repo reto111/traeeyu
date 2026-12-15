@@ -1,0 +1,25 @@
+{
+  "id": "2024-culture-60",
+  "originalMeaning": "鲍里斯正准备出门，一个电话铃声让他停下了。",
+  "correctReason": "«остановил»，остановить кого表示使某人停下脚步。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«оставил»，表示留下或抛下。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«прекратил»，通常接被停止的活动。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«перебил»，常指打断说话。"
+    }
+  ],
+  "grammarPoints": [
+    "近义动词",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-54",
+  "originalMeaning": "牢固的友谊经得住时间和距离的考验。",
+  "correctReason": "«выдержать»，выдержать испытание表示经受住考验。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«задержать»，задержать表示延误或扣留。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«одержать»，常搭配победу。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«поддержать»，表示支持。"
+    }
+  ],
+  "grammarPoints": [
+    "固定搭配",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

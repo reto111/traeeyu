@@ -1,0 +1,25 @@
+{
+  "id": "2023-reading-73",
+  "originalMeaning": "哥哥牺牲后，莉娜作出了什么决定？",
+  "correctReason": "原文直接写道 Лена решила заменить убитого брата。решила 对应题干的 решение，заменить 表示接替哥哥。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "进入莫斯科大学是在战后复员时。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "希腊语是她进入大学后学习的课程。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "文章在叙述战争爆发时交代了进入航校一事，哥哥牺牲后的决定另有明文。"
+    }
+  ],
+  "grammarPoints": [
+    "直接信息",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

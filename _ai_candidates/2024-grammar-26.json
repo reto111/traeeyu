@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-26",
+  "originalMeaning": "这项工作应由经验丰富的人负责。",
+  "correctReason": "«у кого»，у кого есть表示谁拥有经验，回指тот。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«для кого»，表示为了谁。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«кто»，缺领属介词у。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«кому»，第三格不能直接表领有。"
+    }
+  ],
+  "grammarPoints": [
+    "领属结构",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

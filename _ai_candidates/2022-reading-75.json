@@ -1,0 +1,25 @@
+{
+  "id": "2022-reading-75",
+  "originalMeaning": "廖瓦何时遇见两位演员？",
+  "correctReason": "第1篇中，«Во время киносъёмок»，雅尔塔正在拍片，两人正是主演，故在拍摄期间相遇。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Когда те летели в самолёте»，飞机上他睡着了。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Когда те смотрели детектив»，侦探片是二人以前演的。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Во время деловых разговоров»，未与他们谈生意。"
+    }
+  ],
+  "grammarPoints": [
+    "情节推断",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

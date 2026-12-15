@@ -1,24 +1,28 @@
-﻿{
-    "questionId":  "2017-reading-84",
-    "state":  "verified",
-    "originalMeaning":  "瓦维洛夫的收藏品保存在哪？",
-    "correctReason":  "保存在圣彼得堡（当时列宁格勒）的研究所里。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "A. 莫斯科——不对。"
-                              },
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "B. 柏林——不对。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "D. 巴黎——不对。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "地点定位"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "为什么男人们重视胡须？",
+  "correctReason": "因果细节题。由第二段“придавали значение…”定位：胡须是“часть мужского имиджа”；第三段说其主要任务是强调留须者是“мужчина”，末段又以“была и остаётся признаком мужественности”（一直是男子气概的标志）收束。В复现这一结论，直接回答原因。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "无中生有且绝对化。原文未说胡须象征财富；金制假须、胡须税只是个别史实，推不出“всегда”。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "答非所问。托尔斯泰等名人是“胡须属于男性形象”的例证，属现象说明，并非重视胡须的原因。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "与原文相反。第三段明确说没人为了显得“моложе или красивее”（更年轻、更漂亮）而留须。"
+    }
+  ],
+  "grammarPoints": [
+    "因果细节题定位",
+    "原句复现",
+    "例证与论点区分",
+    "反向及绝对化干扰"
+  ],
+  "notes": "",
+  "id": "2017-reading-84",
+  "questionId": "2017-reading-84",
+  "state": "verified"
 }

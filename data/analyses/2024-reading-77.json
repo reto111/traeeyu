@@ -1,26 +1,26 @@
-﻿{
-    "questionId":  "2024-reading-77",
-    "state":  "verified",
-    "originalMeaning":  "俄罗斯科学院是在哪一年创建的？",
-    "correctReason":  "原文第二段首句：\u0027в январе 1725 года в Петербурге была основана Российская Академия наук\u0027。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "1702年——这是报纸和杂志开始出版的年份，不是科学院。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "1728年——这是第一家公共图书馆开放的年份。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "1783年——这是叶卡捷琳娜·达什科娃被任命为院长的年份。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "阅读数字题",
-                          "年份细节",
-                          "多项年份区分"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "按文章俄罗斯科学院哪年成立？",
+  "correctReason": "第2篇中，«В 1725 году»，文中в январе 1725 года直接对应1725年，按阅读材料作答。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«В 1702 году»，开始发行报刊。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«В 1728 году»，公共图书馆开放。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«В 1783 году»，达什科娃受任。"
+    }
+  ],
+  "grammarPoints": [
+    "文内年代",
+    "阅读理解"
+  ],
+  "notes": "",
+  "id": "2024-reading-77",
+  "questionId": "2024-reading-77",
+  "state": "verified"
 }

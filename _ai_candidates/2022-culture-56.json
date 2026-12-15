@@ -1,0 +1,25 @@
+{
+  "id": "2022-culture-56",
+  "originalMeaning": "离开的人祝留下的人一切顺利。",
+  "correctReason": "«Счастливо оставаться!»，Счастливо оставаться是离去者向留下者说的告别语。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Счастливого пути!»，祝出行顺利。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Мягкой посадки!»，祝着陆顺利。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«В добрый час!»，祝启程或开工顺利。"
+    }
+  ],
+  "grammarPoints": [
+    "告别语",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

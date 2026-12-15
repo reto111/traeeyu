@@ -1,0 +1,25 @@
+{
+  "id": "2024-culture-57",
+  "originalMeaning": "应合理安排时间，让学习和休息都有充足时间。",
+  "correctReason": "«его»，хватать чего用第二格，его回指время。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«ему»，第三格指接受者。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«оно»，第一格不能作所需数量。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«им»，第五格。"
+    }
+  ],
+  "grammarPoints": [
+    "无人称数量",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

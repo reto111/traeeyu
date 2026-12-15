@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-30",
+  "originalMeaning": "我们一进森林就凉快起来，仿佛告别了夏日。",
+  "correctReason": "«Как только»，как только与сразу呼应，表示一发生便出现结果。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Стоило»，应说стоило нам войти。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Во время»，后接第二格名词。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«По мере того как»，强调逐渐变化。"
+    }
+  ],
+  "grammarPoints": [
+    "时间紧接",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

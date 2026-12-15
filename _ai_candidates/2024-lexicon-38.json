@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-38",
+  "originalMeaning": "谢苗整个夏天都在写新书，有时连续好几天足不出户。",
+  "correctReason": "«целыми днями»，целыми днями为复数第五格，表示一连数日。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«целого дня»，多与ни одного等限定连用，单日义。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«целых дней»，复数第二格缺支配。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«целым днем»，单数第五格不表达连续多日。"
+    }
+  ],
+  "grammarPoints": [
+    "持续时段",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

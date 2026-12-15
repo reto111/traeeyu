@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-40",
+  "originalMeaning": "影片献给奥运史上最辉煌的篇章之一。",
+  "correctReason": "«одной»，посвящён чему，одной与省略的阴性странице一致。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«одному»，阳性或中性。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«одним»，单数第五格或复数第三格。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«одних»，复数第二格等。"
+    }
+  ],
+  "grammarPoints": [
+    "第三格支配",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

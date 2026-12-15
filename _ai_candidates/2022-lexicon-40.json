@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-40",
+  "originalMeaning": "我们把东西放在姑妈家，她家离车站约五分钟路程。",
+  "correctReason": "«чей»，чей表示姑妈的，性数格随дом取阳性第一格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«чьей»，阴性斜格。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«какой»，表示哪一种。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«которой»，可说дом которой，原空在дом前。"
+    }
+  ],
+  "grammarPoints": [
+    "所属关系",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

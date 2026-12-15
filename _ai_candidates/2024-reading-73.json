@@ -1,0 +1,25 @@
+{
+  "id": "2024-reading-73",
+  "originalMeaning": "谁写信告知安德烈的状况？",
+  "correctReason": "第1篇中，«Незнакомая медсестра»，信中Пишет Вам медсестра说明是素不相识的护士。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Елена Ивановна»，母亲是讲故事者。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Товарищ Андрея»，同事向护士介绍事故。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Родители Андрея»，没有父母写信情节。"
+    }
+  ],
+  "grammarPoints": [
+    "写信人",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

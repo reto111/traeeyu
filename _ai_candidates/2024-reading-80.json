@@ -1,0 +1,25 @@
+{
+  "id": "2024-reading-80",
+  "originalMeaning": "文中说科学院约有多少名院士？",
+  "correctReason": "第2篇中，«Около 900»，около девятисот академиков即约900名院士，按文章统计。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Более 1 000»，超过千人指通讯院士。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Более 1 500»，未给出1500这一院士数。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Около 1 900»，混加两类成员。"
+    }
+  ],
+  "grammarPoints": [
+    "数字对象",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

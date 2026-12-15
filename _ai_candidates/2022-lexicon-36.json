@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-36",
+  "originalMeaning": "妈妈刚要继续走，一声大喊让她停下回头看。",
+  "correctReason": "«пошла было»，пошла было表示动作刚开始就被打断，阴性与мама一致。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«пойдёт»，将来时。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«пойти бы»，表达愿望。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«пошло было»，中性与主语不合。"
+    }
+  ],
+  "grammarPoints": [
+    "бы́ло的用法",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

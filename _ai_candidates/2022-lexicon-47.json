@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-47",
+  "originalMeaning": "毕业后卓娅想报名参加护士培训班。",
+  "correctReason": "«записаться»，записаться на курсы表示本人报名。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«подписать»，签署或给他人订阅。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«выписать»，开具或订购。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«переписаться»，重写或互相通信。"
+    }
+  ],
+  "grammarPoints": [
+    "报名搭配",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

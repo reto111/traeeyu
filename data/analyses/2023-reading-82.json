@@ -1,25 +1,26 @@
-﻿{
-    "questionId":  "2023-reading-82",
-    "state":  "verified",
-    "originalMeaning":  "韦列夏金在战争题材作品中表现的是什么？",
-    "correctReason":  "原文明确说 Он показывал в своих произведениях страдания человека на войне——展示战争中人类的苦难。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "文中没有提到他画敌方将军。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "沙皇的荣耀与财富是他的对立面要的，不是他画的。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "马上的统帅是 19 世纪其他画家的风格。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "对比理解",
-                          "核心观点"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "韦列夏金的战争画表现什么？",
+  "correctReason": "第3篇中，«Страдания человека на войне»，страдания человека概括废墟、泪水和死亡所表现的苦难。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Смерть вражеских генералов»，没有特指敌方将军。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Славу и богатство русского царя»，名利是支持战争者的动机。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Известных полководцев на прекрасных лошадях»，骑马统帅是其他画家的取材。"
+    }
+  ],
+  "grammarPoints": [
+    "画风对照",
+    "阅读理解"
+  ],
+  "notes": "",
+  "id": "2023-reading-82",
+  "questionId": "2023-reading-82",
+  "state": "verified"
 }

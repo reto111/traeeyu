@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-39",
+  "originalMeaning": "凡认识瓦西里的人都很看重他的人品。",
+  "correctReason": "«кто»，все, кто中кто与单数знал呼应。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«которые»，要求复数знали。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«что»，不指人。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«чей»，表所属。"
+    }
+  ],
+  "grammarPoints": [
+    "关系代词",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

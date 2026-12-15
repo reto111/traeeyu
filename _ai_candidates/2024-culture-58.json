@@ -1,0 +1,25 @@
+{
+  "id": "2024-culture-58",
+  "originalMeaning": "将来机器人能代替人从事危险有害的工作。",
+  "correctReason": "«заменить»，заменить кого表示代替某人履行职能。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«изменить»，改变人。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«сменить»，多指接班或更换人员。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«обменяться»，互换需第五格。"
+    }
+  ],
+  "grammarPoints": [
+    "近义动词",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

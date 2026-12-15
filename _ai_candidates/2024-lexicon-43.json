@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-43",
+  "originalMeaning": "从空间站获得的数据让人能判断月球表面特征。",
+  "correctReason": "«полученные»，полученные是复数长尾被动形动词，后置修饰数据。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«получены»，短尾形式另作谓语。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«получающие»，主动式表示数据接收某物。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«получив»，副动词要求数据亲自获得某物。"
+    }
+  ],
+  "grammarPoints": [
+    "被动形动词",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

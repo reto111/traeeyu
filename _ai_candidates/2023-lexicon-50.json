@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-50",
+  "originalMeaning": "薇拉四十多岁时突然决定重新开始学习。",
+  "correctReason": "«за учёбу»，взяться за加第四格表示着手做。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«на учёбу»，常与пойти搭配。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«к учёбе»，可与приступить搭配。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«над учёбой»，可与работать搭配。"
+    }
+  ],
+  "grammarPoints": [
+    "介词支配",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

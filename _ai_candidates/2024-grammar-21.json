@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-21",
+  "originalMeaning": "青春的美好在于它拥有未来。",
+  "correctReason": "«тем, что»，хороша чем用第五格тем，再以что说明优点。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«тому, что»，第三格。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«в том, что»，常接заключается。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«с тем, что»，多与согласен搭配。"
+    }
+  ],
+  "grammarPoints": [
+    "原因说明",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

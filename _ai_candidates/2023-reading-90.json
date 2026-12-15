@@ -1,0 +1,25 @@
+{
+  "id": "2023-reading-90",
+  "originalMeaning": "十八世纪七十年代哪类杂志迅速发展？",
+  "correctReason": "第4篇中，«Сатирические»，расцвет сатирических журналов即讽刺杂志繁荣。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Научно-популярные»，科普刊物在此前提及。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Педагогические»，文中未说教育刊物兴起。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Литературные»，文学杂志在十九世纪居主导地位。"
+    }
+  ],
+  "grammarPoints": [
+    "同义改写",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2022-culture-58",
+  "originalMeaning": "俄罗斯在12月12日庆祝宪法日。",
+  "correctReason": "«12 декабря»，纪念1993年12月12日全民投票通过宪法。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«12 июня»，俄罗斯日。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«4 ноября»，民族团结日。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«7 ноября»，十月革命纪念日。"
+    }
+  ],
+  "grammarPoints": [
+    "俄罗斯节日",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

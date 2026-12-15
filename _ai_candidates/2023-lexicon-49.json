@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-49",
+  "originalMeaning": "四月初城里处处散发春天气息，阳光灿烂。",
+  "correctReason": "«весной»，пахнет чем用第五格，весной在此指春天的气息。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«весны»，第二格。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«весне»，第三或第六格。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«весну»，第四格。"
+    }
+  ],
+  "grammarPoints": [
+    "气味表达",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

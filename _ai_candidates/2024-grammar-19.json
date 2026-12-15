@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-19",
+  "originalMeaning": "得益于现代技术，科学家能提前七小时确定洪水发生时间。",
+  "correctReason": "«за семь часов»，за семь часов до表示距离事件尚有七小时。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«через семь часов»，七小时以后。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«после семи часов»，七小时过后。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«до семи часов»，表示至多七小时或截至七点。"
+    }
+  ],
+  "grammarPoints": [
+    "提前量",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

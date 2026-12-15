@@ -1,0 +1,25 @@
+{
+  "id": "2022-reading-76",
+  "originalMeaning": "库尔恰托夫在哪里度过童年和青年时代？",
+  "correctReason": "第2篇中，«В Симферополе»，成长经历对应辛菲罗波尔，题目问早年而非科研地点。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«В Москве»，莫斯科关联后期工作。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«В Обнинске»，奥布宁斯克关联电站。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«В Ленинграде»，列宁格勒关联科研。"
+    }
+  ],
+  "grammarPoints": [
+    "传记地点",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

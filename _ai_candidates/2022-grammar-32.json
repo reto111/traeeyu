@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-32",
+  "originalMeaning": "为了保持健康，你需要过健康的生活。",
+  "correctReason": "«вести»，вести образ жизни表示过某种生活。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«водить»，常指带领或驾驶。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«нести»，指负担或携带。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«носить»，指穿戴或经常携带。"
+    }
+  ],
+  "grammarPoints": [
+    "固定搭配",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

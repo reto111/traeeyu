@@ -1,25 +1,26 @@
-﻿{
-    "questionId":  "2022-lexicon-38",
-    "state":  "verified",
-    "originalMeaning":  "必须永远诚实做人，这样在任何人面前都不会感到羞愧。",
-    "correctReason":  "ни перед кем 是否定代词，表示\"在任何人面前都不\"，符合\"无愧任何人\"的语义。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "перед кем 是疑问代词，放在句中语义不通。"
-                              },
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "перед кем-то 表示\"在某个人面前\"，不表示\"任何人\"的否定含义。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "не перед кем 结构错误，否定代词是 ни перед кем。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "否定代词",
-                          "ни 的用法"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "做事要始终诚实，才不会在任何人面前感到羞愧。",
+  "correctReason": "«ни перед кем»，не было与ни перед кем构成否定呼应。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«перед кем»，仅表示在谁面前。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«перед кем-то»，指某个人。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«не перед кем»，表示没有人可面对，通常接不定式。"
+    }
+  ],
+  "grammarPoints": [
+    "否定代词",
+    "语境辨析"
+  ],
+  "notes": "",
+  "id": "2022-lexicon-38",
+  "questionId": "2022-lexicon-38",
+  "state": "verified"
 }

@@ -1,25 +1,26 @@
-﻿{
-    "questionId":  "2022-reading-79",
-    "state":  "verified",
-    "originalMeaning":  "战后库尔恰托夫致力于什么？",
-    "correctReason":  "战后他主要致力于和平利用核能（мирному использованию атомной энергии）。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "新建化学研究所文中未提及。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "在伊奥费院士实验室是战前经历。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "选项D原文表述断裂不完整。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "阅读理解",
-                          "战后活动"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "战后，库尔恰托夫把大量精力和才华投入到哪项事业中？",
+  "correctReason": "题干用 после войны 限定时间。文中将战后工作概括为 мирное использование атомной энергии，即和平利用原子能。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "文章未将新建化学研究所列为这段工作的目标。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "在约费院士的实验室工作属于早期科研经历。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "原文举的是首座核电站，选项却写成了世界上第一座发电站，漏掉了关键限定。"
+    }
+  ],
+  "grammarPoints": [
+    "战后工作",
+    "阅读理解"
+  ],
+  "notes": "",
+  "id": "2022-reading-79",
+  "questionId": "2022-reading-79",
+  "state": "verified"
 }

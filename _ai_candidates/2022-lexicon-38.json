@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-38",
+  "originalMeaning": "做事要始终诚实，才不会在任何人面前感到羞愧。",
+  "correctReason": "«ни перед кем»，не было与ни перед кем构成否定呼应。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«перед кем»，仅表示在谁面前。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«перед кем-то»，指某个人。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«не перед кем»，表示没有人可面对，通常接不定式。"
+    }
+  ],
+  "grammarPoints": [
+    "否定代词",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

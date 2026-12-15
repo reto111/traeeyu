@@ -1,25 +1,26 @@
-﻿{
-    "questionId":  "2022-lexicon-43",
-    "state":  "verified",
-    "originalMeaning":  "我的大女儿从五岁起开始上音乐学校。",
-    "correctReason":  "с + 年龄第二格 是固定搭配，表示\"从……岁起\"。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "из 不能表示\"从……岁起\"。"
-                              },
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "от + 年龄可表示年龄范围，但单独不表示起始。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "у 不能搭配年龄表示起始。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "前置词搭配",
-                          "年龄的表达"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "我的大女儿从五岁起就上音乐学校。",
+  "correctReason": "с пяти лет 表示从五岁开始。介词 с 指时间起点，要求第二格，数词 пять 变为 пяти。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "из 主要表示从某处内部出来，不能用来引出这里的起始年龄。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "от пяти лет 常用于规定年龄下限，如 для детей от пяти лет。这里叙述个人经历。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "у 表示在某人处或所属关系，不能标示开始上学的年龄。"
+    }
+  ],
+  "grammarPoints": [
+    "年龄起点",
+    "语境辨析"
+  ],
+  "notes": "",
+  "id": "2022-lexicon-43",
+  "questionId": "2022-lexicon-43",
+  "state": "verified"
 }

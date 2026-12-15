@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-35",
+  "originalMeaning": "叶莲娜有一套自己的三居室，面积九十平方米。",
+  "correctReason": "«площадью»，площадью加数值作后置定语说明面积。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«площадь»，第一格需另起判断。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«с площади»，表示从广场或面积中。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«на площади»，表处所。"
+    }
+  ],
+  "grammarPoints": [
+    "特征第五格",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

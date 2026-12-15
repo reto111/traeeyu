@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-34",
+  "originalMeaning": "新年是欢乐美好且人人喜爱的节日。",
+  "correctReason": "«всеми»，любимый为被动意义，喜爱者用第五格всеми。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«все»，第一格。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«всех»，第二或第四格。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«всем»，第三格。"
+    }
+  ],
+  "grammarPoints": [
+    "被动施事",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

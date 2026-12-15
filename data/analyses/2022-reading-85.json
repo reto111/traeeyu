@@ -1,25 +1,26 @@
-﻿{
-    "questionId":  "2022-reading-85",
-    "state":  "verified",
-    "originalMeaning":  "这篇文章的主题是什么？",
-    "correctReason":  "文章围绕\"现代社会中的女性\"展开讨论，多位读者发表看法，编辑部最后也说继续讨论该话题。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "只谈了工作成功，不全面。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "母子关系只是例子，不是主题。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "\"女性世纪\"是预测，不是讨论主题。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "阅读理解",
-                          "文章主旨"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "文章讨论什么？",
+  "correctReason": "第3篇中，«О женщинах в современном обществе»，结尾点题Женщины в современном обществе，涉及家庭和职业选择。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Об успехах женщин в работе»，只涉及职业成就。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«О матерях и детях»，母子关系过窄。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«О веке женщин»，女性世纪仅一人提及。"
+    }
+  ],
+  "grammarPoints": [
+    "主旨",
+    "阅读理解"
+  ],
+  "notes": "",
+  "id": "2022-reading-85",
+  "questionId": "2022-reading-85",
+  "state": "verified"
 }

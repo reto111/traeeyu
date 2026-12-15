@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-34",
+  "originalMeaning": "即使在这张老黑白照片上也看得出祖母的眼睛因幸福而闪亮。",
+  "correctReason": "«от»，от счастья表示幸福引发的外在表现。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«с»，с常见于с испугу等习语。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«из»，из常表行为动机。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«из-за»，常表造成不良后果的原因。"
+    }
+  ],
+  "grammarPoints": [
+    "情感原因",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

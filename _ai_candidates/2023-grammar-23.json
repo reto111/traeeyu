@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-23",
+  "originalMeaning": "两人进了房间，一个高个男子和一个约五岁的男孩。",
+  "correctReason": "«двое»，двое可独立指两个男性，破折号后说明身份。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«два»，通常需补名词。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«оба»，指已知的双方。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«две»，阴性数词。"
+    }
+  ],
+  "grammarPoints": [
+    "集合数词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

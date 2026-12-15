@@ -1,0 +1,25 @@
+{
+  "id": "2023-culture-58",
+  "originalMeaning": "1958年《日瓦戈医生》的作者帕斯捷尔纳克获诺贝尔文学奖。",
+  "correctReason": "«Пастернак»，作品作者和1958年获奖者均为帕斯捷尔纳克。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Бунин»，布宁1933年获奖。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Шолохов»，肖洛霍夫1965年获奖。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Солженицын»，索尔仁尼琴1970年获奖。"
+    }
+  ],
+  "grammarPoints": [
+    "文学史",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

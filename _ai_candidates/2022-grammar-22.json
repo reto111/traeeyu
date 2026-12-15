@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-22",
+  "originalMeaning": "病人每四小时服一次药。",
+  "correctReason": "«каждые»，через каждые четыре часа表示反复间隔，修饰整个数量短语。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«каждый»，阳性单数适合каждый час。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«каждое»，中性单数。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«каждого»，阳性单数第二格。"
+    }
+  ],
+  "grammarPoints": [
+    "间隔时间",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

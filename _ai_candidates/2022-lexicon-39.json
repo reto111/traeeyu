@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-39",
+  "originalMeaning": "我相信我们会克服人生路上遇到的一切困难。",
+  "correctReason": "«которые»，трудности是встретятся的主语，用复数第一格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«которых»，第二格或有生第四格。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«которыми»，第五格缺支配。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«с которыми»，需改为мы встретимся。"
+    }
+  ],
+  "grammarPoints": [
+    "关系代词",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

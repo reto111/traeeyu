@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-37",
+  "originalMeaning": "今天能做的事绝不应拖到明天。",
+  "correctReason": "«откладывать»，не следует接不定式，никогда表一贯原则，选未完成体。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«отложить»，侧重一次推迟。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«откладывай»，未完成体命令式。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«отложи»，完成体命令式。"
+    }
+  ],
+  "grammarPoints": [
+    "一般性劝告",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

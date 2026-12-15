@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-48",
+  "originalMeaning": "学校应当培养孩子热爱劳动。",
+  "correctReason": "«в детях»，воспитание в ком чего中любви是培养内容，в детях指出对象。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«детей»，会使两个第二格关系不清。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«детям»，第三格缺支配。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«детьми»，表示孩子是施事。"
+    }
+  ],
+  "grammarPoints": [
+    "情感培养",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

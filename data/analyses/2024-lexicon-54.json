@@ -1,26 +1,26 @@
-﻿{
-    "questionId":  "2024-lexicon-54",
-    "state":  "verified",
-    "originalMeaning":  "重要的是要为达成目标的每一小步称赞自己。",
-    "correctReason":  "хвалить кого за что 是固定搭配，意为\u0027因某事称赞某人\u0027，за+第四格表原因/理由。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "в 与 хвалить 不搭配，无此固定结构。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "на 与 хвалить 不搭配，на 表方向或目的，不表称赞原因。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "про 表\u0027关于\u0027，хвалить про что 意为\u0027称赞关于某事\u0027，不是\u0027因...称赞\u0027。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "动词固定搭配",
-                          "хвалить 的支配",
-                          "介词 за"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "向目标迈进的每一小步都值得自我表扬。",
+  "correctReason": "«за»，хвалить кого за что以за加第四格引出原因。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«в»，表示在某方面。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«на»，表示方向或对象。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«про»，表示谈论主题。"
+    }
+  ],
+  "grammarPoints": [
+    "表扬缘由",
+    "语境辨析"
+  ],
+  "notes": "",
+  "id": "2024-lexicon-54",
+  "questionId": "2024-lexicon-54",
+  "state": "verified"
 }

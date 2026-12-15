@@ -1,0 +1,25 @@
+{
+  "id": "2024-reading-85",
+  "originalMeaning": "墓碑上的话出自谁？",
+  "correctReason": "第3篇中，«Нине»，слова Нины直接表明题词出自妮娜。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Князю Чавчавадзе»，父亲没有题词。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Святому Давиду»，圣大卫是山名的一部分。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Грибоедову»，丈夫是题词诉说的对象。"
+    }
+  ],
+  "grammarPoints": [
+    "所属关系",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

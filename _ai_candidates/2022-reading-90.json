@@ -1,0 +1,25 @@
+{
+  "id": "2022-reading-90",
+  "originalMeaning": "文中建议洗浴时喝什么？",
+  "correctReason": "第4篇中，«Чай и квас»，末段列出绿茶或草药茶以及格瓦斯。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Водку и сок»，伏特加属酒类。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Кофе и шампанское»，香槟属酒类。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Пиво и воду с мёдом»，啤酒属酒类，蜂蜜用于调香。"
+    }
+  ],
+  "grammarPoints": [
+    "并列信息",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

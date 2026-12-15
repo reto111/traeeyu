@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-48",
+  "originalMeaning": "人们常在山上发现漂亮的绿石头，用它们制作精美花瓶。",
+  "correctReason": "«из которых»，делать из чего表示用某材料制成，которых回指石头。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«которые»，直接宾语已有вазы。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«от которых»，表示起点或分离。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«через которые»，表示穿过或借助渠道。"
+    }
+  ],
+  "grammarPoints": [
+    "材料来源",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

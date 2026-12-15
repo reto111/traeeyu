@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-44",
+  "originalMeaning": "还不到两分钟，桌子就摆好了。",
+  "correctReason": "«двух минут»，не прошло и后时间量用第二格двух минут。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«на две минуты»，表示安排多久。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«к двум минутам»，表示到某时。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«двумя минутами»，第五格常与раньше搭配。"
+    }
+  ],
+  "grammarPoints": [
+    "否定数量",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

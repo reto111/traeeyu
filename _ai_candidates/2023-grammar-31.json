@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-31",
+  "originalMeaning": "在同意您的建议之前，我得和同事谈谈。",
+  "correctReason": "«согласиться»，прежде чем接同主体不定式，согласиться с表示同意。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«согласен»，短尾缺主语。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«согласны»，复数短尾。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«согласился»，过去时与待做之事不合。"
+    }
+  ],
+  "grammarPoints": [
+    "不定式从句",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

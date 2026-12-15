@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-54",
+  "originalMeaning": "向目标迈进的每一小步都值得自我表扬。",
+  "correctReason": "«за»，хвалить кого за что以за加第四格引出原因。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«в»，表示在某方面。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«на»，表示方向或对象。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«про»，表示谈论主题。"
+    }
+  ],
+  "grammarPoints": [
+    "表扬缘由",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

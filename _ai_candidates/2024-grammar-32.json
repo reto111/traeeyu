@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-32",
+  "originalMeaning": "演出时不应该大声说话。",
+  "correctReason": "«следует»，не следует加不定式表示一般规范。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«следуешь»，第二人称单数。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«следуют»，第三人称复数。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«следуя»，副动词。"
+    }
+  ],
+  "grammarPoints": [
+    "无人称句",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

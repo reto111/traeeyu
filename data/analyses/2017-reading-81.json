@@ -1,24 +1,28 @@
-﻿{
-    "questionId":  "2017-reading-81",
-    "state":  "verified",
-    "originalMeaning":  "尼古拉·瓦维洛夫是做什么的？",
-    "correctReason":  "遗传学家、植物学家，研究农作物的起源，收集世界各地的农作物品种。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "A. 物理学家——不对。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "C. 文学家——不对。"
-                              },
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "选项 B \u002733岁\u0027——问的是瓦维洛夫的职业身份（遗传学家），不是年龄。选项故意混淆年龄和职业两个不同的问题维度。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "人物身份"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "约翰·罗伊把后来创下世界纪录的胡子留了多久？",
+  "correctReason": "首段给出起止时间：1939年开始отращивать усы，到1984年已达1米89厘米。计算1984－1939＝45，故留须时间为45年，对应Г。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "“5年”误取“5米33厘米”中的数字；该数据是最长борода的长度，属于挪威人Лангсет，并非留须年数。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "“33年”也来自“5米33厘米”，同样把他人胡须长度中的数字错当成本题时长。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "“39年”误把起始年份1939中的“39”当作年数；1939只表示开始留须的时间。"
+    }
+  ],
+  "grammarPoints": [
+    "时间信息定位",
+    "年份差计算",
+    "数字干扰项辨析",
+    "人物与事实对应"
+  ],
+  "notes": "",
+  "id": "2017-reading-81",
+  "questionId": "2017-reading-81",
+  "state": "verified"
 }

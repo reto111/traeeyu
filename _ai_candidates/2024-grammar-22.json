@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-22",
+  "originalMeaning": "各国政府将审议这个问题。",
+  "correctReason": "«рассмотрен»，будет加阳性短尾被动形动词，政府用第五格表示施事。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«рассмотренный»，长尾第一格多作定语。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«рассматривать»，主动式使问题成为审议者。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«рассмотренным»，长尾第五格强调状态，非本句常规被动式。"
+    }
+  ],
+  "grammarPoints": [
+    "被动语态",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

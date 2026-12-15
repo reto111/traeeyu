@@ -1,25 +1,26 @@
-﻿{
-    "questionId":  "2022-reading-90",
-    "state":  "verified",
-    "originalMeaning":  "桑拿中建议喝什么？",
-    "correctReason":  "原文提到应喝不含酒精的清凉饮料，如茶、克瓦斯。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "伏特加是酒精饮料，不能喝。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "咖啡和香槟都不适合。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "啤酒也是酒精饮料。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "阅读理解",
-                          "文化常识"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "文中建议洗浴时喝什么？",
+  "correctReason": "第4篇中，«Чай и квас»，末段列出绿茶或草药茶以及格瓦斯。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Водку и сок»，伏特加属酒类。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Кофе и шампанское»，香槟属酒类。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Пиво и воду с мёдом»，啤酒属酒类，蜂蜜用于调香。"
+    }
+  ],
+  "grammarPoints": [
+    "并列信息",
+    "阅读理解"
+  ],
+  "notes": "",
+  "id": "2022-reading-90",
+  "questionId": "2022-reading-90",
+  "state": "verified"
 }

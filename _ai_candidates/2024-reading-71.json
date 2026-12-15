@@ -1,0 +1,25 @@
+{
+  "id": "2024-reading-71",
+  "originalMeaning": "安妮娅为何搬去别的城市？",
+  "correctReason": "第1篇中，«Она вышла замуж»，после того как вышла замуж点明婚后迁居。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Она нашла новую работу»，工作变动未提。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Она хотела забыть прошлое»，没有逃避过去的情节。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Она поступила в медицинское училище»，她留在家乡读医校。"
+    }
+  ],
+  "grammarPoints": [
+    "开头交代",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

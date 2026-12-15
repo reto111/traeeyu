@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-37",
+  "originalMeaning": "如果你能扶盲人过街，请停下来帮一把。",
+  "correctReason": "«перевести»，перевести кого через улицу表示领某人过街。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«перейти»，表示自己穿过街道。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«перенести»，表示抱或背过去。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«перевезти»，表示用交通工具送过。"
+    }
+  ],
+  "grammarPoints": [
+    "运动动词",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

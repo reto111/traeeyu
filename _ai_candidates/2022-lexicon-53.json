@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-53",
+  "originalMeaning": "萨沙为考研整天学习。",
+  "correctReason": "«занимается»，заниматься可独立表示用功学习，целыми днями说明时长。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«учит»，通常要说学习什么或教谁。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«проходит»，缺所学课程。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«изучает»，缺研究对象。"
+    }
+  ],
+  "grammarPoints": [
+    "不及物动词",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

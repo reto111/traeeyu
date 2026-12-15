@@ -1,0 +1,25 @@
+{
+  "id": "2023-reading-78",
+  "originalMeaning": "他27年共跑了多远的马拉松？",
+  "correctReason": "第2篇中，«Около 8 тысяч километров»，около восьми тысяч直接给出累计约八千公里。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Около 42 тысяч километров»，42是单场约数。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Около 78 тысяч километров»，78是年龄。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Около 179 тысяч километров»，179是场次。"
+    }
+  ],
+  "grammarPoints": [
+    "数值定位",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

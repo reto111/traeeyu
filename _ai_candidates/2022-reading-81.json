@@ -1,0 +1,25 @@
+{
+  "id": "2022-reading-81",
+  "originalMeaning": "格列奇科的母亲每晚担心什么？",
+  "correctReason": "第3篇中，«О работе на заводе»，她担心工厂是否出事，退休后才睡得安稳。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«О жизни на пенсии»，退休使她放松。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«О безопасности сына»，没有提到担心儿子。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«О домашнем хозяйстве»，家务是讨论背景。"
+    }
+  ],
+  "grammarPoints": [
+    "细节定位",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

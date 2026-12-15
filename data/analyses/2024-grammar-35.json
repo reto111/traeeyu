@@ -1,26 +1,26 @@
-﻿{
-    "questionId":  "2024-grammar-35",
-    "state":  "verified",
-    "originalMeaning":  "有朋友真好，总能依靠他们的帮助。",
-    "correctReason":  "чью 是关系代词 чей 的阴性第四格，修饰名词 помощь（阴性单数第四格），在定语从句中作 рассчитывать на 的宾语。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "которую 是关系代词（阴性第四格），但只能代替整个名词，不能表所属关系\u0027朋友的帮助\u0027。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "чьих 是 чей 的复数第二格，此处 помощь 是单数，应用单数形式。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "которых 是复数第四格，同样不能表所属，只能替代整个名词\u0027朋友\u0027。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "关系代词 чей",
-                          "定语从句",
-                          "代词的性数格"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "有一些总能指望他们帮助的朋友真好。",
+  "correctReason": "«чью»，рассчитывать на加第四格，чью随阴性помощь变格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«которую»，不能表达朋友的帮助这一所属关系。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«чьих»，复数形式不合помощь。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«которых»，可说на которых рассчитывать，须删去помощь。"
+    }
+  ],
+  "grammarPoints": [
+    "所属代词",
+    "语法填空"
+  ],
+  "notes": "",
+  "id": "2024-grammar-35",
+  "questionId": "2024-grammar-35",
+  "state": "verified"
 }

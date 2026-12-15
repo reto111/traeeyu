@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-24",
+  "originalMeaning": "音乐会迟到了，好在我们在公园里逛得很开心。",
+  "correctReason": "«зато»，зато引出弥补前一遗憾的好事。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«то»，常与если搭配。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«что»，引出说明。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«как»，表方式或比较。"
+    }
+  ],
+  "grammarPoints": [
+    "补偿转折",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

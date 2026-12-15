@@ -1,0 +1,25 @@
+{
+  "id": "2022-reading-86",
+  "originalMeaning": "俄国人按传统对谁说洗浴愉快？",
+  "correctReason": "第4篇中，«Выходящему из ванной человеку»，首句выходящего指洗完走出浴室的人。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Желающему посетить баню»，还没去洗。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Входящему в ванную человеку»，刚进入。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Принимающему душ человеку»，正在冲澡。"
+    }
+  ],
+  "grammarPoints": [
+    "习俗时点",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

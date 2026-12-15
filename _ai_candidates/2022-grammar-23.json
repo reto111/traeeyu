@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-23",
+  "originalMeaning": "姐姐很执着，能一连几小时解同一道题。",
+  "correctReason": "«решать»，способна接不定式，часами突出解题过程。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«решает»，现在时变位。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«решит»，将来时变位。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«решить»，强调解出结果。"
+    }
+  ],
+  "grammarPoints": [
+    "动词体",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

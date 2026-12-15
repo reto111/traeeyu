@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-32",
+  "originalMeaning": "玛莎跑遍全城书店也没找到所需词典。",
+  "correctReason": "«обошла»，обойти все магазины表示逐一走遍，可直接接第四格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«пришла»，到达需в。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«перешла»，表示越过。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«зашла»，顺路进去需в。"
+    }
+  ],
+  "grammarPoints": [
+    "运动前缀",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

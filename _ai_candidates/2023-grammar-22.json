@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-22",
+  "originalMeaning": "维克托·安德烈耶维奇从事外交多年后举家回国。",
+  "correctReason": "«Проведя»，провести много лет表示度过多年，проведя表先于回国。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Пройдя»，偏指走过或经历路程。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Проводя»，强调同时进行。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Проходя»，表示正在经过。"
+    }
+  ],
+  "grammarPoints": [
+    "完成体副动词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

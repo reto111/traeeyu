@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-21",
+  "originalMeaning": "只要愿意，人人都能在人生中取得巨大成就。",
+  "correctReason": "«При»，при желании表示在有意愿的条件下。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«В»，表示处在愿望之中。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«О»，表示谈及意愿。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«На»，常接活动或场所。"
+    }
+  ],
+  "grammarPoints": [
+    "条件介词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

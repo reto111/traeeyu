@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-50",
+  "originalMeaning": "这一项目既以城市发展规划为基础，也体现对环境的关切。",
+  "correctReason": "«В основе»，в основе чего лежит что说明某事物的基础。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«За основу»，与брать搭配。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«На основе»，表示依据某物做事。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«В основу»，与положить搭配。"
+    }
+  ],
+  "grammarPoints": [
+    "固定结构",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

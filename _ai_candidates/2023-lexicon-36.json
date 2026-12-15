@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-36",
+  "originalMeaning": "市中心大街上安装了新路标。",
+  "correctReason": "«установили»，不指明安装者，用过去时复数，знак为宾语。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«установил»，缺阳性施事。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«установило»，缺中性施事。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«установит»，单数将来时无施事。"
+    }
+  ],
+  "grammarPoints": [
+    "不定人称句",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

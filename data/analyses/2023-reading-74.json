@@ -1,25 +1,26 @@
-﻿{
-    "questionId":  "2023-reading-74",
-    "state":  "verified",
-    "originalMeaning":  "为什么安德烈·伊万诺维奇叫莉娜胆小鬼？",
-    "correctReason":  "莉娜考试时一次次让别人先考，最后教授自己出来叫她。教授看到的表象是她怕考试，戏称她 трусиха。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "原文说她来了，只是让别人先考。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "莉娜在前线一样紧张是她内心感受，教授看到的不是这个。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "原文没说选不出题目。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "理解推断",
-                          "表象 vs 真相"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "教授为什么叫她胆小鬼？",
+  "correctReason": "第1篇中，«Лена боялась экзамена и сдавала последней»，她害怕考试而不断让别人先考，最后才被叫进去。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Лена не пришла на экзамен из-за страха»，她参加了考试。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Лена волновалась на экзамене, как на фронте»，文中说前线也没这么紧张。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Лена долго не могла выбрать билет на экзамене»，耽搁发生在进门前。"
+    }
+  ],
+  "grammarPoints": [
+    "行为动机",
+    "阅读理解"
+  ],
+  "notes": "",
+  "id": "2023-reading-74",
+  "questionId": "2023-reading-74",
+  "state": "verified"
 }

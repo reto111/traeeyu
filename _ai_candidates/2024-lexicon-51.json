@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-51",
+  "originalMeaning": "布宁描写作品人物时总是注重细节。",
+  "correctReason": "«к деталям»，внимателен к加第三格说明关注对象。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«на детали»，适用于обратить внимание на。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«для деталей»，表示用途。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«с деталями»，表示伴随。"
+    }
+  ],
+  "grammarPoints": [
+    "形容词支配",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

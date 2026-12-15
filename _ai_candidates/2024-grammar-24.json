@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-24",
+  "originalMeaning": "老师叫我们明天四点来答疑。",
+  "correctReason": "«чтобы»，сказал нам, чтобы…пришли转述指令，过去时形式可指明天。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«что»，陈述明天到来应改用将来时。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«если»，表条件。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«когда»，表时间。"
+    }
+  ],
+  "grammarPoints": [
+    "间接命令",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

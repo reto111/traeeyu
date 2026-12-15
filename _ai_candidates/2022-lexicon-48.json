@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-48",
+  "originalMeaning": "他觉得这座城市和故乡莫斯科出奇地像。",
+  "correctReason": "«похожим»，показаться后用第五格，город为阳性，похожим на表示像。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«похож»，阳性短尾。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«похожей»，阴性第五格。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«похоже»，中性短尾或副词。"
+    }
+  ],
+  "grammarPoints": [
+    "表语第五格",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

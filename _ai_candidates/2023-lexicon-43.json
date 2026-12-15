@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-43",
+  "originalMeaning": "这项任务比乍看起来复杂得多。",
+  "correctReason": "«чем»，более сложная后用чем引出比较基准。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«что»，引结果。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«как»，用于同等比较。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«как будто»，表仿佛。"
+    }
+  ],
+  "grammarPoints": [
+    "比较结构",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

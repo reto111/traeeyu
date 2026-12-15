@@ -1,0 +1,25 @@
+{
+  "id": "2022-reading-74",
+  "originalMeaning": "廖瓦在哪里度过了愉快的假期？",
+  "correctReason": "文末塔季扬娜揭晓了地点，Он был в Ялте, на киносъёмках，说明廖瓦在雅尔塔的电影拍摄现场度假。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "意大利是叙述者猜测柳丝卡会推荐的地方。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "希腊同样只是叙述者的猜想。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "文中没有提到廖瓦去彼得堡度假。"
+    }
+  ],
+  "grammarPoints": [
+    "结尾揭示",
+    "阅读理解"
+  ],
+  "notes": "原卷漏写过去时末尾的 л，已补为 отдохнул。",
+  "state": "draft"
+}

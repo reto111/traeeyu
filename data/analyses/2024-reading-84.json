@@ -1,26 +1,26 @@
-﻿{
-    "questionId":  "2024-reading-84",
-    "state":  "verified",
-    "originalMeaning":  "格里博耶多夫去世时尼娜多大年纪？",
-    "correctReason":  "原文倒数第三段：\u0027Нине было в это время только семнадцать лет\u0027。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "22岁——格里博耶多夫第一次来提夫利斯时尼娜11岁，后来过了几年重逢。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "28岁——原文说尼娜在丈夫死后又活了30年，与去世时年龄不符。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "30岁——同样与原文直接说的\u0027十七岁\u0027不符。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "阅读数字题",
-                          "年龄细节",
-                          "原文直接引用"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "丈夫去世时妮娜几岁？",
+  "correctReason": "第3篇中，«17»，墓碑题词后写着только семнадцать лет，即17岁。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«22»，22是婚礼日期中的日数。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«28»，1828为婚礼年份。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«30»，30是此后又生活的年数。"
+    }
+  ],
+  "grammarPoints": [
+    "年龄定位",
+    "阅读理解"
+  ],
+  "notes": "",
+  "id": "2024-reading-84",
+  "questionId": "2024-reading-84",
+  "state": "verified"
 }

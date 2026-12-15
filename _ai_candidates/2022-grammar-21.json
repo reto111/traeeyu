@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-21",
+  "originalMeaning": "青年进了化学系，在那里写了第一篇论文。",
+  "correctReason": "«где»，写作发生在系里，用где回指地点。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«куда»，表示去向。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«в котором»，系用на факультете。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«на который»，表示进入的目标。"
+    }
+  ],
+  "grammarPoints": [
+    "地点从句",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

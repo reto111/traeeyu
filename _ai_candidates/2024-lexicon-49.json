@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-49",
+  "originalMeaning": "外科医生让失明二十年的人重见光明。",
+  "correctReason": "«видевшему»，видевшему与человеку同为第三格，не加未完成体表示过去长期看不见。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«увидевшему»，完成体表示一次未看到。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«видящему»，现在时不突出术前已结束的状态。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«увиденному»，被动表示没有被看见。"
+    }
+  ],
+  "grammarPoints": [
+    "过去主动形动词",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

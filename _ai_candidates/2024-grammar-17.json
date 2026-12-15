@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-17",
+  "originalMeaning": "救护车从身旁疾驰而过，正把病人送往医院。",
+  "correctReason": "«везла»，везла表示过去正在单向运送，与проехала同一场景。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«возила»，多次或往返运送。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«возит»，现在时且不定向。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«повезет»，表示将开始运送。"
+    }
+  ],
+  "grammarPoints": [
+    "定向运动",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

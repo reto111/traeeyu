@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-36",
+  "originalMeaning": "知识无穷，人总有东西可学。",
+  "correctReason": "«есть чему»，есть чему учиться表示有可学之处，учиться支配第三格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«чему»，缺存在谓语есть。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«ничему»，需否定谓语。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«нечему»，表示无可学习，与前句相反。"
+    }
+  ],
+  "grammarPoints": [
+    "存在句",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

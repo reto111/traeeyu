@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-25",
+  "originalMeaning": "我特别喜欢清晨，城市刚随曙光苏醒。",
+  "correctReason": "«когда»，часы是时间先行词，从句缺时间状语。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«если»，表条件。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«какой»，单数不合часы。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«которые»，从句不缺主宾语。"
+    }
+  ],
+  "grammarPoints": [
+    "时间关系词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

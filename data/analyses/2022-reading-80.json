@@ -1,25 +1,26 @@
-﻿{
-    "questionId":  "2022-reading-80",
-    "state":  "verified",
-    "originalMeaning":  "为什么第104号元素叫库尔恰托夫ium？",
-    "correctReason":  "该元素是为纪念库尔恰托夫的科学贡献而以他的名字命名的。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "元素不是库尔恰托夫发现的，是以他命名的。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "选项C原文表述断裂不完整。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "选项D原文表述断裂不完整。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "阅读理解",
-                          "元素命名"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "按文中说法，第104号元素为什么取名为 Курчатовий？",
+  "correctReason": "末段写到 названный так в его честь，意为“为纪念他而这样命名”。в его честь 对应选项中的 в честь И.В. Курчатова。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "открытый учениками 表明文中将发现归于他的学生。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "при помощи 表示在他帮助下，文中没有说他直接协助了这项发现。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "по предложению 表示由他提议，原文只交代了命名的纪念意义。"
+    }
+  ],
+  "grammarPoints": [
+    "纪念命名",
+    "阅读理解"
+  ],
+  "notes": "第104号据阅读末段补入。Курчатовий 为本文采用的历史称法。",
+  "id": "2022-reading-80",
+  "questionId": "2022-reading-80",
+  "state": "verified"
 }

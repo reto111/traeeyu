@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-26",
+  "originalMeaning": "求学期间我们了解了很多俄罗斯及其文化的知识。",
+  "correctReason": "«многое»，многое泛指许多事情，作узнали的直接宾语。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«многого»，第二格无支配依据。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«многих»，多指许多人。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«многие»，复数需要明确的指称对象。"
+    }
+  ],
+  "grammarPoints": [
+    "代词名词化",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

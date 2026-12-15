@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-29",
+  "originalMeaning": "尤利娅还没来得及向同事告别，列车就开了。",
+  "correctReason": "«как»，не успела…как表示前事未及完成后事已发生。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«когда»，普通时间连接。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«после того как»，表示前事已完成。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«пока»，表示持续期间。"
+    }
+  ],
+  "grammarPoints": [
+    "紧接动作",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

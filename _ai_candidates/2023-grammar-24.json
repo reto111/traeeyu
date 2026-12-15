@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-24",
+  "originalMeaning": "有人可以商量，问题就更容易解决。",
+  "correctReason": "«с кем»，советоваться с кем要求с加第五格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«кого»，缺介词且格不对。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«кому»，表示有谁去商量。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«о ком»，表示商量的对象或话题。"
+    }
+  ],
+  "grammarPoints": [
+    "存在结构",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2022-reading-85",
+  "originalMeaning": "文章讨论什么？",
+  "correctReason": "第3篇中，«О женщинах в современном обществе»，结尾点题Женщины в современном обществе，涉及家庭和职业选择。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Об успехах женщин в работе»，只涉及职业成就。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«О матерях и детях»，母子关系过窄。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«О веке женщин»，女性世纪仅一人提及。"
+    }
+  ],
+  "grammarPoints": [
+    "主旨",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

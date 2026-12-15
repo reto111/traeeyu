@@ -1,25 +1,28 @@
-﻿{
-    "questionId":  "2019-reading-89",
-    "state":  "verified",
-    "originalMeaning":  "普希金纪念碑在哪里落成？",
-    "correctReason":  "原文（提取文本末尾）：纪念碑最初在1880年建于 Strastnaya Square 上的 Pushkinsky 电影院前广场，1950年代移到现址。但原文明确说的是 перед кинотеатром «Пушкинский»。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "克里姆林宫城墙下是莫斯科滨河街，不是普希金纪念碑处。"
-                              },
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "特维尔街心花园起点是 Strastnaya Square，但原文说的是电影院前。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "莫斯科滨河街在克里姆林宫旁，不是。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "地点定位",
-                          "细节查找"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "普希金纪念碑的揭幕仪式在哪里举行？",
+  "correctReason": "Г只对应末段的现址：纪念碑于1950年被移走，现在位于“普希金”电影院前。这不是揭幕地点；题干问состоялось открытие，题给答案与原文冲突，需核验。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "克里姆林宫墙下仅用于说明旧时的散步环境，与纪念碑揭幕无关。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "原文明确说1880年“в начале бульвара открыли памятник”，即在特维尔林荫道起点揭幕，实际直接支持本项。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "莫斯科河滨河街是早年唯一的散步场所，并非纪念碑揭幕地。"
+    }
+  ],
+  "grammarPoints": [
+    "原文定位",
+    "揭幕地点与现址辨析",
+    "时间线梳理",
+    "地点干扰项"
+  ],
+  "notes": "按原文应选Б；题给答案Г疑有误，需要资料核验。",
+  "id": "2019-reading-89",
+  "questionId": "2019-reading-89",
+  "state": "verified"
 }

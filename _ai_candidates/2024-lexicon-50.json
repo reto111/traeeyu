@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-50",
+  "originalMeaning": "电视、报刊和网络都在热议这部新歌剧。",
+  "correctReason": "«обсуждают»，новую оперу为第四格，复数主动式обсуждают省略评论者。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«обсуждает»，单数主动缺主语。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«обсуждается»，单数被动要求новая опера。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«обсуждаются»，复数被动还与单数不符。"
+    }
+  ],
+  "grammarPoints": [
+    "不定人称句",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

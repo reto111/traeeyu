@@ -1,0 +1,25 @@
+{
+  "id": "2023-reading-77",
+  "originalMeaning": "他为首次马拉松准备多久？",
+  "correctReason": "第2篇中，«Месяца три»，в течение трёх месяцев即约三个月。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Сто часов»，倒计时100天而非小时。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Целый год»，一年是后来统计参赛次数的周期。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«По 12-15 часов в неделю»，12至15指每年场次。"
+    }
+  ],
+  "grammarPoints": [
+    "数量单位",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

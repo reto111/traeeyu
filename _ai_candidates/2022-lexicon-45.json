@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-45",
+  "originalMeaning": "我们的报纸一期比一期有趣。",
+  "correctReason": "«интересной»，становиться后用第五格，газета为阴性，более接原级。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«интереснее»，重复比较级。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«интересным»，阳性或中性。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«интересна»，短尾不作这里的第五格表语。"
+    }
+  ],
+  "grammarPoints": [
+    "复合比较级",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

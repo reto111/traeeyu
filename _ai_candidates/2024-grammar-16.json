@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-16",
+  "originalMeaning": "没有比感受到别人爱你、因你在场而高兴更大的幸福了。",
+  "correctReason": "«большего»，нет支配第二格，большего随счастья变格且与чем构成比较。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«большого»，原级缺比较义。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«большее»，中性第一或第四格。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«больше»，简单比较级可表示数量更多，参考答案取定语义。"
+    }
+  ],
+  "grammarPoints": [
+    "比较级变格",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

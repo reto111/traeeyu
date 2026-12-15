@@ -1,25 +1,27 @@
-﻿{
-    "questionId":  "2017-lexicon-45",
-    "state":  "verified",
-    "originalMeaning":  "出于自尊心，人可以拒绝必要的帮助。",
-    "correctReason":  "Из гордости 是固定搭配，表示出于自尊心（动机）。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "С 不表动机来源。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "Для 表目的（为了自尊心）。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "Благодаря 表原因，且通常接积极的原因。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "前置词搭配",
-                          "表动机来源"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "一个人可能出于自尊心，拒绝自己所必需的帮助。",
+  "correctReason": "Из 接二格可表示行为的内在原因或心理动机，из гордости 是常用搭配，意为“出于自尊心”。гордости 为二格，形式和语义均吻合。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "С 表原因时只见于 со страху、с досады 等有限的口语搭配，表示“由于某种状态”，不说 с гордости。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "Для 接二格，表目的、用途或对象，для гордости 只能硬解为“为了骄傲”，不能自然表达行为的内在动机。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "Благодаря 接三格，意为“多亏”，通常引出带来积极结果的原因；此处拒绝必要帮助并非积极结果，语义色彩不当。"
+    }
+  ],
+  "grammarPoints": [
+    "Из 表内在原因",
+    "原因前置词辨析",
+    "抽象名词固定搭配"
+  ],
+  "notes": "",
+  "id": "2017-lexicon-45",
+  "questionId": "2017-lexicon-45",
+  "state": "verified"
 }

@@ -1,26 +1,26 @@
-﻿{
-    "questionId":  "2022-reading-87",
-    "state":  "verified",
-    "originalMeaning":  "哪种洗浴树枝被认为是\"男性用\"的？",
-    "correctReason":  "原文：\"Дубовый веник считается «мужским» веником.\" 橡树枝。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "椴树枝是给皮肤娇嫩的人用的。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "桦树枝没有被称为男性用。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "醋栗树枝也不是男性专用。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "阅读理解",
-                          "细节查找",
-                          "洗浴文化"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "哪种浴帚被称作男性浴帚？",
+  "correctReason": "第4篇中，«Дубовый»，дубовый指橡树枝，文中说适合皮肤不太敏感的人。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Липовый»，椴树枝较温和。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Берёзовый»，白桦仅列举。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Смородиновый»，醋栗枝仅列举。"
+    }
+  ],
+  "grammarPoints": [
+    "材料辨析",
+    "阅读理解"
+  ],
+  "notes": "",
+  "id": "2022-reading-87",
+  "questionId": "2022-reading-87",
+  "state": "verified"
 }

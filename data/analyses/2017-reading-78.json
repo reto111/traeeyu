@@ -1,24 +1,28 @@
-﻿{
-    "questionId":  "2017-reading-78",
-    "state":  "verified",
-    "originalMeaning":  "文中作者建议什么？",
-    "correctReason":  "建议方向感差的人不要难为情，找路人问。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "A. 出发前查地图——没提。"
-                              },
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "B. 随身带指南针——没提。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "D. 不要一个人出门——没提。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "文章建议"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "为什么作者建议提前准备好鲜花？",
+  "correctReason": "定位第四段“Но о цветах...”：冒号后直接说明原因——身处北方国家，尤其在冬季，鲜花“не всегда можно купить по дороге”，即不一定能在赴约途中买到。В几乎照抄原文，故正确。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "А称北方国家不生长花，原文只谈购买是否方便，并未谈鲜花能否生长，属于无中生有。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "Б把“尤其冬天不一定能在路上买到”扩大为“冬天任何地方都不卖鲜花”，既绝对化，又偷换了购买地点和可能性。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "Г称花市距离很远，原文没有提及市场位置或远近，不能据此推出需要提前买花。"
+    }
+  ],
+  "grammarPoints": [
+    "原因句定位",
+    "同义信息识别",
+    "绝对化干扰",
+    "无中生有"
+  ],
+  "notes": "",
+  "id": "2017-reading-78",
+  "questionId": "2017-reading-78",
+  "state": "verified"
 }

@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-30",
+  "originalMeaning": "我厂生产的设备在许多国家使用。",
+  "correctReason": "«выпускаемое»，设备是生产对象，中性第一格，заводом为施事。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«выпускаемым»，第五格不合主语。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«выпускающее»，主动表示设备生产别物。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«выпускающим»，主动且格不符。"
+    }
+  ],
+  "grammarPoints": [
+    "被动形动词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

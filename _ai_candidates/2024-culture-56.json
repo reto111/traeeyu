@@ -1,0 +1,25 @@
+{
+  "id": "2024-culture-56",
+  "originalMeaning": "读好书就像和伟人交谈。",
+  "correctReason": "«беседу»，напоминать что指像某事，беседу为第四格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«беседе»，第三或第六格。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«к беседе»，表示趋向。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«на беседу»，适合похоже на。"
+    }
+  ],
+  "grammarPoints": [
+    "第四格支配",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

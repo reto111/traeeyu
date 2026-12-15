@@ -1,0 +1,25 @@
+{
+  "id": "2022-reading-82",
+  "originalMeaning": "诺维科娃认为女性最重要的是什么？",
+  "correctReason": "第3篇中，«Свободу выбора»，должен быть выбор表明女性应自行决定是否工作。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Материальную независимость»，经济独立并非唯一标准。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Семейное счастье»，家庭只是可选方向。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Право работать»，工作权仅是选择的一部分。"
+    }
+  ],
+  "grammarPoints": [
+    "观点归纳",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

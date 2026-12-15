@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-44",
+  "originalMeaning": "乌拉尔自然风光如此优美，游客冬夏都来。",
+  "correctReason": "«что»，так красива, что引出实际结果。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«как»，常表方式比较。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«чтобы»，表目的或预期。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«как будто»，表示仿佛。"
+    }
+  ],
+  "grammarPoints": [
+    "程度结果",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

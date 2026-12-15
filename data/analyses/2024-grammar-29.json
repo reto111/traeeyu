@@ -1,26 +1,26 @@
-﻿{
-    "questionId":  "2024-grammar-29",
-    "state":  "verified",
-    "originalMeaning":  "尽管春天一个月前就到了，到处仍然还在下雪。",
-    "correctReason":  "Хотя 引导让步从句，意为\u0027虽然、尽管\u0027，与主句\u0027到处仍然下雪\u0027形成让步关系。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "Раз 意为\u0027既然\u0027，表原因，不是让步。"
-                              },
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "Если 意为\u0027如果\u0027，表条件，与语境不符。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "Несмотря 后需接 на+第四格（如 несмотря на то, что），单独使用语法错误。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "让步从句",
-                          "连词辨析",
-                          "Несмотря 的正确结构"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "虽然一个月前就入春了，到处却仍有积雪。",
+  "correctReason": "«Хотя»，хотя引出与仍有雪相违的事实。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Раз»，既然，表原因。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Если»，如果，表条件。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Несмотря»，接名词需на，接从句需на то что。"
+    }
+  ],
+  "grammarPoints": [
+    "让步关系",
+    "语法填空"
+  ],
+  "notes": "",
+  "id": "2024-grammar-29",
+  "questionId": "2024-grammar-29",
+  "state": "verified"
 }

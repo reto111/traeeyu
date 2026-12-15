@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-17",
+  "originalMeaning": "晚会上将发言的是那位新书正被热议的作家。",
+  "correctReason": "«чью новую книгу»，обсуждают接第四格，чью随книгу变格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«чья новая книга»，第一格不能作此宾语。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«о чьей новой книге»，适用于говорят о。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«над чьей новой книгой»，适用于работают над。"
+    }
+  ],
+  "grammarPoints": [
+    "所属关系词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

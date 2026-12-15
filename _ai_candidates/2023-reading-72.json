@@ -1,0 +1,25 @@
+{
+  "id": "2023-reading-72",
+  "originalMeaning": "莉娜战前是什么身份？",
+  "correctReason": "第1篇中，«Школьницей»，1941年六月刚中学毕业，战前是中学生。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Лёгчиком»，战时才当飞行员。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Студенткой»，战后才上大学。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Учительницей»，没有执教经历。"
+    }
+  ],
+  "grammarPoints": [
+    "时间线",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

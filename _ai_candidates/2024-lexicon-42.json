@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-42",
+  "originalMeaning": "自从尼古拉换工作后，我们就很少见面了。",
+  "correctReason": "«с тех пор»，с тех пор, как表示从某事件开始。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«до сих пор»，表示直到现在。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«прежде чем»，本身已经是连词，不能再加как。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«по мере того»，强调渐进过程而换工作是单次事件。"
+    }
+  ],
+  "grammarPoints": [
+    "起始时间",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

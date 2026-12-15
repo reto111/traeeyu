@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-27",
+  "originalMeaning": "科学家认为，即使很害羞的人唱歌时也更自在。",
+  "correctReason": "«свободным»，чувствовать себя后形容词用第五格，随человек取阳性。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«свободный»，第一格。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«свободному»，第三格。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«свободного»，第二格。"
+    }
+  ],
+  "grammarPoints": [
+    "表语第五格",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

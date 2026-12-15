@@ -1,0 +1,25 @@
+{
+  "id": "2023-reading-86",
+  "originalMeaning": "哪国最早用газета作报纸名称？",
+  "correctReason": "第4篇中，«Во Франции»，в названии…во Франции明确说首先用作报刊名称的是法国。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«В России»，俄语后来才引入。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«В Италии»，意大利是词源所在地。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«В Венеции»，威尼斯是小硬币名称来源地。"
+    }
+  ],
+  "grammarPoints": [
+    "词源辨析",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

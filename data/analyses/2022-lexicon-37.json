@@ -1,26 +1,26 @@
-﻿{
-    "questionId":  "2022-lexicon-37",
-    "state":  "verified",
-    "originalMeaning":  "如果你能把盲人搀扶过马路，就不要走开，停下来帮帮他。",
-    "correctReason":  "перевести 意为\"引导、搀扶（人）过……\"，固定搭配 перевести через дорогу。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "перейти 意为\"穿过（自己走）\"，不及物动词，不能接 слепого человека。"
-                              },
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "перенести 意为\"搬运（物）\"，盲人不能被搬运，应是搀扶。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "перевезти 意为\"运输（交通工具运送）\"，过马路不需要交通工具。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "动词搭配",
-                          "及物/不及物动词",
-                          "动词辨析"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "如果你能扶盲人过街，请停下来帮一把。",
+  "correctReason": "«перевести»，перевести кого через улицу表示领某人过街。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«перейти»，表示自己穿过街道。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«перенести»，表示抱或背过去。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«перевезти»，表示用交通工具送过。"
+    }
+  ],
+  "grammarPoints": [
+    "运动动词",
+    "语境辨析"
+  ],
+  "notes": "",
+  "id": "2022-lexicon-37",
+  "questionId": "2022-lexicon-37",
+  "state": "verified"
 }

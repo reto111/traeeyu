@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-55",
+  "originalMeaning": "您日期写错了，得重新写申请。",
+  "correctReason": "«переписать»，пере-表示重做，日期有误需重写。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«выписать»，开具或摘录。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«описать»，描述。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«записать»，记下。"
+    }
+  ],
+  "grammarPoints": [
+    "动词前缀",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

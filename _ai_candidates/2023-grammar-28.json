@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-28",
+  "originalMeaning": "科学家经过十年辛勤劳动出版了自己的全集。",
+  "correctReason": "«после десяти лет»，после支配第二格，десяти лет труда是完整的时间短语。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«в десять лет»，表示十岁时。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«через десять лет»，表示从参照点过十年，此处强调劳动结束后。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«на десять лет»，表示预定期限。"
+    }
+  ],
+  "grammarPoints": [
+    "时间介词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

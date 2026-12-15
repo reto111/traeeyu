@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-51",
+  "originalMeaning": "师傅应该把手艺和经验传给学生。",
+  "correctReason": "«передавать»，передавать опыт кому表示将经验传授给他人。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«сдавать»，上交或 сдавать экзамен。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«выдавать»，发放或出具。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«отдавать»，交出所有物。"
+    }
+  ],
+  "grammarPoints": [
+    "传授经验",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

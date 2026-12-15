@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-34",
+  "originalMeaning": "鲍里斯·尼古拉耶维奇，请您别为我迟到生气。",
+  "correctReason": "«сердиться»，прошу вас接不定式，не сердиться请求对方别生气。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«рассердиться»，强调开始生气，通常用于警告。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«сердитесь»，是直接命令式。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«рассердитесь»，是完成体命令式。"
+    }
+  ],
+  "grammarPoints": [
+    "否定请求",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

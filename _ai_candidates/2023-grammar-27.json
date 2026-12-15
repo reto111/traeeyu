@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-27",
+  "originalMeaning": "从莫斯科飞往雅库茨克的飞机因大雪降落在另一座城市。",
+  "correctReason": "«из-за»，из-за接第二格，说明造成改降的外在障碍。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«из»，常表内在动机。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«от»，常表直接引起的反应。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«с»，常表一时情绪。"
+    }
+  ],
+  "grammarPoints": [
+    "原因介词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

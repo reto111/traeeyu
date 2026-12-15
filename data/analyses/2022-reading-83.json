@@ -1,25 +1,26 @@
-﻿{
-    "questionId":  "2022-reading-83",
-    "state":  "verified",
-    "originalMeaning":  "阿列克谢·尼古拉耶夫认为妇女不变的梦想是什么？",
-    "correctReason":  "原文：\"мечтают о букете цветов и ... право на внимание мужчин.\" 即男性的关注。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "国家关怀不是他提到的梦想。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "养育孩子他没提到。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "掌握男性职业是事实，不是梦想。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "阅读理解",
-                          "人物观点"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "尼古拉耶夫认为女性不变的梦想是什么？",
+  "correctReason": "第3篇中，«Внимание со стороны мужчин»，鲜花及внимание мужчин说明她们仍希望得到男性关注。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«Забота со стороны государства»，国家关怀是其他受访者观点。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Вырастить детей настоящими людьми»，未提养育目标。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Овладеть всеми мужскими профессиями»，掌握职业是现状。"
+    }
+  ],
+  "grammarPoints": [
+    "人物观点",
+    "阅读理解"
+  ],
+  "notes": "",
+  "id": "2022-reading-83",
+  "questionId": "2022-reading-83",
+  "state": "verified"
 }

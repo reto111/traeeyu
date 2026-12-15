@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-47",
+  "originalMeaning": "阳光射进窗户，屋里亮了起来。",
+  "correctReason": "«и»，и连接前因及自然发生的后果。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«а»，多用于对照。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«но»，表示转折。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«зато»，引出补偿。"
+    }
+  ],
+  "grammarPoints": [
+    "顺承结果",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

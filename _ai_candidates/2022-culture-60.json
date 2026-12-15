@@ -1,0 +1,25 @@
+{
+  "id": "2022-culture-60",
+  "originalMeaning": "十二月党人在彼得堡元老院广场的起义发生于1825年12月14日，公历26日。",
+  "correctReason": "«1825»，尼古拉一世即位之际爆发了1825年十二月党人起义。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«1812»，抗击拿破仑的卫国战争年份。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«1818»，早于皇位继承危机七年。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«1822»，早于起义三年。"
+    }
+  ],
+  "grammarPoints": [
+    "俄国历史",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

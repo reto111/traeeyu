@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-37",
+  "originalMeaning": "路人都转向传来巨响的方向。",
+  "correctReason": "«откуда»，声音从那边传来，用откуда表示来源。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«что»，无法表示来源。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«куда»，指声音传往何处。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«какие»，修饰复数事物，不能回指сторону。"
+    }
+  ],
+  "grammarPoints": [
+    "方位从句",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

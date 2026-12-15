@@ -1,26 +1,26 @@
-﻿{
-    "questionId":  "2024-culture-56",
-    "state":  "verified",
-    "originalMeaning":  "阅读好书就像与最伟大的人物交谈。",
-    "correctReason":  "напоминать чему 是固定搭配，意为\u0027使人想起某物\u0027，第四格 беседу 作直接宾语，напоминать о чём 也对但此处无选项。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "беседе 是第三格或第六格，напоминать 接第四格直接宾语。"
-                              },
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "к беседе 是 к+第三格，表\u0027朝交谈去\u0027，不是直接宾语。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "на беседу 是 на+第四格，表\u0027去参加交谈\u0027，不是被想起的对象。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "动词固定搭配",
-                          "напоминать 的支配",
-                          "第四格宾语"
-                      ],
-    "notes":  "经人工校核，与原卷答案一致。"
+{
+  "originalMeaning": "读好书就像和伟人交谈。",
+  "correctReason": "«беседу»，напоминать что指像某事，беседу为第四格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«беседе»，第三或第六格。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«к беседе»，表示趋向。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«на беседу»，适合похоже на。"
+    }
+  ],
+  "grammarPoints": [
+    "第四格支配",
+    "背景知识"
+  ],
+  "notes": "",
+  "id": "2024-culture-56",
+  "questionId": "2024-culture-56",
+  "state": "verified"
 }

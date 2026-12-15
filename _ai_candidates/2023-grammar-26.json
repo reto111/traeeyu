@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-26",
+  "originalMeaning": "环境保护是人类面临的最重要的问题之一。",
+  "correctReason": "«стоящих»，стоящих修饰из后的проблем，复数第二格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«стоящая»，阴性第一格。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«стоящей»，阴性单数斜格。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«стоящие»，复数第一格。"
+    }
+  ],
+  "grammarPoints": [
+    "形动词一致",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

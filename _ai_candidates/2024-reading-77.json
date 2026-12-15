@@ -1,0 +1,25 @@
+{
+  "id": "2024-reading-77",
+  "originalMeaning": "按文章俄罗斯科学院哪年成立？",
+  "correctReason": "第2篇中，«В 1725 году»，文中в январе 1725 года直接对应1725年，按阅读材料作答。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«В 1702 году»，开始发行报刊。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«В 1728 году»，公共图书馆开放。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«В 1783 году»，达什科娃受任。"
+    }
+  ],
+  "grammarPoints": [
+    "文内年代",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

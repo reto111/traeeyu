@@ -1,0 +1,25 @@
+{
+  "id": "2024-reading-84",
+  "originalMeaning": "丈夫去世时妮娜几岁？",
+  "correctReason": "第3篇中，«17»，墓碑题词后写着только семнадцать лет，即17岁。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«22»，22是婚礼日期中的日数。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«28»，1828为婚礼年份。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«30»，30是此后又生活的年数。"
+    }
+  ],
+  "grammarPoints": [
+    "年龄定位",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

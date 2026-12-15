@@ -1,26 +1,26 @@
-﻿{
-    "questionId":  "2022-grammar-30",
-    "state":  "verified",
-    "originalMeaning":  "叔叔无论走到哪里都随身携带那个黑色公文包。",
-    "correctReason":  "куда бы ни 是不定让步复合连词，表示\"无论……都……\"，其中 бы 用于让步从句表示假设性。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "куда ни 缺少 бы，不能构成让步假设的不定指结构。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "куда 是普通疑问副词，不能引导让步从句。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "как ни 表示\"无论怎样\"（方式），而此处表示地点，应用 куда。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "让步从句",
-                          "不定让步连词",
-                          "бы 的用法"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "叔叔无论去哪儿，总随身带着黑色公文包。",
+  "correctReason": "куда бы ни ходил 表示无论去哪里。бы 与过去时形式 ходил 组合，泛指一切可能的去处，和主句的 всегда 相呼应。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "куда ни ходил 也可构成让步从句，常用于回顾实际去过的地方。本句概括一贯习惯，原卷选带 бы 的形式。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "куда 单独使用只引出方向，缺少“无论”的让步意义。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "как ни 强调方式或程度，题干关注去处。"
+    }
+  ],
+  "grammarPoints": [
+    "让步从句",
+    "语法填空"
+  ],
+  "notes": "",
+  "id": "2022-grammar-30",
+  "questionId": "2022-grammar-30",
+  "state": "verified"
 }

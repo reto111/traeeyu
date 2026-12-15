@@ -1,0 +1,25 @@
+{
+  "id": "2024-lexicon-39",
+  "originalMeaning": "人应按公认的行为规范行事。",
+  "correctReason": "«как»，так, как表示按规范所要求的方式。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«что»，引出结果。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«какие»，复数关系词缺先行词。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«будто»，仿佛，表假拟。"
+    }
+  ],
+  "grammarPoints": [
+    "方式从句",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

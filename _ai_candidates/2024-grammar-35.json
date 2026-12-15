@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-35",
+  "originalMeaning": "有一些总能指望他们帮助的朋友真好。",
+  "correctReason": "«чью»，рассчитывать на加第四格，чью随阴性помощь变格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«которую»，不能表达朋友的帮助这一所属关系。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«чьих»，复数形式不合помощь。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«которых»，可说на которых рассчитывать，须删去помощь。"
+    }
+  ],
+  "grammarPoints": [
+    "所属代词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

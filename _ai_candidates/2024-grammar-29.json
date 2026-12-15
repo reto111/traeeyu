@@ -1,0 +1,25 @@
+{
+  "id": "2024-grammar-29",
+  "originalMeaning": "虽然一个月前就入春了，到处却仍有积雪。",
+  "correctReason": "«Хотя»，хотя引出与仍有雪相违的事实。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Раз»，既然，表原因。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Если»，如果，表条件。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Несмотря»，接名词需на，接从句需на то что。"
+    }
+  ],
+  "grammarPoints": [
+    "让步关系",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

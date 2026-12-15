@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-27",
+  "originalMeaning": "安德烈很好客，爱在自己家招待客人。",
+  "correctReason": "«у себя»，у себя дома表示在本人家中。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«к себе»，指朝自己家去。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«в себя»，表示向内部。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«в себе»，表示在自身内部。"
+    }
+  ],
+  "grammarPoints": [
+    "反身代词",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

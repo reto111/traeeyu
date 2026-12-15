@@ -1,0 +1,25 @@
+{
+  "id": "2023-reading-71",
+  "originalMeaning": "教授何时开始教古典文学？",
+  "correctReason": "第1篇中，«В начале двадцатых годов XX века»，战后首学年约1945年已是第25次开课，倒推约1921年。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«В 1941 году»，1941年是姑娘中学毕业年份。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«В 1946 году»，1946年是胜利周年庆。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Когда ему было двадцать пять лет»，25指任教年数。"
+    }
+  ],
+  "grammarPoints": [
+    "年代倒推",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

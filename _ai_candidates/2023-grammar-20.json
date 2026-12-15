@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-20",
+  "originalMeaning": "尽管年龄不同，我和谢尔盖有很多共同点。",
+  "correctReason": "«общего»，много后名词化的общее用第二格单数общего。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«общее»，第一或第四格。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«общей»，阴性形式。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«общих»，需补черт等复数名词。"
+    }
+  ],
+  "grammarPoints": [
+    "数量支配",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

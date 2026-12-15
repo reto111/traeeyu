@@ -1,0 +1,25 @@
+{
+  "id": "2022-grammar-20",
+  "originalMeaning": "这箱子太重，你提不起来。",
+  "correctReason": "«поднять»，тебе标明动作主体，не поднять表示客观上无力完成。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«поднимай»，命令对方别提。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«подними»，完成体命令式表示提醒。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«поднимает»，第三人称缺主语。"
+    }
+  ],
+  "grammarPoints": [
+    "无人称不定式",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

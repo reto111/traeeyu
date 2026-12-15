@@ -1,0 +1,25 @@
+{
+  "id": "2024-reading-76",
+  "originalMeaning": "十八世纪又被称为什么世纪？",
+  "correctReason": "第2篇中，«Веком книги»，веком книги紧接大量出版图书的叙述，指书籍的世纪。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Веком литературы»，未称文学世纪。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Веком журнала»，办杂志只是背景。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Веком газеты»，报纸出现未成为世纪称谓。"
+    }
+  ],
+  "grammarPoints": [
+    "原词复现",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

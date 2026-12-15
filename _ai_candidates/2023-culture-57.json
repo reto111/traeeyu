@@ -1,0 +1,25 @@
+{
+  "id": "2023-culture-57",
+  "originalMeaning": "乌拉尔山脉被视为俄罗斯欧亚两部分的分界。",
+  "correctReason": "«Уральские горы»，乌拉尔山脉南北延伸，是俄境内传统欧亚分界的重要部分。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Алтайские горы»，位于南西伯利亚一带。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Гималаи»，位于亚洲南部。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«Кавказские горы»，部分分界方案涉及高加索，题目取俄境内通常所指的乌拉尔山。"
+    }
+  ],
+  "grammarPoints": [
+    "地理",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

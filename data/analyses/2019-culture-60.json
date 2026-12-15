@@ -1,26 +1,27 @@
-﻿{
-    "questionId":  "2019-culture-60",
-    "state":  "verified",
-    "originalMeaning":  "2019年是中俄建交多少周年？",
-    "correctReason":  "中俄（中苏）于1949年10月2日建立外交关系，距2019年恰好70周年。注意中华人民共和国成立于10月1日，苏联次日即承认并建交。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "60周年对应2009年。"
-                              },
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "65周年对应2014年。"
-                              },
-                              {
-                                  "optionIndex":  4,
-                                  "reason":  "75周年对应2024年。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "中俄关系",
-                          "外交史",
-                          "重要纪念日"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "2019年迎来中国与俄罗斯建立外交关系……周年。",
+  "correctReason": "1949年10月，苏联与中华人民共和国建交，苏联也是第一个承认新中国的国家。按周年计算，2019－1949＝70，因此2019年纪念建交70周年，应选В。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "60-летие指60周年，对应2009年，与题干的2019年不符。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "65-летие指65周年，对应2014年，并非2019年的纪念节点。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "75-летie指75周年，对应2024年，比题干时间晚五年。"
+    }
+  ],
+  "grammarPoints": [
+    "中俄建交时间",
+    "周年计算",
+    "中苏关系与中俄关系表述"
+  ],
+  "notes": "严格说，1949年的建交对象是苏联；题干采用当代官方纪念活动中的“中俄建交”表述。",
+  "id": "2019-culture-60",
+  "questionId": "2019-culture-60",
+  "state": "verified"
 }

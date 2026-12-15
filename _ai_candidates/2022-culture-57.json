@@ -1,0 +1,25 @@
+{
+  "id": "2022-culture-57",
+  "originalMeaning": "《穷人》是陀思妥耶夫斯基的首部小说，也是其首部发表的原创作品。",
+  "correctReason": "«Достоевского»，《穷人》以书信体描写杰武什金和瓦尔瓦拉，是陀思妥耶夫斯基的成名作。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«Гоголя»，代表作《死魂灵》。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«Тургенева»，代表作《父与子》。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«Толстого»，代表作《战争与和平》。"
+    }
+  ],
+  "grammarPoints": [
+    "文学常识",
+    "背景知识"
+  ],
+  "notes": "",
+  "state": "draft"
+}

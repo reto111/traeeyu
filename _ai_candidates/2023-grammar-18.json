@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-18",
+  "originalMeaning": "雾浓得从轮船上看不见河岸。",
+  "correctReason": "«настолько»，настолько густой…что从浓度引出后果。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«столько»，修饰数量。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«сколько»，问数量。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«насколько»，常与настолько对举。"
+    }
+  ],
+  "grammarPoints": [
+    "程度从句",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

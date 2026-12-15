@@ -1,0 +1,25 @@
+{
+  "id": "2022-lexicon-41",
+  "originalMeaning": "安娜很喜欢这工作，在这里她能充分帮助别人，这正是她从小的梦想。",
+  "correctReason": "«о чём»，мечтать о чём要求о加第六格，回指整个愿望。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«что»，缺介词о。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«кто»，询问人。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«кому»，第三格适合помогать。"
+    }
+  ],
+  "grammarPoints": [
+    "动词支配",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

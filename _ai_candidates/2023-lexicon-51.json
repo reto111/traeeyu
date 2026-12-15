@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-51",
+  "originalMeaning": "主任委托我组织与外国专家的会面。",
+  "correctReason": "«мне»，поручить кому加不定式，受托者用第三格。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«меня»，第四格。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«со мной»，表示跟我一起。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«на меня»，适合возложить на。"
+    }
+  ],
+  "grammarPoints": [
+    "委托对象",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "2023-lexicon-40",
+  "originalMeaning": "生活和工作应当使自己的活动有益于他人。",
+  "correctReason": "«чтобы»，так, чтобы加过去时形式表达预期目标。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«что»，引出实际结果。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "«как»，表示按某方式。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«какая»，修饰阴性名词。"
+    }
+  ],
+  "grammarPoints": [
+    "目的从句",
+    "语境辨析"
+  ],
+  "notes": "",
+  "state": "draft"
+}

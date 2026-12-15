@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-19",
+  "originalMeaning": "我和安妮相识的剧院离市中心不远。",
+  "correctReason": "«где»，相识发生在剧院，где相当于в котором。",
+  "distractorReasons": [
+    {
+      "optionIndex": 2,
+      "reason": "«откуда»，表来源。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«куда»，表去向。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«который»，缺介词в。"
+    }
+  ],
+  "grammarPoints": [
+    "地点从句",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}

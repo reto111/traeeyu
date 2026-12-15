@@ -1,0 +1,25 @@
+{
+  "id": "2022-reading-78",
+  "originalMeaning": "他哪年开始领导该研究项目？",
+  "correctReason": "第2篇中，«В 1942 году»，按传记叙述，开始主持工作对应1942年，关键词为начал возглавлять。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«В 1939 году»，早于文中任职节点。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«В 1949 году»，属于后续成果年份。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«В 1954 году»，对应战后电站。"
+    }
+  ],
+  "grammarPoints": [
+    "时间定位",
+    "阅读理解"
+  ],
+  "notes": "",
+  "state": "draft"
+}

@@ -1,25 +1,28 @@
-﻿{
-    "questionId":  "2019-reading-74",
-    "state":  "verified",
-    "originalMeaning":  "费佳第一次笑是什么时候？",
-    "correctReason":  "原文情节：保育员（Анна Васильевна）把费佳带到自己家做客时，费佳第一次露出微笑。",
-    "distractorReasons":  [
-                              {
-                                  "optionIndex":  1,
-                                  "reason":  "第一次见到她时他没有笑，很忧郁。"
-                              },
-                              {
-                                  "optionIndex":  2,
-                                  "reason":  "文章中没有\u0027邀请他去做客\u0027这个表述（原文是带到家里）。"
-                              },
-                              {
-                                  "optionIndex":  3,
-                                  "reason":  "保育员去医院探望时他也没笑。"
-                              }
-                          ],
-    "grammarPoints":  [
-                          "时间顺序",
-                          "细节定位"
-                      ],
-    "notes":  "经自动校核：解析结构完整，答案与原卷一致，未经语法内容人工审核。"
+{
+  "originalMeaning": "费佳第一次露出微笑是在什么时候？",
+  "correctReason": "定位到安娜来接儿子的段落：她走近费佳，说“如果你愿意，就跟我们走吧”，随后大家才看见费佳微笑。可见第一次微笑源于她邀请费佳去自己家；她说愿意做费佳的妈妈时，费佳是第二次微笑。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "看见安娜只是邀请前的背景，原文明确在邀请之后才写“Федя улыбнулся”，该项把微笑的时间提前了。"
+    },
+    {
+      "optionIndex": 2,
+      "reason": "保育员没有邀请费佳做客；她只给他书、询问经历并带他看医生，该项属于无中生有。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "原文是保育员带费佳去看医生，并非她到医院探望他，且这一情节与第一次微笑无关。"
+    }
+  ],
+  "grammarPoints": [
+    "细节题定位",
+    "事件先后顺序",
+    "人物与行为对应",
+    "无中生有"
+  ],
+  "notes": "",
+  "id": "2019-reading-74",
+  "questionId": "2019-reading-74",
+  "state": "verified"
 }

@@ -1,0 +1,25 @@
+{
+  "id": "2023-grammar-29",
+  "originalMeaning": "假如尼古拉不是音乐家，他会成为出色的作家。",
+  "correctReason": "«будь»，не будь加主语和第五格表语，相当于если бы не был。",
+  "distractorReasons": [
+    {
+      "optionIndex": 1,
+      "reason": "«быть»，不定式不能引出此条件。"
+    },
+    {
+      "optionIndex": 3,
+      "reason": "«был»，缺если бы。"
+    },
+    {
+      "optionIndex": 4,
+      "reason": "«будучи»，副动词要求事实背景。"
+    }
+  ],
+  "grammarPoints": [
+    "假设条件",
+    "语法填空"
+  ],
+  "notes": "",
+  "state": "draft"
+}
